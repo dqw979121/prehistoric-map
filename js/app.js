@@ -488,7 +488,7 @@
     { src: 'audio/bgm/moongate.mp3', title: 'Moongate · Tsorthan Grove' },
     { src: 'audio/bgm/a_great_stirring.mp3', title: 'A Great Stirring · Elyvilon' },
   ];
-  let bgm = null, musicEnabled = false, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
+  let bgm = null, musicEnabled = true, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
 
   function showMusicToast(txt) {
     const el = $('musicToast'); if (!el) return;
@@ -503,7 +503,7 @@
     b.setAttribute('aria-pressed', musicEnabled ? 'true' : 'false');
     let t;
     if (!musicEnabled) t = '背景音乐已关闭（点击开启）';
-    else if (musicCurrent < 0) t = '背景音乐已开启，点击页面任意处开始播放';
+    else if (musicCurrent < 0 || (bgm && bgm.paused)) t = '背景音乐已开启（浏览器阻止自动出声时，点此按钮或页面任意处即开始播放）';
     else t = '正在播放：' + BGM_TRACKS[musicCurrent].title + '（点击暂停）';
     b.title = t + '｜两首随机轮换：Moongate（Tsorthan Grove, CC0）、A Great Stirring（Elyvilon, CC BY 4.0）';
   }
@@ -537,6 +537,7 @@
     bgm.volume = musicVolume;
     bgm.addEventListener('ended', playNextTrack);
     $('btnMusic').addEventListener('click', () => {
+      if (musicEnabled && bgm && bgm.paused) { ensureMusicPlaying(); updateMusicButton(); return; }
       musicEnabled = !musicEnabled;
       if (musicEnabled) ensureMusicPlaying(); else if (bgm) bgm.pause();
       updateMusicButton();
@@ -559,10 +560,17 @@
       const pop = $('volPop');
       if (pop && !pop.hidden && !e.target.closest('.vol-wrap')) { pop.hidden = true; $('btnVol').setAttribute('aria-expanded', 'false'); }
     });
-    // 背景乐默认关闭，用户点「♪ 背景乐 · 关」一次即开启并播放；开启后若被浏览器暂停，任何点击/按键都会续播
-    const onGesture = () => { if (musicEnabled) ensureMusicPlaying(); };
+    // 背景乐默认开启。浏览器禁止无交互自动出声：任何非音乐按钮的点击/按键/拖动都让它开始；点音乐按钮本身由 click 处理（见上）
+    const onGesture = (e) => {
+      const t = e && e.target;
+      if (t && t.closest && t.closest('#btnMusic')) return;
+      if (musicEnabled) ensureMusicPlaying();
+    };
     document.addEventListener('pointerdown', onGesture, true);
     document.addEventListener('keydown', onGesture, true);
+    updateMusicButton();
+    // 若浏览器允许自动播放，一打开就有声；被阻止则等第一次用户手势
+    ensureMusicPlaying();
     updateMusicButton();
   }
 

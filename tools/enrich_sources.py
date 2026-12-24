@@ -89,6 +89,9 @@ def candidates(name, kind):
         if base.endswith("文化"):
             stem = base[:-2]
             cs += [stem + "遗址", stem + "遺址", stem + "遺址", stem + "文化"]
+        if base.endswith("遗存"):
+            stem = base[:-2]
+            cs += [stem + "遗址", stem + "遺址", stem + "遺址"]
         if base == "先周文化":
             cs += ["先周", "周原"]
         if base == "圆山文化":
