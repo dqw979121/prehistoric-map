@@ -10,6 +10,27 @@
   let dynasties = [], dynastyGeo = null, dynastyById = new Map();
   let map, cultureGroup, siteGroup, dynastyGroup;
   const basemapLayers = [];
+  // ------------------------------------------------------------ 中/英 双语（默认中文；英文翻译数据在 data/i18n_en.json）
+  let currentLang = 'zh';
+  let EN = { ui: {}, cultures: {}, sites: {}, dynasties: {}, timeline: {}, provinces: {}, levels: {}, periods: {}, regions: {}, sources: {}, confidences: {} };
+  function isEn() { return currentLang === 'en'; }
+  function tr(zh, en) { return isEn() ? en : zh; }
+  function cultureName(c) { return isEn() && EN.cultures[c.id] && EN.cultures[c.id].name ? EN.cultures[c.id].name : c.name; }
+  function cultureLabel(c) { return isEn() ? ((EN.cultures[c.id] && (EN.cultures[c.id].label || EN.cultures[c.id].name)) || c.name) : shortLabel(c.name); }
+  function cultureSummary(c) { return isEn() && EN.cultures[c.id] && EN.cultures[c.id].summary ? EN.cultures[c.id].summary : c.summary; }
+  function culturePeriod(c) { return isEn() ? ((EN.cultures[c.id] && EN.cultures[c.id].period) || EN.periods[c.period] || c.period) : c.period; }
+  function cultureRegion(c) { return isEn() ? (EN.regions[c.region] || c.region) : c.region; }
+  function cultureConfidence(c) { return isEn() ? (EN.confidences[c.confidence] || 'Medium (approximate; schematic range)') : c.confidence; }
+  function siteName(s) { return isEn() && EN.sites[s.id] && EN.sites[s.id].name ? EN.sites[s.id].name : s.name; }
+  function siteLabel(s) { if (!isEn()) return shortSiteLabel(s.name); const e = EN.sites[s.id]; return (e && (e.label || e.name)) || s.name; }
+  function siteProvince(s) { return isEn() ? ((EN.sites[s.id] && EN.sites[s.id].province) || EN.provinces[s.province] || s.province) : s.province; }
+  function siteLevel(s) { return isEn() ? ((EN.sites[s.id] && EN.sites[s.id].level) || EN.levels[s.level] || s.level) : s.level; }
+  function siteNote(s) { return isEn() && EN.sites[s.id] && EN.sites[s.id].note ? EN.sites[s.id].note : s.note; }
+  function dynastyName(d) { return isEn() && EN.dynasties[d.id] && EN.dynasties[d.id].name ? EN.dynasties[d.id].name : d.name; }
+  function dynastyLabel(d) { return isEn() ? ((EN.dynasties[d.id] && (EN.dynasties[d.id].label || EN.dynasties[d.id].name)) || d.label || d.name) : (d.label || d.name); }
+  function dynastySummary(d) { return isEn() && EN.dynasties[d.id] && EN.dynasties[d.id].summary ? EN.dynasties[d.id].summary : d.summary; }
+  function sourceList(arr) { if (!isEn()) return arr || []; return (arr || []).map(x => (EN.sources && EN.sources[x]) || tr(x, 'Compiled from public sources (approximate)')); }
+  function timelineText(note) { return (isEn() && note && EN.timeline && EN.timeline[note._i] != null) ? EN.timeline[note._i] : (note ? note.text : ''); }
 
   const $ = (id) => document.getElementById(id);
   const info = $('info');
@@ -22,10 +43,21 @@
   function pctOf(bce) { return (YEAR_TOP - bce) / SPAN * 100; }
   function bpText(bce) {
     const bp = bce + 1950;
+    if (isEn()) {
+      if (bp >= 10000) return 'c. ' + (bp / 1000).toFixed(1) + 'k years BP';
+      return 'c. ' + Math.round(bp / 100) * 100 + ' years BP';
+    }
     if (bp >= 10000) return '距今约 ' + (bp / 10000).toFixed(1) + ' 万年';
     return '距今约 ' + Math.round(bp / 100) * 100 + ' 年';
   }
   function eraOf(bce) {
+    if (isEn()) {
+      if (bce > 7000) return 'Early–Middle Neolithic transition';
+      if (bce > 5000) return 'Middle Neolithic';
+      if (bce >= 3000) return 'Late Neolithic';
+      if (bce >= 2000) return 'Chalcolithic (Copper–Stone Age)';
+      return 'Bronze Age · Xia–Shang';
+    }
     if (bce > 7000) return '新石器时代早期至中期过渡';
     if (bce > 5000) return '新石器时代中期';
     if (bce >= 3000) return '新石器时代晚期';
@@ -34,7 +66,7 @@
   }
   function yearRangeText(c) {
     const a = c.start_bce, b = c.end_bce;
-    return '约公元前 ' + a + ' — 前 ' + b + ' 年';
+    return tr('约公元前 ' + a + ' — 前 ' + b + ' 年', 'c. ' + a + '–' + b + ' BCE');
   }
   function isMajorSite(s) {
     return /命名地|世界文化遗产|全国重点文物保护单位|都邑/.test(s.level);
@@ -62,7 +94,7 @@
 
   // ------------------------------------------------------------ 加载数据
   async function loadAll() {
-    const [c, s, t, g, dy, dg, land, rivers, lakes, provinces] = await Promise.all([
+    const [c, s, t, g, dy, dg, land, rivers, lakes, provinces, i18nEn] = await Promise.all([
       fetch('data/cultures.json').then(r => r.json()),
       fetch('data/sites.json').then(r => r.json()),
       fetch('data/timeline.json').then(r => r.json()),
@@ -73,8 +105,13 @@
       fetch('basemap/rivers.geojson').then(r => r.json()),
       fetch('basemap/lakes.geojson').then(r => r.json()),
       fetch('basemap/provinces.geojson').then(r => r.json()),
+      fetch('data/i18n_en.json').then(r => r.json()),
     ]);
     cultures = c; sites = s; timeline = t.items || t; geo = g; dynasties = dy; dynastyGeo = dg;
+    if (i18nEn) EN = Object.assign({ ui: {}, cultures: {}, sites: {}, dynasties: {}, timeline: {}, provinces: {}, levels: {}, periods: {}, regions: {}, sources: {}, confidences: {} }, i18nEn);
+    timeline.forEach((it, i) => { it._i = i; });
+    const urlp = new URLSearchParams(location.search);
+    currentLang = urlp.get('lang') === 'en' ? 'en' : 'zh';
     dynasties.forEach(x => dynastyById.set(x.id, x));
     state.labelArea = new Map();
     geo.features.forEach(f => {
@@ -90,7 +127,8 @@
     initTimeline();
     initControls();
     initMusic();
-    const params = new URLSearchParams(location.search);
+    applyStaticLanguage();
+    const params = urlp;
     const y = parseInt(params.get('year'), 10);
     state.year = (Number.isFinite(y) && y >= YEAR_BOTTOM && y <= YEAR_TOP) ? y : 3000;
     state.ready = true;
@@ -204,7 +242,7 @@
       layer.eachLayer(l => {
         if (idx === 0) {
           const doff = d.id === 'late_shang' ? L.point(-72, 26) : L.point(0, 0);
-          l.bindTooltip(esc(d.label || d.name), { permanent: true, direction: 'center', offset: doff, className: 'dynasty-label', opacity: 1, interactive: false });
+          l.bindTooltip(esc(dynastyLabel(d)), { permanent: true, direction: 'center', offset: doff, className: 'dynasty-label', opacity: 1, interactive: false });
         }
         idx++;
         l.on('click', (e) => { if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent); selectDynasty(d.id); });
@@ -245,7 +283,7 @@
       let partIndex = 0;
       layer.eachLayer(l => {
         if (partIndex === 0) {
-          l.bindTooltip(esc(shortLabel(c.name)), {
+          l.bindTooltip(esc(cultureLabel(c)), {
             permanent: true, direction: 'center', className: 'culture-label', opacity: 1, interactive: false,
           });
         }
@@ -287,9 +325,9 @@
         const LD = { diaotonghuan: 'right', zhuannian_site: 'right', donghulin_site: 'left', nanzhuangtou_site: 'bottom', lijlagou_site: 'left', zhaojiaxuyao_site: 'right', bianbiandong_site: 'top', yinruins: 'bottom', huanbei: 'right', subutun: 'top' };
         const dir = LD[s.id] || 'top';
         const off = dir === 'right' ? [7, 0] : dir === 'left' ? [-7, 0] : dir === 'bottom' ? [0, 5] : [0, -5];
-        m.bindTooltip(esc(shortSiteLabel(s.name)), { permanent: true, direction: dir, offset: off, className: 'site-name-label', opacity: 1, interactive: false });
+        m.bindTooltip(esc(siteLabel(s)), { permanent: true, direction: dir, offset: off, className: 'site-name-label', opacity: 1, interactive: false });
       } else {
-        m.bindTooltip(esc(s.name) + ' · ' + s.start_bce + '–' + s.end_bce + ' BCE', { direction: 'top', offset: [0, -4], className: 'site-label', sticky: false });
+        m.bindTooltip(esc(siteName(s)) + ' · ' + s.start_bce + '–' + s.end_bce + ' BCE', { direction: 'top', offset: [0, -4], className: 'site-label', sticky: false });
       }
       m.on('click', (e) => {
         if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
@@ -311,7 +349,7 @@
 
   function initTimeline() {
     const box = $('ticks');
-    box.innerHTML = TICKS.map(y => '<div class="tick major" data-y="' + y + '" style="top:' + pctOf(y) + '%"><span>' + TICK_LABELS[y] + '</span></div>').join('');
+    box.innerHTML = TICKS.map(y => '<div class="tick major" data-y="' + y + '" style="top:' + pctOf(y) + '%"><span>' + (isEn() ? y + ' BCE' : TICK_LABELS[y]) + '</span></div>').join('');
   }
 
   function updateTimelineUI() {
@@ -325,9 +363,11 @@
       el.classList.toggle('active', Math.abs(parseInt(el.dataset.y, 10) - bce) <= 60);
     });
     $('roYear').textContent = String(bce);
+    $('roPrefix').textContent = tr('公元前', '');
+    $('roSuffix').textContent = tr('年', ' BCE');
     $('roBp').textContent = bpText(bce);
     $('roEra').textContent = eraOf(bce);
-    document.title = '公元前' + bce + '年 · 洪荒纪年';
+    document.title = tr('公元前' + bce + '年 · 洪荒纪年', bce + ' BCE · Primordial Annals');
     document.querySelectorAll('.track span').forEach(el => {});
   }
 
@@ -378,12 +418,14 @@
       const s = e.target.closest('[data-site]');
       if (s) { selectSite(s.getAttribute('data-site')); return; }
     });
+    const lb = $('btnLang');
+    if (lb) lb.addEventListener('click', () => setLanguage(isEn() ? 'zh' : 'en'));
   }
 
   let playTimer = null;
   function startPlay() {
     if (state.year <= YEAR_BOTTOM) state.year = YEAR_TOP;
-    state.playing = true; $('btnPlay').textContent = '⏸ 暂停';
+    state.playing = true; $('btnPlay').textContent = tr('⏸ 暂停', '⏸ Pause');
     clearInterval(playTimer);
     playTimer = setInterval(() => {
       // 匀速走完全程约 70 秒（1×）
@@ -394,7 +436,7 @@
   }
   function stopPlay() {
     state.playing = false; clearInterval(playTimer); playTimer = null;
-    const b = $('btnPlay'); if (b) b.textContent = '▶ 播放';
+    const b = $('btnPlay'); if (b) b.textContent = tr('▶ 播放', '▶ Play');
   }
 
   let rafPending = false;
@@ -460,19 +502,19 @@
   function renderDynasty(d) {
     if (!d) { state.selected = null; return renderOverview(); }
     const activeNow = isActive(d, state.year);
-    let html = '<button class="btn-back" type="button" data-back="1">← 返回本年概览</button>';
-    html += '<div class="info-kicker">王朝 · 第三层 · 示意范围</div>';
-    html += '<h2 class="info-h">' + esc(d.name) + '</h2>';
-    html += '<p class="detail-range">' + esc(yearRangeText(d)) + (activeNow ? '' : ' <span class="badge red">此年不在场</span>') + '</p>';
-    html += '<p class="summary">' + esc(d.summary) + '</p>';
-    html += '<div class="sec-title">出处与口径</div><ul class="sources">' + (d.sources || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
-    html += '<p class="warn">地图上虚线框＝王朝范围（第三层），叠加在考古学文化色块之上；它是约略示意，不是精确疆域，也不等于考古学文化的分布边界。</p>';
+    let html = '<button class="btn-back" type="button" data-back="1">' + tr('← 返回本年概览', '← Back to this year’s overview') + '</button>';
+    html += '<div class="info-kicker">' + tr('王朝 · 第三层 · 示意范围', 'DYNASTY · LAYER 3 · SCHEMATIC EXTENT') + '</div>';
+    html += '<h2 class="info-h">' + esc(dynastyName(d)) + '</h2>';
+    html += '<p class="detail-range">' + esc(yearRangeText(d)) + (activeNow ? '' : ' <span class="badge red">' + tr('此年不在场', 'Not present in this year') + '</span>') + '</p>';
+    html += '<p class="summary">' + esc(dynastySummary(d)) + '</p>';
+    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(d.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    html += '<p class="warn">' + tr('地图上虚线框＝王朝范围（第三层），叠加在考古学文化色块之上；它是约略示意，不是精确疆域，也不等于考古学文化的分布边界。', 'Dashed outline = dynastic sphere (Layer 3), overlaid on the archaeological-culture colours. It is a rough schematic, not an exact territory, and not a boundary of archaeological cultures.') + '</p>';
     info.innerHTML = html; info.scrollTop = 0;
   }
 
   function overviewData() {
     const year = state.year;
-    const ac = cultures.filter(c => isActive(c, year)).sort((a, b) => b.start_bce - a.start_bce || a.name.localeCompare(b.name, 'zh'));
+    const ac = cultures.filter(c => isActive(c, year)).sort((a, b) => b.start_bce - a.start_bce || cultureName(a).localeCompare(cultureName(b), isEn() ? 'en' : 'zh'));
     const as = sites.filter(s => isActive(s, year)).sort((a, b) => (isMajorSite(b) ? 1 : 0) - (isMajorSite(a) ? 1 : 0));
     const ad = dynasties.filter(x => isActive(x, year));
     return { ac: ac, as: as, ad: ad, note: currentNote(year) };
@@ -487,27 +529,27 @@
     const d = overviewData();
     const ac = d.ac, as = d.as, ad = d.ad, note = d.note;
     let html = '';
-    html += '<div class="info-kicker">编年 · 概览</div>';
-    html += '<h2 class="info-h" id="ovYear">公元前 ' + year + ' 年</h2>';
+    html += '<div class="info-kicker">' + tr('编年 · 概览', 'CHRONOLOGY · OVERVIEW') + '</div>';
+    html += '<h2 class="info-h" id="ovYear">' + tr('公元前 ' + year + ' 年', year + ' BCE') + '</h2>';
     html += '<p class="info-sub" id="ovSub">' + bpText(year) + ' · ' + eraOf(year) + '</p>';
-    html += '<div class="note-box" id="ovNoteBox" style="' + (note ? '' : 'display:none') + '"><div class="note-title">当年图景</div><p class="note-text" id="ovNote">' + esc(note ? note.text : '') + '</p><div class="note-src">据资料视频画面文字整理（OCR，约数）</div></div>';
-    html += '<div class="counts">本年在场：<b id="ovCountC">' + ac.length + '</b> 个文化 · <b id="ovCountS">' + as.length + '</b> 处遗址</div>';
-    html += '<div class="counts" id="ovDyn" style="' + (ad.length ? '' : 'display:none') + '">王朝层：' + ad.map(x => '<b>' + esc(x.name) + '</b>').join(' · ') + '</div>';
-    html += '<div class="sec-title">在场的考古学文化</div>';
+    html += '<div class="note-box" id="ovNoteBox" style="' + (note ? '' : 'display:none') + '"><div class="note-title">' + tr('当年图景', 'The World in This Year') + '</div><p class="note-text" id="ovNote">' + esc(note ? timelineText(note) : '') + '</p><div class="note-src">' + tr('据资料视频画面文字整理（OCR，约数）', 'Compiled from on-screen text of reference videos (OCR; approximate)') + '</div></div>';
+    html += '<div class="counts">' + tr('本年在场：', 'Present this year: ') + '<b id="ovCountC">' + ac.length + '</b>' + tr(' 个文化 · ', ' cultures · ') + '<b id="ovCountS">' + as.length + '</b>' + tr(' 处遗址', ' sites') + '</div>';
+    html += '<div class="counts" id="ovDyn" style="' + (ad.length ? '' : 'display:none') + '">' + tr('王朝层：', 'Dynasty layer: ') + ad.map(x => '<b>' + esc(dynastyName(x)) + '</b>').join(' · ') + '</div>';
+    html += '<div class="sec-title">' + tr('在场的考古学文化', 'Archaeological cultures present') + '</div>';
     if (ac.length) {
-      html += '<div class="chips" id="ovChips">' + ac.map(c => '<button class="chip" type="button" data-culture="' + c.id + '"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('') + '</div>';
+      html += '<div class="chips" id="ovChips">' + ac.map(c => '<button class="chip" type="button" data-culture="' + c.id + '"><i style="background:' + c.color + '"></i>' + esc(cultureName(c)) + '</button>').join('') + '</div>';
     } else {
-      html += '<p class="summary muted" id="ovChips">这一年还没有已命名的文化进入本图。</p>';
+      html += '<p class="summary muted" id="ovChips">' + tr('这一年还没有已命名的文化进入本图。', 'No named archaeological cultures enter the map in this year.') + '</p>';
     }
-    html += '<div class="sec-title">本年在场的重要遗址</div>';
+    html += '<div class="sec-title">' + tr('本年在场的重要遗址', 'Major sites present this year') + '</div>';
     if (as.length) {
       const show = as.slice(0, 14);
-      html += '<ul class="site-list" id="ovSites">' + show.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(s.name) + '</span><span class="sl-meta">' + esc(s.province) + '</span></li>').join('') + '</ul>';
-      if (as.length > show.length) html += '<p class="warn" id="ovMore">另有 ' + (as.length - show.length) + ' 处遗址在本年在场，可在地图上点选。</p>';
+      html += '<ul class="site-list" id="ovSites">' + show.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(siteName(s)) + '</span><span class="sl-meta">' + esc(siteProvince(s)) + '</span></li>').join('') + '</ul>';
+      if (as.length > show.length) html += '<p class="warn" id="ovMore">' + tr('另有 ' + (as.length - show.length) + ' 处遗址在本年在场，可在地图上点选。', (as.length - show.length) + ' more sites are present this year — click them on the map.') + '</p>';
     } else {
-      html += '<p class="summary muted" id="ovSites">这一年暂无收录的在场遗址。</p>';
+      html += '<p class="summary muted" id="ovSites">' + tr('这一年暂无收录的在场遗址。', 'No recorded sites are present in this year.') + '</p>';
     }
-    html += '<p class="warn">一期整理：年代为约数；色块范围为示意性复原，不是测绘边界；点击色块或圆点查看详情。可在右侧时间轴拖动、滚轮微调，或按空格播放。</p>';
+    html += '<p class="warn">' + tr('一期整理：年代为约数；色块范围为示意性复原，不是测绘边界；点击色块或圆点查看详情。可在右侧时间轴拖动、滚轮微调，或按空格播放。', 'Phase 1 data: dates are approximate; coloured extents are schematic reconstructions, not surveyed boundaries. Click a colour area or a dot for details. Drag the timeline at right, scroll to fine-tune, or press Space to play.') + '</p>';
     info.innerHTML = html;
     info.scrollTop = 0;
     state.overviewSig = overviewSig();
@@ -517,18 +559,22 @@
   function updateOverviewLive() {
     if (!document.getElementById('ovYear')) { renderOverview(); return; }
     const year = state.year;
-    document.getElementById('ovYear').textContent = '公元前 ' + year + ' 年';
+    document.getElementById('ovYear').textContent = tr('公元前 ' + year + ' 年', year + ' BCE');
     document.getElementById('ovSub').textContent = bpText(year) + ' · ' + eraOf(year);
     const ovd = document.getElementById('ovDyn');
-    if (ovd) { const ad = dynasties.filter(x => isActive(x, year)); ovd.style.display = ad.length ? '' : 'none'; ovd.innerHTML = '王朝层：' + ad.map(x => '<b>' + esc(x.name) + '</b>').join(' · '); }
+    if (ovd) { const ad = dynasties.filter(x => isActive(x, year)); ovd.style.display = ad.length ? '' : 'none'; ovd.innerHTML = tr('王朝层：', 'Dynasty layer: ') + ad.map(x => '<b>' + esc(dynastyName(x)) + '</b>').join(' · '); }
     const note = currentNote(year);
     const box = document.getElementById('ovNoteBox');
     box.style.display = note ? '' : 'none';
-    if (note) document.getElementById('ovNote').textContent = note.text;
+    if (note) document.getElementById('ovNote').textContent = timelineText(note);
   }
 
   function refsHtml(item) {
     if (!item || !item.refs || !item.refs.length) return '';
+    if (isEn()) {
+      return '<div class="sec-title">Wikipedia references</div><ul class="sources refs">' + item.refs.map(r =>
+        '<li><a href="' + r.url + '" target="_blank" rel="noopener">View source on Wikipedia ↗</a></li>').join('') + '</ul>';
+    }
     return '<div class="sec-title">维基百科对照</div><ul class="sources refs">' + item.refs.map(r =>
       '<li><a href="' + r.url + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' +
       (r.snippet ? '<div class="ref-snippet">' + esc(r.snippet) + '</div>' : '') + '</li>').join('') + '</ul>';
@@ -538,24 +584,24 @@
     if (!c) { state.selected = null; return renderOverview(); }
     const activeNow = isActive(c, state.year);
     const siteList = (c.site_ids || []).map(id => siteById.get(id)).filter(Boolean);
-    let html = '<button class="btn-back" type="button" data-back="1">← 返回本年概览</button>';
-    html += '<div class="info-kicker">考古学文化 · ' + esc(c.region) + '</div>';
-    html += '<div class="detail-head"><span class="detail-swatch" style="background:' + c.color + '"></span><div><h2 class="info-h">' + esc(c.name) + '</h2></div></div>';
-    html += '<p class="detail-range">' + yearRangeText(c) + (activeNow ? '' : ' <span class="badge red">此年不在场</span>') + '</p>';
-    html += '<p class="summary">' + esc(c.summary) + '</p>';
-    html += '<dl class="kv"><dt>分期</dt><dd>' + esc(c.period) + '</dd><dt>区域</dt><dd>' + esc(c.region) + '</dd><dt>置信度</dt><dd>' + esc(c.confidence) + '</dd></dl>';
-    html += '<div class="sec-title">代表遗址 · ' + siteList.length + '</div>';
+    let html = '<button class="btn-back" type="button" data-back="1">' + tr('← 返回本年概览', '← Back to this year’s overview') + '</button>';
+    html += '<div class="info-kicker">' + tr('考古学文化 · ', 'ARCHAEOLOGICAL CULTURE · ') + esc(cultureRegion(c)) + '</div>';
+    html += '<div class="detail-head"><span class="detail-swatch" style="background:' + c.color + '"></span><div><h2 class="info-h">' + esc(cultureName(c)) + '</h2></div></div>';
+    html += '<p class="detail-range">' + yearRangeText(c) + (activeNow ? '' : ' <span class="badge red">' + tr('此年不在场', 'Not present in this year') + '</span>') + '</p>';
+    html += '<p class="summary">' + esc(cultureSummary(c)) + '</p>';
+    html += '<dl class="kv"><dt>' + tr('分期', 'Period') + '</dt><dd>' + esc(culturePeriod(c)) + '</dd><dt>' + tr('区域', 'Region') + '</dt><dd>' + esc(cultureRegion(c)) + '</dd><dt>' + tr('置信度', 'Confidence') + '</dt><dd>' + esc(cultureConfidence(c)) + '</dd></dl>';
+    html += '<div class="sec-title">' + tr('代表遗址 · ', 'Representative sites · ') + siteList.length + '</div>';
     if (siteList.length) {
-      html += '<ul class="site-list">' + siteList.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(s.name) + '</span><span class="sl-meta">' + s.start_bce + '–' + s.end_bce + '</span></li>').join('') + '</ul>';
+      html += '<ul class="site-list">' + siteList.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(siteName(s)) + '</span><span class="sl-meta">' + s.start_bce + '–' + s.end_bce + '</span></li>').join('') + '</ul>';
     } else {
-      html += '<p class="summary muted">该文化暂未录入代表遗址。</p>';
+      html += '<p class="summary muted">' + tr('该文化暂未录入代表遗址。', 'No representative sites are recorded for this culture yet.') + '</p>';
     }
-    html += '<div class="sec-title">出处与口径</div><ul class="sources">' + (c.sources || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(c.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     html += refsHtml(c);
     if (c.range_source === 'geodoi_density') {
-      html += '<p class="warn">范围为密度网格提取的示意范围：据 GEODATA 2025《新石器时代中国北方人类活动数据集》0.5° 遗址密度网格（阈值提取 + 外扩内收平滑），不是精确边界。' + esc(c.range_note || '') + '</p>';
+      html += '<p class="warn">' + tr('范围为密度网格提取的示意范围：据 GEODATA 2025《新石器时代中国北方人类活动数据集》0.5° 遗址密度网格（阈值提取 + 外扩内收平滑），不是精确边界。' + (c.range_note || ''), 'Schematic extent, not a precise boundary: derived from the 0.5° site-density grid of the GEODATA 2025 dataset “Human Activity in Northern China during the Neolithic” (threshold extraction plus outwards/inwards smoothing).') + '</p>';
     } else {
-      html += '<p class="warn">范围为示意性多边形，由区域范围概括生成；年代取通行分期的约数。维基百科仅作对照线索，具体年代仍以公开文献与考古报告为准。后续会按资料图件与文献逐条校正、细分阶段。</p>';
+      html += '<p class="warn">' + tr('范围为示意性多边形，由区域范围概括生成；年代取通行分期的约数。维基百科仅作对照线索，具体年代仍以公开文献与考古报告为准。后续会按资料图件与文献逐条校正、细分阶段。', 'The extent is a schematic polygon generalised from the region; dates are conventional approximations. Wikipedia is used only as a cross-check; published literature and excavation reports remain authoritative for specific dates. Details will be corrected and sub-phased against maps and literature.') + '</p>';
     }
     info.innerHTML = html;
     info.scrollTop = 0;
@@ -565,25 +611,72 @@
     if (!s) { state.selected = null; return renderOverview(); }
     const activeNow = isActive(s, state.year);
     const cs = (s.culture_ids || []).map(id => cultureById.get(id)).filter(Boolean);
-    let html = '<button class="btn-back" type="button" data-back="1">← 返回本年概览</button>';
-    html += '<div class="info-kicker">遗址 · ' + esc(s.province) + '</div>';
-    html += '<div class="site-detail"><h2 class="info-h">' + esc(s.name) + '</h2></div>';
-    html += '<p class="detail-range">使用年代 ' + yearRangeText(s) + (activeNow ? '' : ' <span class="badge red">此年不在场</span>') + '</p>';
-    html += '<p class="summary">' + esc(s.note) + '</p>';
+    let html = '<button class="btn-back" type="button" data-back="1">' + tr('← 返回本年概览', '← Back to this year’s overview') + '</button>';
+    html += '<div class="info-kicker">' + tr('遗址 · ', 'SITE · ') + esc(siteProvince(s)) + '</div>';
+    html += '<div class="site-detail"><h2 class="info-h">' + esc(siteName(s)) + '</h2></div>';
+    html += '<p class="detail-range">' + tr('使用年代 ', 'Used dates: ') + yearRangeText(s) + (activeNow ? '' : ' <span class="badge red">' + tr('此年不在场', 'Not present in this year') + '</span>') + '</p>';
+    html += '<p class="summary">' + esc(siteNote(s)) + '</p>';
     const cultureCell = cs.length
-      ? cs.map(c => '<button class="chip" type="button" data-culture="' + c.id + '" style="margin:1px 2px"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('')
-      : '<span class="badge">未归入已命名文化（仅遗址点）</span>';
-    html += '<dl class="kv"><dt>级别</dt><dd><span class="badge ' + (isMajorSite(s) ? 'red' : '') + '">' + esc(s.level) + '</span></dd><dt>省区</dt><dd>' + esc(s.province) + '</dd><dt>所属文化</dt><dd>' + cultureCell + '</dd></dl>';
+      ? cs.map(c => '<button class="chip" type="button" data-culture="' + c.id + '" style="margin:1px 2px"><i style="background:' + c.color + '"></i>' + esc(cultureName(c)) + '</button>').join('')
+      : '<span class="badge">' + tr('未归入已命名文化（仅遗址点）', 'Not assigned to a named culture (site point only)') + '</span>';
+    html += '<dl class="kv"><dt>' + tr('级别', 'Status') + '</dt><dd><span class="badge ' + (isMajorSite(s) ? 'red' : '') + '">' + esc(siteLevel(s)) + '</span></dd><dt>' + tr('省区', 'Modern location') + '</dt><dd>' + esc(siteProvince(s)) + '</dd><dt>' + tr('所属文化', 'Culture') + '</dt><dd>' + cultureCell + '</dd></dl>';
     if (!cs.length) {
-      html += '<p class="warn">此遗址在公开资料中以“遗址/遗存”相称，尚未被命名为独立的考古学文化。按“两条线”原则：遗址永远是一个点，这里只标它的遗址名，不给它画文化范围；它也不属于任何已命名的文化色块。</p>';
+      html += '<p class="warn">' + tr('此遗址在公开资料中以“遗址/遗存”相称，尚未被命名为独立的考古学文化。按“两条线”原则：遗址永远是一个点，这里只标它的遗址名，不给它画文化范围；它也不属于任何已命名的文化色块。', 'In the published literature this site is known only as a “site/remains” and has not been designated as a separate archaeological culture. Under the two-track rule, a site is always a point: only its own site name is labelled here, no cultural range is drawn for it, and it does not belong to any named cultural colour area.') + '</p>';
     }
-    html += '<p class="coord">坐标（WGS84 约位）：东经 ' + s.lon + '° · 北纬 ' + s.lat + '°</p>';
-    html += '<div class="sec-title">出处与口径</div><ul class="sources">' + (s.sources || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    html += '<p class="coord">' + tr('坐标（WGS84 约位）：东经 ' + s.lon + '° · 北纬 ' + s.lat + '°', 'Coordinates (approx., WGS84): ' + Math.abs(s.lon).toFixed(2) + '°E · ' + s.lat.toFixed(2) + '°N') + '</p>';
+    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(s.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     html += refsHtml(s);
-    html += '<p class="warn">坐标为约位，供时空示意；后期将按文物地图集等逐条校核。</p>';
+    html += '<p class="warn">' + tr('坐标为约位，供时空示意；后期将按文物地图集等逐条校核。', 'Coordinates are approximate and intended for spatiotemporal illustration; they will be checked individually against the Cultural Relics Atlas and other sources in a later phase.') + '</p>';
     info.innerHTML = html;
     info.scrollTop = 0;
   }
+
+  // ------------------------------------------------------------ 语言切换
+  function applyStaticLanguage() {
+    const ui = EN.ui || {};
+    document.documentElement.lang = isEn() ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (el.dataset.zh === undefined) el.dataset.zh = el.textContent;
+      el.textContent = isEn() && ui[k] != null ? ui[k] : el.dataset.zh;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const k = el.dataset.i18nAria;
+      if (el.dataset.zhAria === undefined) el.dataset.zhAria = el.getAttribute('aria-label') || '';
+      el.setAttribute('aria-label', isEn() && ui[k] != null ? ui[k] : el.dataset.zhAria);
+    });
+    const lb = $('btnLang');
+    if (lb) {
+      lb.textContent = isEn() ? 'ZH' : 'EN';
+      lb.title = isEn() ? 'Switch to Chinese' : 'Switch to English';
+      lb.setAttribute('aria-label', lb.title);
+    }
+    const bv = $('btnVol'); if (bv) bv.title = tr('调整背景音乐音量', 'Adjust background music volume');
+    const vs = $('volSlider'); if (vs) vs.setAttribute('aria-label', tr('背景音乐音量', 'Background music volume'));
+    const bp = $('btnPlay'); if (bp) { bp.setAttribute('aria-label', tr('播放年代演进', 'Play the timeline')); bp.textContent = state.playing ? tr('⏸ 暂停', '⏸ Pause') : tr('▶ 播放', '▶ Play'); }
+    const bs = $('btnSpeed'); if (bs) bs.setAttribute('aria-label', tr('播放速度', 'Playback speed'));
+    const trk = $('track'); if (trk) trk.setAttribute('aria-label', tr('年代滑块，顶端公元前10000年，底端公元前1046年', 'Timeline slider: 10000 BCE at the top, 1046 BCE at the bottom'));
+    const tl = $('timeline'); if (tl) tl.setAttribute('aria-label', tr('年代时间轴', 'Timeline'));
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', tr('中国史前至商亡的交互式考古地图：拖动年代滑块，看考古学文化范围与重要遗址随年代出现、变迁与消失。', 'An interactive archaeological atlas of prehistoric China to the fall of Shang: drag the timeline to watch archaeological cultures and major sites appear, change and disappear through time.'));
+  }
+  function setLanguage(l) {
+    currentLang = l === 'en' ? 'en' : 'zh';
+    applyStaticLanguage();
+    initTimeline();
+    updateTimelineUI();
+    refreshCultures(); refreshSites(); refreshDynasties();
+    updateMusicButton();
+    $('btnPlay').textContent = state.playing ? tr('⏸ 暂停', '⏸ Pause') : tr('▶ 播放', '▶ Play');
+    renderInfo();
+    renderOverviewSafe();
+    try {
+      const u = new URL(location.href);
+      if (isEn()) u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (_) {}
+  }
+  function renderOverviewSafe() { if (!state.selected) renderOverview(); }
 
   // ------------------------------------------------------------ 背景音乐（两首随机轮换 + 开关 + 音量）
   const BGM_TRACKS = [
@@ -595,13 +688,13 @@
   function updateMusicButton() {
     const b = $('btnMusic'); if (!b) return;
     b.classList.toggle('on', musicEnabled);
-    b.textContent = musicEnabled ? '♪ 背景乐 · 开' : '♪ 背景乐 · 关';
+    b.textContent = musicEnabled ? tr('♪ 背景乐 · 开', '♪ Music · On') : tr('♪ 背景乐 · 关', '♪ Music · Off');
     b.setAttribute('aria-pressed', musicEnabled ? 'true' : 'false');
     let t;
-    if (!musicEnabled) t = '背景音乐已关闭（点击开启）';
-    else if (musicCurrent < 0 || (bgm && bgm.paused)) t = '背景音乐已开启（浏览器阻止自动出声时，点此按钮或页面任意处即开始播放）';
-    else t = '正在播放：' + BGM_TRACKS[musicCurrent].title + '（点击暂停）';
-    b.title = t + '｜两首随机轮换：Moongate（Tsorthan Grove, CC0）、A Great Stirring（Elyvilon, CC BY 4.0）';
+    if (!musicEnabled) t = tr('背景音乐已关闭（点击开启）', 'Music is off (click to turn on)');
+    else if (musicCurrent < 0 || (bgm && bgm.paused)) t = tr('背景音乐已开启（浏览器阻止自动出声时，点此按钮或页面任意处即开始播放）', 'Music is on (if the browser blocks sound, click here or anywhere on the page to start)');
+    else t = tr('正在播放：' + BGM_TRACKS[musicCurrent].title + '（点击暂停）', 'Now playing: ' + BGM_TRACKS[musicCurrent].title + ' (click to pause)');
+    b.title = t + tr('｜两首随机轮换：Moongate（Tsorthan Grove, CC0）、A Great Stirring（Elyvilon, CC BY 4.0）', ' | Two tracks, shuffled: Moongate (Tsorthan Grove, CC0), A Great Stirring (Elyvilon, CC BY 4.0)');
   }
   function playNextTrack() {
     if (!bgm) return;
@@ -672,7 +765,7 @@
   // ------------------------------------------------------------ 启动
   loadAll().catch(err => {
     console.error(err);
-    $('boot').textContent = '加载失败：' + err.message + '（请用本地静态服务器打开，不要直接双击文件）';
+    $('boot').textContent = tr('加载失败：' + err.message + '（请用本地静态服务器打开，不要直接双击文件）', 'Failed to load: ' + err.message + ' (serve the folder over a local HTTP server; do not open the file directly)');
     $('boot').style.letterSpacing = 'normal';
   });
 })();

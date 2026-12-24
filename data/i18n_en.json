@@ -1,0 +1,1144 @@
+{
+ "ui": {
+  "bce": "BCE",
+  "bpTop": "c. 12,000 years BP",
+  "shangFall": "Fall of Shang",
+  "seal": "P",
+  "brand": "Primordial Annals",
+  "subtitle": "A Spatiotemporal Atlas of Prehistoric Chinese Archaeology · 10000–1046 BCE",
+  "hint": "Drag the timeline at right · ← → fine-tune by 10 years · Space to play",
+  "volume": "Volume",
+  "lgCulture": "Coloured areas = archaeological cultures (schematic)",
+  "lgMajor": "Major capitals / type sites",
+  "lgMinor": "Other sites",
+  "lgDynasty": "Dashed outline = dynastic sphere (schematic)",
+  "credit": "Basemap: Natural Earth · DataV GeoAtlas | Vector basemap and chronology compiled for this project (Phase 1)",
+  "boot": "Unrolling the map…",
+  "timelineAria": "Timeline",
+  "trackAria": "Timeline slider: 10000 BCE at the top, 1046 BCE at the bottom",
+  "playAria": "Play the timeline",
+  "speedAria": "Playback speed",
+  "volumeAria": "Background music volume",
+  "tlTopYear": "10000 BCE",
+  "tlBottomYear": "1046 BCE"
+ },
+ "provinces": {
+  "上海松江": "Songjiang, Shanghai",
+  "上海闵行": "Minhang, Shanghai",
+  "上海青浦": "Qingpu, Shanghai",
+  "内蒙古伊金霍洛旗": "Ejin Horo Banner, Inner Mongolia",
+  "内蒙古凉城": "Liangcheng, Inner Mongolia",
+  "内蒙古敖汉旗": "Aohan Banner, Inner Mongolia",
+  "内蒙古林西": "Linxi, Inner Mongolia",
+  "内蒙古赤峰": "Chifeng, Inner Mongolia",
+  "北京怀柔": "Huairou, Beijing",
+  "北京门头沟": "Mentougou, Beijing",
+  "台湾台东": "Taitung, Taiwan",
+  "台湾台北": "Taipei, Taiwan",
+  "台湾新北": "New Taipei, Taiwan",
+  "四川广汉": "Guanghan, Sichuan",
+  "四川成都": "Chengdu, Sichuan",
+  "四川新津": "Xinjin, Sichuan",
+  "四川都江堰": "Dujiangyan, Sichuan",
+  "安徽含山": "Hanshan, Anhui",
+  "安徽潜山": "Qianshan, Anhui",
+  "山东平度": "Pingdu, Shandong",
+  "山东日照": "Rizhao, Shandong",
+  "山东泗水": "Sishui, Shandong",
+  "山东泰安": "Tai'an, Shandong",
+  "山东淄博": "Zibo, Shandong",
+  "山东滕州": "Tengzhou, Shandong",
+  "山东章丘": "Zhangqiu, Shandong",
+  "山东胶州": "Jiaozhou, Shandong",
+  "山东邹平": "Zouping, Shandong",
+  "山东青州": "Qingzhou, Shandong",
+  "山西夏县": "Xia County, Shanxi",
+  "山西襄汾": "Xiangfen, Shanxi",
+  "广东曲江": "Qujiang, Guangdong",
+  "广西南宁": "Nanning, Guangxi",
+  "广西桂林": "Guilin, Guangxi",
+  "新疆若羌": "Ruoqiang, Xinjiang",
+  "江苏南京": "Nanjing, Jiangsu",
+  "江苏常州": "Changzhou, Jiangsu",
+  "江苏张家港": "Zhangjiagang, Jiangsu",
+  "江苏新沂": "Xinyi, Jiangsu",
+  "江苏高邮": "Gaoyou, Jiangsu",
+  "江西万年": "Wannian, Jiangxi",
+  "江西新干": "Xingan, Jiangxi",
+  "江西樟树": "Zhangshu, Jiangxi",
+  "河北保定": "Baoding, Hebei",
+  "河北易县": "Yi County, Hebei",
+  "河北武安": "Wu'an, Hebei",
+  "河北磁县": "Ci County, Hebei",
+  "河南三门峡": "Sanmenxia, Henan",
+  "河南偃师": "Yanshi, Henan",
+  "河南安阳": "Anyang, Henan",
+  "河南巩义": "Gongyi, Henan",
+  "河南新密": "Xinmi, Henan",
+  "河南新郑": "Xinzheng, Henan",
+  "河南汝州": "Ruzhou, Henan",
+  "河南洛阳": "Luoyang, Henan",
+  "河南灵宝": "Lingbao, Henan",
+  "河南登封": "Dengfeng, Henan",
+  "河南禹州": "Yuzhou, Henan",
+  "河南舞阳": "Wuyang, Henan",
+  "河南荥阳": "Xingyang, Henan",
+  "河南郑州": "Zhengzhou, Henan",
+  "河南长葛": "Changge, Henan",
+  "浙江义乌": "Yiwu, Zhejiang",
+  "浙江余姚": "Yuyao, Zhejiang",
+  "浙江嘉兴": "Jiaxing, Zhejiang",
+  "浙江宁波": "Ningbo, Zhejiang",
+  "浙江嵊州": "Shengzhou, Zhejiang",
+  "浙江杭州": "Hangzhou, Zhejiang",
+  "浙江桐乡": "Tongxiang, Zhejiang",
+  "浙江浦江": "Pujiang, Zhejiang",
+  "浙江遂昌": "Suichang, Zhejiang",
+  "湖北京山": "Jingshan, Hubei",
+  "湖北天门": "Tianmen, Hubei",
+  "湖北枝江": "Zhijiang, Hubei",
+  "湖北武汉": "Wuhan, Hubei",
+  "湖南安乡": "Anxiang, Hunan",
+  "湖南洪江": "Hongjiang, Hunan",
+  "湖南澧县": "Li County, Hunan",
+  "甘肃临洮": "Lintao, Gansu",
+  "甘肃山丹": "Shandan, Gansu",
+  "甘肃广河": "Guanghe, Gansu",
+  "甘肃武威": "Wuwei, Gansu",
+  "甘肃永靖": "Yongjing, Gansu",
+  "甘肃玉门": "Yumen, Gansu",
+  "甘肃秦安": "Qin'an, Gansu",
+  "福建闽侯": "Minhou, Fujian",
+  "西藏拉萨": "Lhasa, Tibet",
+  "西藏昌都": "Qamdo, Tibet",
+  "辽宁喀左": "Kazuo, Liaoning",
+  "辽宁建平": "Jianping, Liaoning",
+  "辽宁沈阳": "Shenyang, Liaoning",
+  "辽宁阜新": "Fuxin, Liaoning",
+  "重庆巫山": "Wushan, Chongqing",
+  "陕西宝鸡": "Baoji, Shaanxi",
+  "陕西扶风": "Fufeng, Shaanxi",
+  "陕西武功": "Wugong, Shaanxi",
+  "陕西渭南": "Weinan, Shaanxi",
+  "陕西神木": "Shenmu, Shaanxi",
+  "陕西西安": "Xi'an, Shaanxi",
+  "陕西长武": "Changwu, Shaanxi",
+  "青海乐都": "Ledu, Qinghai",
+  "青海民和": "Minhe, Qinghai",
+  "青海湟中": "Huangzhong, Qinghai",
+  "黑龙江双鸭山": "Shuangyashan, Heilongjiang"
+ },
+ "levels": {
+  "世界文化遗产": "World Cultural Heritage Site",
+  "全国重点文物保护单位": "Major Historical and Cultural Site Protected at the National Level",
+  "文化命名地": "Type site (culture named after it)",
+  "文化命名地 · 2019年度全国十大考古新发现": "Type site · 2019 National Top Ten Archaeological Discoveries",
+  "重要遗址": "Major site"
+ },
+ "regions": {
+  "东北": "Northeast China",
+  "中原": "Central Plains",
+  "华北": "North China",
+  "华南": "South China",
+  "台湾": "Taiwan",
+  "塞北": "Northern Frontier",
+  "新疆": "Xinjiang",
+  "江南": "Jiangnan (Lower Yangtze)",
+  "江汉": "Jianghan",
+  "海岱": "Haidai (Shandong)",
+  "甘青": "Gansu–Qinghai",
+  "西南": "Southwest China",
+  "青藏": "Tibetan Plateau"
+ },
+ "periods": {
+  "新石器时代早期": "Early Neolithic",
+  "新石器时代中期": "Middle Neolithic",
+  "新石器时代晚期": "Late Neolithic",
+  "新石器时代晚期至铜石并用": "Late Neolithic to Chalcolithic",
+  "铜石并用时代": "Chalcolithic (Copper–Stone Age)",
+  "青铜时代": "Bronze Age",
+  "旧石器向新石器过渡": "Upper Palaeolithic–Neolithic transition",
+  "新石器时代早期至中期过渡": "Early to Middle Neolithic transition"
+ },
+ "confidences": {
+  "中（年代约数；范围为密度网格提取，待校）": "Medium (approximate dates; density-grid extent, pending verification)",
+  "中（示意范围，待逐条校核）": "Medium (schematic extent, pending item-by-item verification)"
+ },
+ "sources": {
+  "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）": "GEODATA 2025, 0.5° site-density grid of the dataset “Human Activity in Northern China during the Neolithic” (range re-extracted)",
+  "二里头、二里岗、殷墟等考古学文化与碳十四测年综合（约数、示意范围）": "Synthesis of Erlitou, Erligang, Yinxu and other archaeological cultures and radiocarbon dates (approximate; schematic extents)",
+  "公开资料综合（一期整理，坐标为约位，日期为约数，待逐条校核）": "Compiled from public sources (Phase 1; coordinates and dates approximate, pending item-by-item verification)",
+  "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）": "Chronological anchors from “Changes in China's Historical Territories: Antiquity and the Three Dynasties” (Shituguan; for reference)",
+  "夏商周断代工程报告（2022）年表：夏前2070–前1600；武王克商前1046": "Xia–Shang–Zhou Chronology Project report (2022): Xia 2070–1600 BCE; the conquest of Shang 1046 BCE",
+  "通行考古分期综合（一期整理，约数）": "Synthesis of conventional archaeological periodisation (Phase 1; approximate)"
+ },
+ "dynasties": {
+  "xia": {
+   "name": "Xia Dynasty",
+   "label": "Xia",
+   "summary": "The Xia dynasty (c. 2070–1600 BCE, dates from the Xia–Shang–Zhou Chronology Project). The extent was redrawn as a single smooth outline following the user's blue sketch (no longer a patchwork of ellipses): it fully contains the Wangwan III, Erlitou and Xinzhai cultures and the Dongxiafeng site; it borders the Shijiahe culture to the south, adjoins the Yueshi culture to the east, overlaps the southern part of the Xiaqiyuan culture to the northeast, and excludes the Taosi culture and Taosi site. Whether Erlitou culture is equivalent to Xia culture is still debated; this layer is only a schematic dynastic extent, not a surveyed frontier drawn by specialists."
+  },
+  "shang_early": {
+   "name": "Shang Dynasty (Early–Middle)",
+   "label": "Shang (E–M)",
+   "summary": "Early and Middle Shang (c. 1600–1350 BCE). Corresponds to the Erligang and Panlongcheng cultures. This schematic extent is a single continuous large oval (no longer split into northern and southern lobes): roughly from central Hebei and the southern foot of the Yanshan in the north, west into eastern Shaanxi (including Xi'an), east to the western Shandong–Jinan line (not reaching the Shandong Peninsula), and south across the Jianghan plain to enclose Panlongcheng completely. A dynastic sphere is a schematic of power, not the distribution boundary of an archaeological culture."
+  },
+  "late_shang": {
+   "name": "Shang Dynasty (Late Shang)",
+   "label": "Late Shang",
+   "summary": "Late Shang (c. 1350–1046 BCE, capital at Yinxu). The extent follows the former late-Shang/Yinxu-period distribution and extends somewhat northwards; it does not reach the Shandong Peninsula in the east, and east–west limits are essentially unchanged. Yinxu is shown only as a site point and no longer called ‘Yinxu culture’."
+  }
+ },
+ "cultures": {
+  "shangshan": {
+   "name": "Shangshan",
+   "label": "Shangshan",
+   "summary": "Early Neolithic culture of the upper Qiantang River, famous for carbon-tempered red-slipped pottery and rice remains. Published dates of c. 11,400–8,600 BP (c. 9450–6650 BCE) are rounded here to 9500–6650 BCE."
+  },
+  "pengtoushan": {
+   "name": "Pengtoushan",
+   "label": "Pengtoushan",
+   "summary": "Middle Neolithic culture of the Li River basin; rice agriculture and moated settlements appear; a key source of rice farming in the middle Yangtze."
+  },
+  "peiligang": {
+   "name": "Peiligang",
+   "label": "Peiligang",
+   "summary": "Middle Neolithic culture of central Henan; ground stone tools, millet agriculture and animal husbandry developed; Jiahu yielded bone flutes and incised signs. c. 9000–7000 BP (c. 7050–5050 BCE, conventional approximate dates)."
+  },
+  "cishan": {
+   "name": "Cishan",
+   "label": "Cishan",
+   "summary": "Middle Neolithic culture of southern Hebei, characterised by storage pits for millet, stone grinding slabs and rollers, and sandy red-brown pottery."
+  },
+  "laoguantai": {
+   "name": "Laoguantai",
+   "label": "Laoguantai",
+   "summary": "Middle Neolithic culture of the Wei River basin, also called Dadiwan culture (Dadiwan Phase I); painted pottery first appears and it is often seen as a forerunner of Yangshao. Centred on the Wei valley in Shaanxi; representative sites include Laoguantai (Huazhou), Baijia (Lintong), Beishouling (Baoji) and Dadiwan (Qin'an)."
+  },
+  "xinglongwa": {
+   "name": "Xinglongwa",
+   "label": "Xinglongwa",
+   "summary": "Neolithic culture of the West Liao River basin; rows of semi-subterranean houses, developed jade working and cylindrical jars."
+  },
+  "houli": {
+   "name": "Houli",
+   "label": "Houli",
+   "summary": "Middle Neolithic culture of northern Shandong, characterised by round-bottomed pottery cauldrons and sandy red-brown ware."
+  },
+  "kuahuqiao": {
+   "name": "Kuahuqiao",
+   "label": "Kuahuqiao",
+   "summary": "Neolithic culture of northeastern Zhejiang, noted for a dugout canoe, a lacquered bow and rice remains."
+  },
+  "hemudu": {
+   "name": "Hemudu",
+   "label": "Hemudu",
+   "summary": "Neolithic culture of the Ningshao Plain, known for pile-dwellings, rice cultivation and bone spades."
+  },
+  "majiabang": {
+   "name": "Majiabang",
+   "label": "Majiabang",
+   "summary": "Neolithic culture around Lake Tai, known for rice cultivation, jade objects and prone burials."
+  },
+  "beixin": {
+   "name": "Beixin",
+   "label": "Beixin",
+   "summary": "Middle Neolithic culture of southern Shandong and northern Jiangsu; ground stone tools and millet farming developed."
+  },
+  "dawenkou": {
+   "name": "Dawenkou",
+   "label": "Dawenkou",
+   "summary": "Late Neolithic culture of Haidai (the Shandong region); painted pottery, ivory objects and marked social differentiation."
+  },
+  "daxi": {
+   "name": "Daxi",
+   "label": "Daxi",
+   "summary": "Late Neolithic culture from the Three Gorges to western Jianghan, known for painted pottery and flexed burials."
+  },
+  "tangjiagang": {
+   "name": "Tangjiagang",
+   "label": "Tangjiagang",
+   "summary": "Neolithic culture of western Dongting Lake, with developed white pottery and impressed pottery."
+  },
+  "gaomiao": {
+   "name": "Gaomiao",
+   "label": "Gaomiao",
+   "summary": "Neolithic culture of the Yuan River basin, famous for white pottery with bird-and-fang motifs."
+  },
+  "yangshao": {
+   "name": "Yangshao",
+   "label": "Yangshao",
+   "summary": "Core Late Neolithic culture of the middle Yellow River; painted pottery flourished; Banpo and Miaodigou types had wide influence."
+  },
+  "majiayao": {
+   "name": "Majiayao",
+   "label": "Majiayao",
+   "summary": "Late Neolithic to Chalcolithic culture of Gansu–Qinghai; painted pottery at its height, with successive Majiayao, Banshan and Machang types."
+  },
+  "zhaobaogou": {
+   "name": "Zhaobaogou",
+   "label": "Zhaobaogou",
+   "summary": "Neolithic culture of the West Liao River basin, characterised by incised geometric pottery and vessels with bird and animal motifs."
+  },
+  "hongshan": {
+   "name": "Hongshan",
+   "label": "Hongshan",
+   "summary": "Late Neolithic culture of the West Liao River basin, famous for jade dragons, the Goddess Temple and stone-cairn tombs."
+  },
+  "songze": {
+   "name": "Songze",
+   "label": "Songze",
+   "summary": "Late Neolithic culture around Lake Tai; succeeds Majiabang and leads into Liangzhu."
+  },
+  "lingjiatan": {
+   "name": "Lingjiatan",
+   "label": "Lingjiatan",
+   "summary": "Late Neolithic culture of the Chaohu basin; fine jade objects, notably the jade turtle and jade plaque."
+  },
+  "qujialing": {
+   "name": "Qujialing",
+   "label": "Qujialing",
+   "summary": "Late Neolithic culture of the Jianghan Plain; eggshell painted pottery and groups of walled settlements emerged."
+  },
+  "liangzhu": {
+   "name": "Liangzhu",
+   "label": "Liangzhu",
+   "summary": "Late Neolithic culture around Lake Tai; Liangzhu ancient city, peripheral hydraulic works and a jade-cong ritual system provide key evidence for an early state."
+  },
+  "shijiahe": {
+   "name": "Shijiahe",
+   "label": "Shijiahe",
+   "summary": "Chalcolithic culture of Jianghan; famous for Shijiahe ancient city and the jades from Xiaojiawuji."
+  },
+  "shandonglongshan": {
+   "name": "Shandong Longshan",
+   "label": "Shandong Longshan",
+   "summary": "Chalcolithic culture of Haidai; known for eggshell black-pottery stem cups and walled settlements."
+  },
+  "wangwan": {
+   "name": "Wangwan III",
+   "label": "Wangwan III",
+   "summary": "Longshan-period culture of western Henan; walled sites such as Wangchenggang and Wadian appeared."
+  },
+  "taosi": {
+   "name": "Taosi",
+   "label": "Taosi",
+   "summary": "Chalcolithic culture of the Linfen Basin in southern Shanxi, famous for the Taosi walled settlement, its observatory-ceremonial area and red-ink pottery signs. The schematic extent covers the Linfen Basin core around Taosi and excludes the Yuncheng Basin (Dongxiafeng) and the northwestern edge of Wangwan III."
+  },
+  "shimao": {
+   "name": "Shimao",
+   "label": "Shimao",
+   "summary": "Longshan-period culture of northern Shaanxi; represented by Shimao stone city, stone carvings and Huangchengtai."
+  },
+  "qijia": {
+   "name": "Qijia",
+   "label": "Qijia",
+   "summary": "Chalcolithic culture of Gansu–Ningxia–Qinghai; metallurgy, jade discs and basket-marked pottery flourished."
+  },
+  "baodun": {
+   "name": "Baodun",
+   "label": "Baodun",
+   "summary": "Late Neolithic walled-town group of the Chengdu Plain; represented by eight walled towns including Baodun."
+  },
+  "xiaoheyan": {
+   "name": "Xiaoheyan",
+   "label": "Xiaoheyan",
+   "summary": "Late Neolithic culture of the West Liao River region; succeeds Hongshan and precedes Lower Xiajiadian."
+  },
+  "laohushan": {
+   "name": "Laohushan",
+   "label": "Laohushan",
+   "summary": "Longshan-period culture of the hills of central-southern Inner Mongolia; stone-walled settlements occur in groups."
+  },
+  "xiajiadian": {
+   "name": "Lower Xiajiadian",
+   "label": "Lower Xiajiadian",
+   "summary": "Bronze Age culture of the Yan–Liao area; fort-like settlements and painted pottery."
+  },
+  "erlitou": {
+   "name": "Erlitou",
+   "label": "Erlitou",
+   "summary": "Early Bronze Age culture of western Henan and southern Shanxi; palace city, turquoise objects and bronze ritual vessels are often linked to the Xia. The lower limit is taken here as 1600 BCE (roughly meeting the Xia–Shang transition), ending the former overlap with Erligang."
+  },
+  "xinzhai": {
+   "name": "Xinzhai",
+   "label": "Xinzhai",
+   "summary": "Transitional culture of central Henan between the late Longshan and early Erlitou."
+  },
+  "xiaqiyuan": {
+   "name": "Xiaqiyuan",
+   "label": "Xiaqiyuan",
+   "summary": "Proto-Shang Bronze Age culture of southern Hebei, regarded as an important branch of pre-Shang culture."
+  },
+  "yueshi": {
+   "name": "Yueshi",
+   "label": "Yueshi",
+   "summary": "Bronze Age culture of Haidai, succeeding Shandong Longshan and generally associated with the Dongyi."
+  },
+  "erligang": {
+   "name": "Erligang",
+   "label": "Erligang",
+   "summary": "Early Shang Bronze Age culture, represented by Zhengzhou Shang City and Yanshi Shang City. Panlongcheng culture is listed separately and is not part of this cultural polygon."
+  },
+  "panlongcheng": {
+   "name": "Panlongcheng",
+   "label": "Panlongcheng",
+   "summary": "Early Shang Bronze Age culture of the Jianghan Plain, represented by the Panlongcheng city site in Huangpi, Wuhan. Some scholars regard it as the Panlongcheng type of Erligang culture; here it is listed separately as Panlongcheng culture."
+  },
+  "sanxingdui": {
+   "name": "Sanxingdui",
+   "label": "Sanxingdui",
+   "summary": "Bronze Age culture of the Chengdu Plain, famous for bronze sacred trees, protruding-eye masks and gold staffs."
+  },
+  "jinsha": {
+   "name": "Jinsha",
+   "label": "Jinsha",
+   "summary": "Bronze Age culture of the Chengdu Plain, represented by the Sun and Immortal Birds gold foil and gold masks; dates in this map are cut off at 1046 BCE."
+  },
+  "wucheng": {
+   "name": "Wucheng",
+   "label": "Wucheng",
+   "summary": "Bronze Age culture of the Gan River basin; Wucheng city site, bronzes and proto-porcelain."
+  },
+  "siba": {
+   "name": "Siba",
+   "label": "Siba",
+   "summary": "Bronze Age culture of the Hexi Corridor; painted pottery and bronze objects used together."
+  },
+  "xindian": {
+   "name": "Xindian",
+   "label": "Xindian",
+   "summary": "Bronze Age culture of Gansu–Qinghai; two-handled jars, painted pottery and cremation."
+  },
+  "siwa": {
+   "name": "Siwa",
+   "label": "Siwa",
+   "summary": "Bronze Age culture of the Tao River basin, distinguished by saddle-mouthed pottery jars."
+  },
+  "kayue": {
+   "name": "Kayue",
+   "label": "Kayue",
+   "summary": "Bronze Age culture of eastern Qinghai; farming and herding combined, bronze and painted pottery coexist."
+  },
+  "xiaohe_culture": {
+   "name": "Xiaohe",
+   "label": "Xiaohe",
+   "summary": "Bronze Age culture of the Lop Nur region; boat-shaped coffins, woollen textiles and ephedra twigs."
+  },
+  "xinle": {
+   "name": "Xinle",
+   "label": "Xinle",
+   "summary": "Neolithic culture of the lower Liao River; semi-subterranean houses and jet objects."
+  },
+  "karuo": {
+   "name": "Karuo",
+   "label": "Karuo",
+   "summary": "Neolithic culture of eastern Tibet; stone-walled semi-subterranean houses and millet cultivation."
+  },
+  "qugong": {
+   "name": "Qugong",
+   "label": "Qugong",
+   "summary": "Bronze Age culture of the Lhasa River valley; black pottery and bronze mirrors."
+  },
+  "dingshishan": {
+   "name": "Dingshishan",
+   "label": "Dingshishan",
+   "summary": "Shell-mound culture of the Yong River basin in Nanning."
+  },
+  "tanshishan": {
+   "name": "Tanshishan",
+   "label": "Tanshishan",
+   "summary": "Late Neolithic culture of the lower Min River, with strong maritime characteristics."
+  },
+  "dabenkeng": {
+   "name": "Dabenkeng",
+   "label": "Dabenkeng",
+   "summary": "Early Neolithic culture of Taiwan, known for cord-marked pottery."
+  },
+  "yuanshan": {
+   "name": "Yuanshan",
+   "label": "Yuanshan",
+   "summary": "Late Neolithic culture of the Taipei Basin; shouldered stone adzes and shell middens."
+  },
+  "beinan": {
+   "name": "Beinan",
+   "label": "Beinan",
+   "summary": "Prehistoric culture of Taitung; slate coffins and jade objects."
+  },
+  "shixia": {
+   "name": "Shixia",
+   "label": "Shixia",
+   "summary": "Late Neolithic culture of northern Guangdong; rice farming, jade objects and the Shixia site."
+  },
+  "zhouyuan": {
+   "name": "Proto-Zhou",
+   "label": "Proto-Zhou",
+   "summary": "Early Bronze Age culture of the Zhou people in western Shaanxi; represented by Nianzipo, Zhengjiapo and Zhouyuan sites."
+  },
+  "maqiao": {
+   "name": "Maqiao",
+   "label": "Maqiao",
+   "summary": "Bronze Age culture around Lake Tai; stamped hard pottery and proto-porcelain."
+  },
+  "guangfulin": {
+   "name": "Guangfulin",
+   "label": "Guangfulin",
+   "summary": "Early Bronze Age culture of the Shanghai area, containing northern cultural elements."
+  },
+  "haochuan": {
+   "name": "Haochuan",
+   "label": "Haochuan",
+   "summary": "Late Neolithic to Chalcolithic culture of southwestern Zhejiang; jade and stone yue axes."
+  },
+  "xuejiagang": {
+   "name": "Xuejiagang",
+   "label": "Xuejiagang",
+   "summary": "Late Neolithic culture of southwestern Anhui; perforated stone knives and fine jade objects."
+  },
+  "beiyinyangying": {
+   "name": "Beiyinyangying",
+   "label": "Beiyinyangying",
+   "summary": "Late Neolithic culture of the Ning–Zhen area; painted pottery and jade."
+  },
+  "longqiuzhuang": {
+   "name": "Longqiuzhuang",
+   "label": "Longqiuzhuang",
+   "summary": "Neolithic culture of east-central Jianghuai; rice farming and incised pottery sherds."
+  },
+  "zhukaigou": {
+   "name": "Zhukaigou",
+   "label": "Zhukaigou",
+   "summary": "Late Longshan to early Shang culture of the eastern Ordos Plateau, named after Zhukaigou; located in the northern farming–pastoral ecotone."
+  },
+  "xiaonanshan": {
+   "name": "Xiaonanshan",
+   "label": "Xiaonanshan",
+   "summary": "Early Neolithic culture of the Ussuri River basin (represented by Phase II remains at Xiaonanshan), known for large-scale stone-cairn cemeteries and numerous jades. Over 200 jade slotted rings, rings, tubes, beads and disc ornaments have been found — the earliest known jade assemblage in China and an important source of systematic jade use in East Asia."
+  },
+  "beifudi": {
+   "name": "Beifudi I",
+   "label": "Beifudi I",
+   "summary": "Middle Neolithic culture of the Yi County area on the northern Taihang piedmont, characterised by straight-walled basin-shaped vessels and ring-footed pottery supports; broadly contemporary with Cishan and part of the same straight-walled basin tradition. Once discussed together with Cishan, it is now usually called Beifudi Phase I culture."
+  }
+ },
+ "sites": {
+  "shangshan_site": {
+   "name": "Shangshan Site",
+   "note": "Type site of Shangshan culture; carbon-tempered red-slipped pottery and cultivated rice remains."
+  },
+  "qiaotou": {
+   "name": "Qiaotou Site",
+   "note": "Late Shangshan moated settlement."
+  },
+  "xiaohuangshan": {
+   "name": "Xiaohuangshan Site",
+   "note": "Important site of Shangshan culture."
+  },
+  "xianrendong_site": {
+   "name": "Xianrendong Site",
+   "note": "Early sandy-tempered pottery sherds found."
+  },
+  "diaotonghuan": {
+   "name": "Diaotonghuan Site",
+   "note": "Cave site; rice phytoliths discovered."
+  },
+  "pengtoushan_site": {
+   "name": "Pengtoushan Site",
+   "note": "Type site of Pengtoushan culture."
+  },
+  "bashidang": {
+   "name": "Bashidang Site",
+   "note": "Moated settlement; rice grains about 8,000 years old."
+  },
+  "peiligang_site": {
+   "name": "Peiligang Site",
+   "note": "Type site of Peiligang culture."
+  },
+  "jiahu": {
+   "name": "Jiahu Site",
+   "note": "Major Peiligang-period site, c. 9000–7500 BP (c. 7050–5550 BCE); yielded seven-hole bone flutes, incised signs and rice remains."
+  },
+  "shigu": {
+   "name": "Shigu Site",
+   "note": "Peiligang and Yangshao cultural deposits superimposed."
+  },
+  "cishan_site": {
+   "name": "Cishan Site",
+   "note": "Millet-storage pits, stone grinding slabs and rollers found."
+  },
+  "beifudi": {
+   "name": "Beifudi Site",
+   "note": "Type site of Beifudi Phase I culture; incised pottery masks. Phase I is dated c. 6000–5000 BCE, broadly contemporary with Cishan but with a clearly distinct pottery assemblage; now usually called Beifudi Phase I culture."
+  },
+  "dadiwan": {
+   "name": "Dadiwan Site",
+   "note": "Occupied from Dadiwan Phase I through Yangshao culture; extensive area."
+  },
+  "laoguantai_site": {
+   "name": "Laoguantai Site",
+   "note": "Type site of Laoguantai culture."
+  },
+  "beishouling": {
+   "name": "Beishouling Site",
+   "note": "Representative site of the Banpo type, Yangshao culture."
+  },
+  "xinglongwa_site": {
+   "name": "Xinglongwa Site",
+   "note": "Well-preserved moated settlement, called China's earliest village."
+  },
+  "chahai": {
+   "name": "Chahai Site",
+   "note": "Stone-pile dragon and some of the earliest true jade objects."
+  },
+  "baiyinchanghan": {
+   "name": "Baiyinchanghan Site",
+   "note": "Major Xinglongwa settlement."
+  },
+  "houli_site": {
+   "name": "Houli Site",
+   "note": "Type site of Houli culture."
+  },
+  "xiaojingshan": {
+   "name": "Xiaojingshan Site",
+   "note": "Houli culture moated settlement."
+  },
+  "kuahuqiao_site": {
+   "name": "Kuahuqiao Site",
+   "note": "Dugout canoe, lacquered bow and rice remains."
+  },
+  "hemudu_site": {
+   "name": "Hemudu Site",
+   "note": "Pile-dwellings and rice remains."
+  },
+  "tianluoshan": {
+   "name": "Tianluoshan Site",
+   "note": "Large Hemudu culture settlement."
+  },
+  "fujiashan": {
+   "name": "Fujiashan Site",
+   "note": "Important Hemudu culture site."
+  },
+  "majiabang_site": {
+   "name": "Majiabang Site",
+   "note": "Type site of Majiabang culture."
+  },
+  "luojiajiao": {
+   "name": "Luojiajiao Site",
+   "note": "Rice grains and white pottery found."
+  },
+  "weidun": {
+   "name": "Weidun Site",
+   "note": "Important Majiabang culture site."
+  },
+  "beixin_site": {
+   "name": "Beixin Site",
+   "note": "Type site of Beixin culture."
+  },
+  "dawenkou_site": {
+   "name": "Dawenkou Site",
+   "note": "Type site of Dawenkou culture; the cemetery reflects wealth differentiation."
+  },
+  "huating": {
+   "name": "Huating Site",
+   "note": "Important cemetery reflecting north–south cultural exchange within Dawenkou culture."
+  },
+  "jiaojia": {
+   "name": "Jiaojia Site",
+   "note": "Late Dawenkou walled town and high-status burials."
+  },
+  "sanlihe": {
+   "name": "Sanlihe Site",
+   "note": "Important site from Dawenkou to Longshan culture."
+  },
+  "daxi_site": {
+   "name": "Daxi Site",
+   "note": "Type site of Daxi culture."
+  },
+  "chengtoushan": {
+   "name": "Chengtoushan Site",
+   "note": "One of China's earliest rice paddies and walled towns."
+  },
+  "guanmiao": {
+   "name": "Guanmiao Site",
+   "note": "Important Daxi culture site."
+  },
+  "tangjiagang_site": {
+   "name": "Tangjiagang Site",
+   "note": "Type site of Tangjiagang culture; fine white pottery plates."
+  },
+  "gaomiao_site": {
+   "name": "Gaomiao Site",
+   "note": "Type site of Gaomiao culture; white pottery with bird motifs."
+  },
+  "banpo": {
+   "name": "Banpo Site",
+   "note": "Type site of the Banpo type, Yangshao culture."
+  },
+  "jiangzhai": {
+   "name": "Jiangzhai Site",
+   "note": "Yangshao settlement with moat and concentric layout."
+  },
+  "miaodigou": {
+   "name": "Miaodigou Site",
+   "note": "Type site of the Miaodigou type, Yangshao culture."
+  },
+  "xipo": {
+   "name": "Xipo Site",
+   "note": "Large central settlement of the Miaodigou type."
+  },
+  "dahecun": {
+   "name": "Dahecun Site",
+   "note": "Type site of the Dahecun type, Yangshao culture; painted double-handled pot."
+  },
+  "shuanghuaishu": {
+   "name": "Shuanghuaishu Site",
+   "note": "Large capital-like settlement of the late Yangshao period."
+  },
+  "majiayao_site": {
+   "name": "Majiayao Site",
+   "note": "Type site of Majiayao culture."
+  },
+  "liuwan": {
+   "name": "Liuwan Cemetery",
+   "note": "Large painted-pottery cemetery."
+  },
+  "dahezhuang": {
+   "name": "Dahezhuang Site",
+   "note": "Important site from Majiayao to Qijia culture."
+  },
+  "linjia": {
+   "name": "Linjia Site",
+   "note": "One of the earliest bronze knives found."
+  },
+  "zhaobaogou_site": {
+   "name": "Zhaobaogou Site",
+   "note": "Type site of Zhaobaogou culture; incised geometric pottery."
+  },
+  "niuheliang": {
+   "name": "Niuheliang Site",
+   "note": "Goddess Temple, stone-cairn tombs and jade objects."
+  },
+  "hongshanhou": {
+   "name": "Hongshanhou Site",
+   "note": "Type site of Hongshan culture."
+  },
+  "dongshanzui": {
+   "name": "Dongshanzui Site",
+   "note": "Hongshan culture ritual site."
+  },
+  "songze_site": {
+   "name": "Songze Site",
+   "note": "Type site of Songze culture."
+  },
+  "dongshancun": {
+   "name": "Dongshancun Site",
+   "note": "High-status Songze culture burials."
+  },
+  "lingjiatan_site": {
+   "name": "Lingjiatan Site",
+   "note": "Lingjiatan jade objects and altar."
+  },
+  "qujialing_site": {
+   "name": "Qujialing Site",
+   "note": "Type site of Qujialing culture."
+  },
+  "liangzhu_gucheng": {
+   "name": "Liangzhu Ancient City Site (Mojiaoshan)",
+   "note": "Capital of Liangzhu culture; World Cultural Heritage Site."
+  },
+  "fanshan": {
+   "name": "Fanshan Cemetery",
+   "note": "High-status cemetery yielding the King of Jade Cong and King of Jade Yue."
+  },
+  "yaoshan": {
+   "name": "Yaoshan Altar",
+   "note": "Liangzhu culture altar and high-status burials."
+  },
+  "huiguanshan": {
+   "name": "Huiguanshan Site",
+   "note": "Liangzhu culture altar and burials."
+  },
+  "sidun": {
+   "name": "Sidun Site",
+   "note": "Important Liangzhu site; sets of jade cong and bi discs."
+  },
+  "fuquanshan": {
+   "name": "Fuquanshan Site",
+   "note": "Liangzhu high-status cemetery and altar."
+  },
+  "shijiahe_site": {
+   "name": "Shijiahe Site",
+   "note": "Type site of Shijiahe culture; large ancient city."
+  },
+  "xiaojiawu": {
+   "name": "Xiaojiawuji Site",
+   "note": "Fine jade objects found."
+  },
+  "dengjiawan": {
+   "name": "Dengjiawan Site",
+   "note": "Shijiahe culture ritual remains."
+  },
+  "chengziya": {
+   "name": "Chengziya Site",
+   "note": "Type site of Longshan culture."
+  },
+  "liangchengzhen": {
+   "name": "Liangchengzhen Site",
+   "note": "Large central settlement of Haidai Longshan culture."
+  },
+  "dinggong": {
+   "name": "Dinggong Site",
+   "note": "Longshan walled town; Dinggong pottery signs found."
+  },
+  "wangwan_site": {
+   "name": "Wangwan Site",
+   "note": "Type site of Wangwan III culture."
+  },
+  "wangchenggang": {
+   "name": "Wangchenggang Site",
+   "note": "Longshan walled town; suggested as Yu's capital Yangcheng."
+  },
+  "wadian": {
+   "name": "Wadian Site",
+   "note": "Large Longshan culture settlement."
+  },
+  "meishan": {
+   "name": "Meishan Site",
+   "note": "Important late Longshan culture site."
+  },
+  "taosi_site": {
+   "name": "Taosi Site",
+   "note": "Capital of Taosi culture; observatory-ceremonial area and red-ink pottery signs."
+  },
+  "shimao_site": {
+   "name": "Shimao Site",
+   "note": "One of the largest Longshan-period stone cities; Huangchengtai and stone carvings."
+  },
+  "qijiaping": {
+   "name": "Qijiaping Site",
+   "note": "Type site of Qijia culture."
+  },
+  "lajia": {
+   "name": "Lajia Site",
+   "note": "Qijia culture settlement preserving remains of a disaster moment."
+  },
+  "huangniangniangtai": {
+   "name": "Huangniangniangtai Site",
+   "note": "Important Qijia culture site; bronze objects found."
+  },
+  "baodun_site": {
+   "name": "Baodun Site",
+   "note": "Type site of Baodun culture; one of the earliest walled towns on the Chengdu Plain."
+  },
+  "mangcheng": {
+   "name": "Mangcheng Site",
+   "note": "Baodun culture walled town."
+  },
+  "pixian_gu": {
+   "name": "Pixian Ancient City Site",
+   "note": "Baodun culture walled town."
+  },
+  "xiaoheyan_site": {
+   "name": "Xiaoheyan Site",
+   "note": "Type site of Xiaoheyan culture."
+  },
+  "laohushan_site": {
+   "name": "Laohushan Site",
+   "note": "Type site of Laohushan culture; stone-walled settlements."
+  },
+  "xiajiadian_site": {
+   "name": "Xiajiadian Site",
+   "note": "Type site of Lower Xiajiadian culture."
+  },
+  "dadianzi": {
+   "name": "Dadianzi Site",
+   "note": "Large Lower Xiajiadian cemetery; painted pottery."
+  },
+  "erlitou_site": {
+   "name": "Erlitou Site",
+   "note": "Capital of Erlitou culture; palace city and turquoise dragon."
+  },
+  "dashigu": {
+   "name": "Dashigu Site",
+   "note": "Erlitou culture walled town."
+  },
+  "dongxiafeng": {
+   "name": "Dongxiafeng Site",
+   "note": "Important Erlitou culture site in southern Shanxi."
+  },
+  "xinzhai_site": {
+   "name": "Xinzhai Site",
+   "note": "Type site of Xinzhai culture; moat and large buildings found."
+  },
+  "xiaqiyuan_site": {
+   "name": "Xiaqiyuan Site",
+   "note": "Type site of Xiaqiyuan culture."
+  },
+  "yueshi_site": {
+   "name": "Yueshi Site",
+   "note": "Type site of Yueshi culture."
+  },
+  "yinjiacheng": {
+   "name": "Yinjiacheng Site",
+   "note": "Important Yueshi culture site."
+  },
+  "zhengzhou_shangcheng": {
+   "name": "Zhengzhou Shang City Site",
+   "note": "Early Shang capital; double city walls and a bronze hoard."
+  },
+  "yanshi_shangcheng": {
+   "name": "Yanshi Shang City Site",
+   "note": "Early Shang capital; palace city and storehouses."
+  },
+  "panlongcheng": {
+   "name": "Panlongcheng Site",
+   "note": "Type site of Panlongcheng culture / southern city of the early Shang; city walls and palace foundations; c. 1600–1350 BCE."
+  },
+  "yinruins": {
+   "name": "Yinxu Site",
+   "note": "Yinxu: capital of the late Shang (c. 1350–1046 BCE), the most important source of oracle-bone inscriptions and bronzes. Under the two-track rule, Late Shang belongs to the dynastic layer; Yinxu is labelled only as a site and is not assigned to a culture called “Yinxu culture”."
+  },
+  "huanbei": {
+   "name": "Huanbei Shang City Site",
+   "note": "Huanbei Shang City: a middle Shang capital site (c. 1350–1300 BCE); the Late Shang period is shown in the dynastic layer; this site is shown only as a site point."
+  },
+  "subutun": {
+   "name": "Subutun Cemetery",
+   "note": "Subutun cemetery: a major late Shang regional polity cemetery in the east (c. 1350–1046 BCE); shown only as a site point, not inside a cultural colour area."
+  },
+  "sanxingdui_site": {
+   "name": "Sanxingdui Site",
+   "note": "Capital of Sanxingdui culture; bronze sacred trees and protruding-eye masks."
+  },
+  "jinsha_site": {
+   "name": "Jinsha Site",
+   "note": "Ancient Shu capital at Jinsha; Sun and Immortal Birds gold foil."
+  },
+  "wucheng_site": {
+   "name": "Wucheng Site",
+   "note": "Type site of Wucheng culture; southern Shang city."
+  },
+  "dayangzhou": {
+   "name": "Xingan Dayangzhou Great Tomb",
+   "note": "Great Shang bronze tomb."
+  },
+  "sibatan": {
+   "name": "Sibatan Site",
+   "note": "Type site of Siba culture."
+  },
+  "huoshaogou": {
+   "name": "Huoshaogou Site",
+   "note": "Important Siba culture cemetery."
+  },
+  "xindian_site": {
+   "name": "Xindian Site",
+   "note": "Type site of Xindian culture."
+  },
+  "siwatai": {
+   "name": "Siwashan Site",
+   "note": "Type site of Siwa culture."
+  },
+  "kayue_site": {
+   "name": "Kayue Site",
+   "note": "Type site of Kayue culture."
+  },
+  "xiaohe_site": {
+   "name": "Xiaohe Cemetery",
+   "note": "Xiaohe culture cemetery; boat-shaped wooden coffins and woollen textiles."
+  },
+  "gumugou": {
+   "name": "Gumugou Cemetery",
+   "note": "Bronze Age cemetery on the lower Kongque (Peacock) River."
+  },
+  "xinle_site": {
+   "name": "Xinle Site",
+   "note": "Type site of Xinle culture."
+  },
+  "karuo_site": {
+   "name": "Karuo Site",
+   "note": "Type site of Karuo culture; stone-walled buildings."
+  },
+  "qugong_site": {
+   "name": "Qugong Site",
+   "note": "Type site of Qugong culture."
+  },
+  "zengpiyan_site": {
+   "name": "Zengpiyan Site",
+   "note": "Type locality of the Zengpiyan remains."
+  },
+  "dingshishan_site": {
+   "name": "Dingshishan Site",
+   "note": "Type site of Dingshishan culture."
+  },
+  "tanshishan_site": {
+   "name": "Tanshishan Site",
+   "note": "Type site of Tanshishan culture."
+  },
+  "dabenkeng_site": {
+   "name": "Dabenkeng Site",
+   "note": "Type site of Dabenkeng culture."
+  },
+  "yuanshan_site": {
+   "name": "Yuanshan Site",
+   "note": "Type site of Yuanshan culture."
+  },
+  "beinan_site": {
+   "name": "Beinan Site",
+   "note": "Beinan culture slate-coffin cemetery."
+  },
+  "shixia_site": {
+   "name": "Shixia Site",
+   "note": "Type site of Shixia culture."
+  },
+  "zhouyuan_site": {
+   "name": "Zhouyuan Site",
+   "note": "Important capital from the Proto-Zhou to Western Zhou period."
+  },
+  "zhengjiapo": {
+   "name": "Zhengjiapo Site",
+   "note": "Important Proto-Zhou culture site."
+  },
+  "nianzipo": {
+   "name": "Nianzipo Site",
+   "note": "Important Proto-Zhou culture site."
+  },
+  "maqiao_site": {
+   "name": "Maqiao Site",
+   "note": "Type site of Maqiao culture."
+  },
+  "guangfulin_site": {
+   "name": "Guangfulin Site",
+   "note": "Type site of Guangfulin culture."
+  },
+  "haochuan_site": {
+   "name": "Haochuan Site",
+   "note": "Type site of Haochuan culture."
+  },
+  "xuejiagang_site": {
+   "name": "Xuejiagang Site",
+   "note": "Type site of Xuejiagang culture."
+  },
+  "beiyinyangying_site": {
+   "name": "Beiyinyangying Site",
+   "note": "Type site of Beiyinyangying culture."
+  },
+  "longqiuzhuang_site": {
+   "name": "Longqiuzhuang Site",
+   "note": "Type site of Longqiuzhuang culture."
+  },
+  "zhukaigou_site": {
+   "name": "Zhukaigou Site",
+   "note": "Type site of Zhukaigou culture on the eastern Ordos Plateau; video ① dates the site from c. 2200 to 1600 BCE."
+  },
+  "xiaonanshan_site": {
+   "name": "Xiaonanshan Site",
+   "note": "Located southeast of Raohe Town, Raohe County, Shuangyashan, Heilongjiang, on the left bank of the Ussuri River (134°01′16″E, 46°47′13″N). Represented by Phase II remains of Xiaonanshan culture, c. 9200–8600 BP (c. 7250–6650 BCE); more than 200 jade slotted rings, rings, tubes, beads and disc ornaments were found — the earliest known jade assemblage in China. The site also contains early pottery remains of c. 17,000–13,000 BP and later phases; only the Phase II jade-working culture is shown on this map."
+  },
+  "donghulin_site": {
+   "name": "Donghulin Site",
+   "note": "Located west of Donghulin Village, Zhaitang Town, Mentougou District, Beijing, on the third terrace north of the Qingshui River (c. 115°44′E, 39°59′N); c. 11,000–9000 BP (c. 9050–7050 BCE); yielded early pottery, ground stone tools and burials."
+  },
+  "zhuannian_site": {
+   "name": "Zhuannian Site",
+   "note": "Located west of Zhuannian Village, Baoshan Town, Huairou District, Beijing, on the second terrace of the Bai River; radiocarbon dates of c. 9200–9800 BP, about 10,000 years BP after tree-ring calibration (c. 8050–7050 BCE); early pottery coexists with flaked, microlithic and ground stone tools."
+  },
+  "nanzhuangtou_site": {
+   "name": "Nanzhuangtou Site",
+   "note": "Located about 2 km northeast of Nanzhuangtou Village, Xushui District, Baoding, Hebei, between the Ping and Jizhua rivers; c. 10,500–9700 BP (c. 8550–7750 BCE), one of the earliest Neolithic sites in North China."
+  },
+  "lijlagou_site": {
+   "name": "Lijiagou Site",
+   "note": "Located west of Lijiagou Village, Yuecun Town, Xinmi, Henan (c. 113.524°E, 34.565°N); a Upper Palaeolithic–Neolithic transitional site of c. 10,500–8600 BP (c. 8550–6650 BCE) with a continuous cultural deposit."
+  },
+  "bianbiandong_site": {
+   "name": "Bianbiandong Site (Beitaohuaping Site)",
+   "note": "Located on Beiyuanzi Hill north of Beitaohuaping Village, Zhangjiapo Town, Yiyuan County, Zibo, Shandong (c. 118°28′27″E, 36°33′39″N); an Early Neolithic cave site of c. 9000–10,000 BP (c. 8050–7050 BCE).",
+   "label": "Bianbiandong Site"
+  },
+  "zhaojiaxuyao_site": {
+   "name": "Zhaojiaxuyao Site",
+   "note": "Located east of Zhuangyue Road and south of Yingying Road, Linzi District, Zibo, Shandong (c. 118°03′E, 36°48′N); c. 11,000–15,000 BP (c. 13050–9050 BCE), an Upper Palaeolithic–Neolithic transitional site with extensive burnt-earth deposits."
+  }
+ },
+ "timeline": {
+  "0": "The Younger Dryas begins. Afterwards, Palaeolithic groups become markedly more mobile and their subsistence economy broadens, laying the foundations for the transition to the Neolithic.\nSea level rises to −50 m.",
+  "1": "Shangshan sites in the Puyang River basin, Bianbiandong cave in Yiyuan, Shandong, and Donghulin in Mentougou, Beijing, appear.\nThe transition from the Palaeolithic to the Neolithic is now fully under way.",
+  "2": "Pengtoushan on the Liyang Plain, Shayuan in Shaanxi, Zhuannian in Beijing and other sites appear in succession.\nIn the Early Neolithic, pottery appears in China; some sites of this period also show traces of crop cultivation.",
+  "3": "The Neolithic enters its Middle phase.\nThe Xiaohexi culture arises in western Liaoning.",
+  "4": "The Cishan culture arises in North China.",
+  "5": "The early Pengtoushan culture arises.",
+  "6": "The Jiahu culture in Henan, the Shangshan culture in the Puyang River basin and the Zhangmatun remains in Shandong arise in succession.\nRice remains are found at sites of Pengtoushan, Shangshan and Jiahu; Jiahu also yields turtle shells bearing incised signs and bone flutes.",
+  "7": "Late Shangshan reaches its lower chronological limit.\nPengtoushan enters its middle phase; typical remains spread from Pengtoushan to Bashidang and Shanlonggang.\nEarly Houli in Shandong and the Shunshanji culture in the Huai region arise.\nIn the Central Plains, Jiahu has given way to Peiligang: village communities centred on farming take shape, growing millet and rice.\nThe Amsanri Phase I culture arises on the Korean Peninsula.",
+  "8": "Houli enters Middle Phase II, forming the Yuezhuang type.\nShunshanji develops into Shishanzi.\nPengtoushan enters its late phase: settlements multiply and spread, coexisting with the lower Zaoshi culture.\nThe Kuahuqiao culture arises in Zhejiang.\nIn the Northeast, Xiaohexi gives way to early Xinglongwa; jade appears at its sites.\nThe Laoguantai culture arises in the Wei River basin.",
+  "9": "Peiligang enters Phase II, spreading west as the Bancun type.\nLower Zaoshi inherits from Pengtoushan and forms the Zaoshi type. The Chengbeixi and Huangjiayuan types of Pengtoushan spread more slowly, so their absolute lower limits are somewhat later.\nCishan ends c. 5675 BCE, replaced by Zhenjiangying.",
+  "10": "Peiligang enters Phase III and spreads east, helping bridge the gap between Beixin and Houli.\nHouli enters Late Phase III.\nXinglongwa enters its middle phase, forming the Dongzhai type.\nShishanzi develops into Houjiazhai.\nThe Gaomiao culture arises in the Yuan and Xiang basins; most fine pottery jars are painted.\nLower Xiaozhushan arises in eastern Liaoning.\nNanmuyuan succeeds Chengbeixi.",
+  "11": "Kuahuqiao reaches its chronological end.\nHouli enters Late Phase IV.\nXinglongwa enters its late phase, coexisting with the newly arisen Zhaobaogou.\nShishanzi transitions towards Shuangdun; painted pottery uses a slip technique.\nLower Xinle in Inner Mongolia and Luotuodun in Jiangsu–Zhejiang arise.",
+  "12": "The deglaciation ends; the postglacial marine transgression peaks on the west and south shores of the Bohai.\nQingliangang arises in northern Jiangsu. During Qingliangang times the coastline runs roughly from Ganyu, past Zhongyuntai and the old Huai mouth at Lianshui, west of Jianhu, south to Hai'an Shagang, then turns west.\nBeixin arises in Shandong in Early Phase I; primitive farming in Haidai takes shape. Shuangdun enters Middle Phase II.\nZaoyuan in southern Shanxi succeeds Peiligang and Laoguantai. Early Yangshao arises; Xiapanwang and Zaoyuan/Laoguantai remains are often broadly assigned to Yangshao.\nLuotuodun enters Middle Phase II. Hemudu arises.\nXinglongwa ends c. 5100 BCE. Zhaobaogou enters its middle phase and dominates western Liaoning.\nAmsanri Phase II and Datang arise. Chengbeixi and lower Zaoshi end c. 5000 BCE.",
+  "13": "Liulinxi succeeds Nanmuyuan.\nLuotuodun enters Middle Phase III.\nTangjiagang arises in the middle Yangtze.\nMajiabang arises in the lower Yangtze; bone spades and other farm tools come into wide use. Beiyinyangying arises alongside Majiabang, its first three phases roughly contemporary with Majiabang.\nShuangdun enters Middle Phase III.",
+  "14": "Late Datang succeeds the Qianjiaping type of Gaomiao.\nBeixin enters Middle Phase II.\nThe Dazhang type of Yangshao enters Phase II.\nZhaobaogou enters its late phase; its southern Luanhe type contracts and coexists with the newly arisen Hongshan in the Rehe region.\nEarly Hougang Phase I and Liubaita remain succeed Zhenjiangying.\nLower Shuidong arises.\nShuangdun enters Late Phase IV.",
+  "15": "The Bianfan culture arises in eastern Hubei.\nThe Longqiuzhuang culture arises in east-central Jianghuai.",
+  "16": "Beixin enters Middle Phase III and appears on the Jiaodong Peninsula; Shuangdun enters Late Phase V.\nHougang Phase I enters its middle phase, spreading east and south; westward it crosses the Taihang and reaches central-northern Shanxi and northern Hebei.\nBanpo phase succeeds the Beishouling type of Zaoyuan.\nBaligang type of Yangshao succeeds Dazhang.\nKechuitou on the west coast of the Taiwan Strait and Dabenkeng on the east arise.\nLower Xinle and lower Shuidong end.\nYeongseon-dong succeeds DongSam-dong in the Nakdong basin.\nZhaobaogou ends.",
+  "17": "Xishuipo and Liubaita remain end.\nLuotuodun enters Late Phase IV, coexisting with the Zhuji Loujiaqiao type dominated by Majiabang.\nHougang type of Yangshao succeeds Xiapanwang.\nBeixin enters Late Phase IV.",
+  "18": "Lower Yuxi and Gaomiao end.\nLuotuodun and Beixin enter Late Phase V together.\nBanpo enters Shijia Phase I.\nLongqiuzhuang enters its second-phase early stage.",
+  "19": "The Dongzhuang type of Yangshao forms; Baligang enters Phase II.\nHougang Phase I retreats to the Taihang piedmont; its influence begins to reach Beixin.\nHoujiazhai succeeds Shuangdun.\nBainiyao arises in central-southern Inner Mongolia.\nHuangshanzui arises in southwestern Anhui.",
+  "20": "Banpo enters Shijia Phase II, replacing the Banpo type; remnants of Hougang Phase I move east after its demise and develop with Beixin into Dawenkou. [OCR partly garbled]\nDaxi arises in the middle Yangtze; early walled towns appear, such as Chengtoushan in Li County.\nJiaxiaocun type develops; upper Yuxi arises in Chongqing.\nLongqiuzhuang succeeds Qingliangang; upper Houwa succeeds lower Xiaozhushan; Songze succeeds Majiabang.\nDuiziling succeeds Datang; Youziling succeeds Bianfan.\nHongshan enters its middle phase in Rehe, spreading north as the Nasitai and Hamin Mangha types.",
+  "21": "Yangshao enters the Miaodigou phase, replacing Banpo; remnants of the Hougang phase move east and, with Beixin, develop into Dawenkou. [OCR partly garbled]\nXiawanggong succeeds Baligang.\nBainiyao succeeds Jiaxiaocun.\nUpper Yuxi arises in Chongqing.\nLongqiuzhuang succeeds Qingliangang; upper Houwa succeeds lower Xiaozhushan; Songze succeeds Majiabang.\nDuiziling succeeds Datang; Youziling succeeds Bianfan.\nHongshan enters its middle phase in Rehe, spreading north as Nasitai and Hamin Mangha types.",
+  "22": "Daxi enters a later phase and forms the Zhongbaodao type. [OCR partly garbled] Its pottery remains mainly sandy-tempered, with carbon-tempered wares declining.\nDawenkou enters Early Phase II.",
+  "23": "Yangshao enters the middle Miaodigou phase; Miaodigou succeeds Dongzhuang. [OCR partly garbled]\nYangshao spreads north as the upper Jingshui and Jinnan types and west as the western Guanzhong and upper Wei types.\nHaishengbulang succeeds Bainiyao, forming Ashan Phase II, Haishengbulang and Miaozigou types.\nDawenkou enters Early Phase IV.",
+  "24": "Houjiazhai ends. [OCR garbled]\nXiaoheyan arises and coexists with Hongshan.\nDawenkou advances; Yangshao spreads north as upper Jingshui and west as western Guanzhong and upper Wei types.\nSongze enters its late phase. Lingjiatan yields a large ritual elite burial with fine jade cong, huang and other ritual objects.\nDaxi enters its late phases.",
+  "25": "The Qinwangzhai type of Yangshao succeeds Shigu and spreads southeast; Zhujiatai succeeds Xiawanggong. Diaoyutai develops into... and the Tiansikong type of Yangshao. [OCR partly garbled]\nDawenkou enters Middle Phase VI, forming Huating, Wucun, Sanlihe and Fuzhuang types.\nSongze enters its late phase. Lingjiatan yields large ritual... [OCR garbled]\nYouziling's Chengtoushan type succeeds Guanmiao of Daxi... [OCR partly garbled]\nXuejiagang succeeds Huangshanzui, influenced by Songze, Beiyinyangying, Dawenkou and Youziling; forms Xuejiagang type and southward Zhengjia'ao type.\nPianbaozi and middle Xiaozhushan succeed upper Houwa.\nLower Tanshishan succeeds Kechuitou.",
+  "26": "The Dasikong type of Yangshao enters Phase II.",
+  "27": "The Zhongbaodao type of Daxi and Wuzhuang remain end.\nYangshao's Miaodigou phase enters its late stage; Dasikong enters Phase III.\nYingpanshan arises in Sichuan.\nDawenkou enters Middle Phase VII.\nLiangzhu replaces Songze.",
+  "28": "Daiziping Phase I arises, coexisting with Duiziling.\nQujialing type succeeds Youziling type; rice farming in the middle Yangtze prospers further.\nShilingxia type of Majiayao succeeds upper Wei of Yangshao.\nYingpanshan enters Phase II.",
+  "29": "Qujialing flourishes: large groups of walled towns appear and fully replace Youziling; Diaolongbei Phase III and Yuxiping arise.\nDasikong of Yangshao enters Phase IV; Yijing, Banpo Phase IV and Xiwangcun types succeed Jinzhong, Quanhu and Miaodigou types.\nXiaoheyan spreads south and forms Xueshan Phase I.\nDawenkou enters Middle Phase VIII.\nGuiyuanqiao arises in Sichuan.",
+  "30": "Mengzhuang early Longshan and Dongwannian succeed Dasikong of Yangshao; Dahecun of Yangshao succeeds Qinwangzhai.\nMajiayao type succeeds Shilingxia.\nLongqiuzhuang, Duiziling and Hongshan end.\nLiangzhu expands north; palaces and peripheral hydraulic works at Liangzhu begin.\nDawenkou enters Late Phase IX, forming Lingyanghe, Shangzhuang and Weichisi types.\nQujialing forms Yangjiawan and Gaokanlong types.\nYingpanshan enters Phase III.\nNiubishan, Damaoshan, Shixia and Shanbei arise. Dabenkeng enters its late phase.\nTanshishan succeeds lower Tanshishan; Pianbaozi succeeds middle Xiaozhushan; Ashan succeeds Haishengbulang.",
+  "31": "Dawenkou and Qujialing influence late Yangshao, prompting the formation of Miaodigou Phase II.\nDawenkou enters Late Phase X.",
+  "32": "Miaodigou Phase II enters its middle phase, forming Hengzhen and Xiaoguandao types.\nDawenkou enters Late Phase XI, forming Jianxin and Liangwangcheng types. Its Weichisi type succeeds Dahecun of Yangshao; Qujialing's Qinglongquan type succeeds Zhujiatai of Yangshao; Baiyan Phase I succeeds Yijing of Yangshao.\nLiangzhu expands north, succeeding the Huating type of Dawenkou.\nChangshan lower layer and Fanchengdui arise.\nYingpanshan enters Phase IV.\nDaiziping Phase I ends.",
+  "33": "Xiaoheyan's Xueshan and Wufang types end. [OCR partly garbled]\nDawenkou enters Late Phase XII; transitions continue. Diaolongbei Phase III ends; Weichisi succeeds Dahecun; Qinglongquan succeeds Zhujiatai; Baiyan Phase I succeeds Yijing.\nLiangzhu expands north, succeeding Huating.\nYingpanshan, Changshan lower layer and... [OCR garbled]\nDaiziping Phase I ends.",
+  "34": "Xiaoheyan ends.",
+  "35": "Dawenkou enters Late Phase XIII; Wucun, Beizhuang and Shangzhuang types end. Wangyoufang arises, entering Early Phase I; Hougang Phase II succeeds Dongwannian and Mengzhuang early Longshan.\nShijiahe succeeds Qujialing.\nMiaodigou Phase II enters its late phase; Xiaoguandao ends.\nSanxingdui Phase I arises; walled towns appear on the Chengdu Plain.\nZhangsidun and Ludun types succeed Xuejiagang.\nLaohushan arises, entering Phase I; late Gugeng arises.\nZhongba succeeds Yuxiping.\nYingpanshan and Shanbei end.",
+  "36": "The Central Plains enter the Longshan period.\nLongshan arises in Shandong, succeeding Dawenkou; Weichisi of Dawenkou coexists with Wangyoufang. Liangzhu reaches its peak.\nShijiahe's Huachenggang late type, Daiziping type and Chegushan type succeed Qujialing's Huachenggang and Gaokanlong types.\nChangshan lower layer and Majiayao enter their late phases.\nMeishan arises, entering Phase I; Wangyoufang enters Phase II.\nFanchengdui enters Phase II. Ashan ends.\nXinghua succeeds Baiyan Phase I.\nBeigou and upper Xiaozhushan succeed Pianbaozi.\nMiddle Neolithic cultures of Taiwan succeed Dabenkeng.",
+  "37": "Banshan type of Majiayao succeeds Majiayao type.\nLiangzhu enters its late phase.\nZhongba enters Phase II.\nLongshan enters Early Phase II.",
+  "38": "Shijiahe flourishes.\nZhangsidun, late Gugeng and Ludun end.\nWangwan III succeeds Miaodigou Phase II, entering Early Phase I.\nQianshanyang succeeds Liangzhu.\nLongshan enters Middle Phase III.\nMeishan enters Phase II.\nXinghua enters its middle phase.\nDamaoshan ends.",
+  "39": "Banshan type of Majiayao enters its late phase.\nLongshan enters Middle Phase IV.\nTaosi culture arises.",
+  "40": "Longshan enters Middle Phase V, forming the Jingyanggang type.\nHaochuan and Maling types succeed Niubishan; Huangguashan succeeds Tanshishan.\nUpper Xiaozhushan and Beigou enter their middle phases; Xinghuacun enters its late phase; Zhongba enters Phase III; Fanchengdui and Meishan enter Phase III.\nWangwan III enters Early Phase II.\nKeshengzhuang in Guanzhong, Zhenjiangying in the Haihe area, Shimao in northern Shaanxi and Yongxingdian in Inner Mongolia arise.\nChangshan lower layer and Laohushan end.",
+  "41": "Majiayao's Machang type succeeds its earlier type. [OCR partly garbled]\n... Longshan enters Middle Phase VI.\nUpper Xiaozhushan and Beigou enter their middle phases; Xinghuacun enters its late phase; Zhongba enters Phase III; Fanchengdui and Meishan enter Phase III.\nWangwan III enters Early Phase II.\nKeshengzhuang, Zhenjiangying, Shimao and Yongxingdian arise.\nChangshan lower layer and Laohushan end.",
+  "42": "Xiaojiawuji succeeds Shijiahe; the city-state civilisation of the Jianghan Plain declines.\nKeshengzhuang enters Phase II; Taosi enters Early Phase II.\nWangwan III enters Late Phase III.\nShimao and Yongxingdian enter Phase II.\nGuangfulin succeeds Qianshanyang.\nLongshan enters Late Phase VII.",
+  "43": "Meishan enters Phase IV and spreads east as the Nandang type.",
+  "44": "Wangwan III enters Late Phase IV.\nKeshengzhuang enters Phase III.\nUpper Xiaozhushan and Beigou enter their late phases.\nLongshan enters Late Phase VIII.\nDianjiangtai arises.\nQijia arises.",
+  "45": "The date for the beginning of the Xia given by the Xia–Shang–Zhou Chronology Project. Some scholars regard late Wangwan III (Henan Longshan) as early Xia culture; others view Taosi in Shanxi as early Xia culture.",
+  "46": "Machang type of Majiayao ends.\nSanliqiao enters its late phase.\nTaosi enters Late Phase I.",
+  "47": "The Bohai marine transgression retreats.\nMeishan enters Phase V; Longshan enters Late Phase IX.\nBaiyan succeeds Xinghua.\nShimao, Yongxingdian and Hougang Phase II end.\nThe traditional Neolithic core of the middle and lower Yellow River gradually declines.\nZhukaigou, Lower Xiajiadian and Yujia lower layer arise.\nZhongba enters Phase IV.",
+  "48": "The Longshan period ends; Yueshi succeeds Late Longshan Phase X.\nXinzhai succeeds Wangwan III and Meishan.\nDoujitai arises.",
+  "49": "The Longshan period ends; Yueshi succeeds the late Longshan phase. [OCR garbled] ... seen as the Xia capital recorded in historical texts. Xinzhai succeeds Wangwan III and Meishan. Nanzun... arises. [OCR garbled]",
+  "50": "Erlitou culture arises; some scholars identify the Erlitou site at Yanshi with the Xia capital recorded in texts.\nMaqiao succeeds Guangfulin.\nTaosi ends.",
+  "51": "Xiaqiyuan arises.\nXiaojiawuji ends.\nDatuotou arises; Lower Xiajiadian develops the Hulihe type.\nGaotaishan succeeds Ping'anbao Phase II remains.\nMachengzi arises.\nYueshi develops Haojiazhuang and Anqiudui types.\nShuangwanzi Phase II succeeds Yujia lower layer.",
+  "52": "Longshan dies out completely, replaced by Yueshi.\nErlitou enters Phase II, forming Dongxiafeng, Luodamiao, Zhengyao, Xiawanggong and Nanshanzui types.\nDoujitai enters Phase II.",
+  "53": "Xiaqiyuan enters Phase II, forming Baobei and Huiwei types.\nSanxingdui succeeds Sanxingdui Phase I.\nYueshi develops the Nanchengzi type.\nMaqiao's Jiantounong type succeeds Haochuan.\nBaiyan develops the Xiaoshen type.\nZhukaigou enters Phase IV.\nZhongba ends.",
+  "54": "Xiaqiyuan enters Phase III; the Zhanghe type moves south to Changyuan.\nErlitou enters Phase III, forming Nanshacun, Donglongshan, Muzigang and Yangzhuang types.\nDoujitai enters Phase III.",
+  "55": "Yueshi advances west to Lutaigang.\nErlitou, Xiaqiyuan and Doujitai enter Phase IV.\nKayue and Xindian succeed Qijia.\nHushu succeeds Dianjiangtai.\nGaotaishan enters Early Phase II.\nMachengzi enters its middle phase.\nChaotianzui arises.",
+  "56": "Yueshi advances west again, reaching Luantai. [OCR fragment: 'Kaya culture']\nThe Zhanghe type of Xiaqiyuan (pre-Shang) moves south through Puyang and Changyuan into eastern Henan, merging with local Yueshi and advancing west.",
+  "57": "The Dashigu walled town of Erlitou culture is destroyed; the Wangjinglou town at Xinzheng is abandoned. At the same time, pottery of the Huiwei type and Yueshi appears at the Nanguanwai site in Zhengzhou; Huiwei dominates. With Yanshi and Zhengzhou Shang cities as centres, Shang expands actively and its elements pour rapidly into Jianghan. Xiaqiyuan and Yueshi elements enter the Erlitou core. Erlitou keeps a short-lived prosperity, but by late Phase IV all high-status buildings are abandoned. Some scholars link these late Phase IV 'events' with 'Tang of Shang overthrowing Xia'.",
+  "58": "Erligang culture (early Shang), evolved mainly from the Zhanghe type of Xiaqiyuan, rapidly spreads across the former Erlitou area.\nEarly Shang, centred on Yanshi and Zhengzhou Shang cities, expands actively; its cultural elements pour rapidly into the Jianghan region.",
+  "59": "Zhukaigou enters Phase V.\nDoujitai enters Phase V.\nZaoshi middle-layer culture arises.\nFujian's Huangtulun type succeeds Huangguashan; Baizhu? type succeeds Maling.",
+  "60": "Erligang Lower Phase II begins; Zhengzhou Shang City grows rapidly, building an outer wall and many palaces. Shang culture expands very rapidly, matching the 'prosperity of Tai Wu' in historical records.\nWannian type culture arises in Jiangxi.",
+  "61": "Panlongcheng in Huangpi, Wuhan enters Phase IV; large palaces and city walls are built. Centred on Panlongcheng, the early Shang Panlongcheng type extends around and across eastern Hubei.\nShang cultural settlements also appear in northern Jiangxi.\nDoujitai enters Phase VI.\nKayue enters Phase II.",
+  "62": "Erligang Upper Phase I, the 'high tide' of early Shang: in the south Panlongcheng grows further and Shang elements spread widely into other Yangtze cultures. In the north, Shang power reaches Yu County, Hebei, deeply influencing neighbours; Baiyan in central Shanxi and Zhukaigou in the Hetao show rich Shang elements. In the east, Shang begins to clash with Yueshi groups.",
+  "63": "Late Erligang Upper Phase I: Xiaoshuangqiao, northwest of Zhengzhou, is founded; some scholars infer from location and date that it was the 'capital' to which Zhong Ding moved. In the east, many former Yueshi sites along the Ji River are replaced by Shang culture. To the southeast Shang culture reaches Lake Chao, forming the Dachengdun type, succeeding Doujitai Phase VII. Weifang Phase III succeeds Datuotou. Yujia upper layer succeeds Shuangwanzi Phase II. Siwa and Baoshan arise.",
+  "64": "Erligang Upper Phase II (Baijiazhuang phase): Shang culture continues west to Fufeng and Qishan, forming the Jingdang type. In the east war with Yueshi continues. Yueshi remains at Lutaigang (Qixian) and Niumugang (Minquan) in eastern Henan are replaced by Shang. Xiaoshuangqiao also shows traces of human sacrifice.",
+  "65": "[OCR text partly garbled] Panlongcheng enters its final phase; city walls and the palace district are abandoned. Shang culture reaches Fufeng and Qishan as the Jingdang type. Panlongcheng declines under Shang influence; the lower Xiang and middle Gan regions see cultural change. Xiaoshuangqiao again shows traces of human sacrifice.",
+  "66": "Late Erligang Baijiazhuang phase: Xiaoshuangqiao (a capital?) suddenly receives vessels of the Yinjiacheng type of Yueshi, along with east–west oriented burials of Yueshi people. Human remains indicate that while the site 'changed hands', the Shang residents were killed. Li Hongfei et al. argue this upheaval caused the Shang king He Danjia to move the capital to Xiang. As the political centre leaves Zheng–Luo, early Shang political geography collapses. In the final Baijiazhuang stage, major towns such as Fucheng Shang City, Wangjinglou, Dongxiafeng and Yuanqu are abandoned; Shang culture declines rapidly from southern Shanxi to Zheng–Luo.",
+  "67": "Yueshi remains at Panmiao (Jining), Fenghuangtai, Yinjiacheng (Sishui), Tianqimiao, Chengziya (Zhangqiu) and Dinggongcun (Zouping) are replaced by Shang. At Yinjiacheng, the Shang layer overlies a Yueshi layer full of burnt-earth blocks, implying destructive conquest. Li Hongfei ('On the Collapse of the Baijiazhuang Phase') argues that after the capital moved north, the Shang still sought to build a new political geography in the early Erligang manner, notably expanding into southwestern Shandong; internal contradictions, however, meant its strength could no longer compare with Erligang times.",
+  "68": "Middle Shang culture enters Phase III.\nAccording to the Bamboo Annals, 'Pan Geng ascended the throne and moved from Yan to Beimeng, called Yin.' Some scholars identify the new capital with the Huanbei Shang City site northeast of Yinxu. After moving to Yin, the old capital became a regional polity called 'Shang Yan' in texts.",
+  "69": "Shang settlements reappear at Zhengzhou, Xingyang and nearby; the Shang court restores effective control over Zheng–Luo. To the southeast, however, its reach shrinks: after Pan Geng moved to Yin, the Shang Gaohuangmiao type gradually dies out and the Huaihai region is re-covered by indigenous cultures; the upper layer at Zhaozhuang (Sihong) reflects this 'nativisation'. In the south, Panlongcheng, declining since the Baijiazhuang collapse, is completely abandoned; the southern regional centre shifts north to the Huai/Gun river basin, represented by Miaotaizi (Suizhou) and Niejiazhai (Xiaogan).",
+  "70": "After Pan Geng's death his brothers Xiao Xin and Xiao Yi rule in turn; under Wu Ding, Xiao Yi's son, the court moves from Huanbei Shang City to Yinxu. Wars in the west are frequent. The main body of the Zhukaigou people leaves the Ordos, moves south into northern Shaanxi and influences Shang culture in Guanzhong. Zhengjiapo culture appears in the Qishui basin, interleaved with Jingdang-type Shang culture around Zhouyuan; some scholars view Zhengjiapo as Proto-Zhou. Another notable remains, the Sunjia type, appears in Binzhou and Xunyi, resembling Zhengjiapo and interacting with Jingdang Shang; its area matches where the Zhou are said to have lived before King Tai (Danfu) moved to Zhouyuan.",
+  "71": "At the archaeological level, Shang culture in the Han River region disappears in Yinxu Phase I, yet southern bronze resources still pour into the Shang centre, implying indirect control over southern polities. To secure the 'bronze route', Wu Ding campaigns against the Hu and Fu polities; Yinxu Phase I inscriptions record Wu Ding and Wang Cheng campaigning against them, after which they no longer appear, presumably destroyed.",
+  "72": "Early Yinxu Phase II begins, roughly mid-reign of Wu Ding. From Yinxu Phase II the Liu Family culture, viewed by many as 'Qiangfang culture', arises and moves east into Zhouyuan, accelerating the decline of Jingdang Shang. Lijiaya culture arises; some scholars, from a pottery sign reading 'Gui', identify it with the Guifang polity. Xicha culture arises.",
+  "73": "Historical sources say Wu Ding reigned for about 59 years; after his death his sons Zu Geng and Zu Jia rule in turn. Archaeology shows that at the Yinxu II–III transition, late Zhukaigou and Lijiaya elements spread south; influenced by Shang, Liu Family and Zhengjiapo cultures, they form the Zaoshugounao and Heidouzui types in Chunhua. [OCR partly garbled] Siwa culture expands east and withdraws from western Guanzhong. 'Qiangfang' appears repeatedly in oracle inscriptions as a main military target of the kings. Zhangjiayuan upper layer succeeds Weifang Phase III.",
+  "74": "After Zu Jia dies, his sons Lin Xin and Kang Ding rule in turn. At the Yinxu II–III transition, late Zhukaigou and Lijiaya elements move south; under Shang, Liu Family and Zhengjiapo influence they form Chunhua's Zaoshugounao and Heidouzui types. In Yinxu Phase III, with the strong eastward advance of Liu Family culture, Shang withdraws from western Guanzhong. 'Qiangfang' appears repeatedly in oracle inscriptions as a main target of the two kings. Zhangjiayuan upper layer succeeds Weifang Phase III.",
+  "75": "After Yinxu Phase III, Proto-Zhou elements appear at many sites on the Jin–Shaanxi Plateau, even spreading to the Jinzhong Basin; Han Binghua et al. link this to Ji Li's campaigns against the Rong and Di. According to the Bamboo Annals, Ji Li campaigned successively against the Xiluo Guirong, Yanjing Rong, Yuwu Rong, Shihu Rong and JueTu Rong. His strength alarmed Shang; King Wen Ding eventually had Ji Li killed. Ji Li's son Chang (King Wen of Zhou) succeeded. Wen Ding died soon after, and his son Di Yi became king.",
+  "76": "Yinxu Phase IV begins; Shang culture flourishes in northern and northwestern Shandong, with settlements and burials increasing further. [OCR partly garbled] Han Binghua et al. link this to Ji Li's campaigns. A relatively uniform cultural area forms in western Guanzhong — the late Proto-Zhou cultural sphere. [OCR repetition omitted]",
+  "77": "[OCR partly garbled] Wu Geng (Lu Fu) was enfeoffed at Yin, with Guan Shu Xian and Cai Shu Du as his supervisors. [OCR fragment: 'Kaya culture'] Di Xin (the Shang king) immolates himself. About the beginning of Western Zhou: Upper Xiajiadian and Shi'ertaiyingzi arise. Siwa enters Middle Phase II, forming the Lanqiao–Xujianian type.",
+  "78": "King Wu of Zhou enfeoffed Lu Fu (Wu Geng) at Yin, with Guan Shu Xian and Cai Shu Du as supervisors. About the beginning of Western Zhou: Upper Xiajiadian and Shi'ertaiyingzi arise; Siwa enters Middle Phase II, forming the Lanqiao–Xujianian type."
+ }
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" id="htmlRoot">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,13 +11,13 @@
 </head>
 <body>
 <div id="app">
-  <aside id="timeline" aria-label="年代时间轴">
+  <aside id="timeline" data-i18n-aria="timelineAria" aria-label="年代时间轴">
     <div class="tl-cap tl-top">
-      <span class="tl-k">公元前</span>
-      <span class="tl-y">10000 年</span>
-      <span class="tl-s">距今约 1.2 万年</span>
+      <span class="tl-k" data-i18n="bce">公元前</span>
+      <span class="tl-y" data-i18n="tlTopYear">10000 年</span>
+      <span class="tl-s" data-i18n="bpTop">距今约 1.2 万年</span>
     </div>
-    <div class="track" id="track" role="slider" tabindex="0" aria-label="年代滑块，顶端公元前10000年，底端公元前1046年"
+    <div class="track" id="track" role="slider" tabindex="0" data-i18n-aria="trackAria" aria-label="年代滑块，顶端公元前10000年，底端公元前1046年"
          aria-valuemin="1046" aria-valuemax="10000" aria-valuenow="3000" aria-orientation="vertical">
       <div class="rail"></div>
       <div class="rail-fill" id="railFill"></div>
@@ -25,30 +25,32 @@
       <div class="handle" id="handle" aria-hidden="true"><span class="handle-dot"></span></div>
     </div>
     <div class="tl-cap tl-bottom">
-      <span class="tl-k">公元前</span>
-      <span class="tl-y">1046 年</span>
-      <span class="tl-s">商亡 · 西周建立</span>
+      <span class="tl-k" data-i18n="bce">公元前</span>
+      <span class="tl-y" data-i18n="tlBottomYear">1046 年</span>
+      <span class="tl-s" data-i18n="shangFall">商亡 · 西周建立</span>
     </div>
   </aside>
 
   <main id="stage">
     <div id="map"></div>
 
+    <button id="btnLang" class="lang-btn" type="button" title="Switch to English" aria-label="Switch to English">EN</button>
+
     <header class="brand">
-      <div class="seal" aria-hidden="true">纪</div>
+      <div class="seal" aria-hidden="true" data-i18n="seal">纪</div>
       <div class="brand-text">
-        <h1>洪荒纪年</h1>
-        <p>中国史前考古时空图 · 公元前 10000 — 前 1046</p>
+        <h1 data-i18n="brand">洪荒纪年</h1>
+        <p data-i18n="subtitle">中国史前考古时空图 · 公元前 10000 — 前 1046</p>
       </div>
     </header>
 
     <section class="readout" aria-live="polite">
-      <div class="ro-main"><span class="ro-e">公元前</span><span id="roYear">3000</span><span class="ro-e">年</span></div>
+      <div class="ro-main"><span class="ro-e" id="roPrefix">公元前</span> <span id="roYear">3000</span><span class="ro-e" id="roSuffix">年</span></div>
       <div class="ro-sub"><span id="roBp">距今约 5000 年</span><span class="dot">·</span><span id="roEra">新石器时代晚期</span></div>
       <div class="ro-ctrl">
-        <button id="btnPlay" class="btn-play" type="button" aria-label="播放年代演进">▶ 播放</button>
-        <button id="btnSpeed" class="btn-ghost" type="button" aria-label="播放速度">1×</button>
-        <span class="ro-hint">拖动右侧时间轴 · ← → 微调十年 · 空格播放</span>
+        <button id="btnPlay" class="btn-play" type="button" data-i18n-aria="playAria" aria-label="播放年代演进">▶ 播放</button>
+        <button id="btnSpeed" class="btn-ghost" type="button" data-i18n-aria="speedAria" aria-label="播放速度">1×</button>
+        <span class="ro-hint" data-i18n="hint">拖动右侧时间轴 · ← → 微调十年 · 空格播放</span>
       </div>
     </section>
 
@@ -57,26 +59,26 @@
       <div class="vol-wrap">
         <button id="btnVol" class="btn-about btn-vol" type="button" aria-expanded="false" title="调整背景音乐音量">🔊 <span id="volText">35%</span></button>
         <div class="vol-pop" id="volPop" hidden>
-          <span class="vol-label">音量</span>
-          <input id="volSlider" type="range" min="0" max="100" step="5" value="35" aria-label="背景音乐音量">
+          <span class="vol-label" data-i18n="volume">音量</span>
+          <input id="volSlider" type="range" min="0" max="100" step="5" value="35" data-i18n-aria="volumeAria" aria-label="背景音乐音量">
         </div>
       </div>
     </div>
     <audio id="bgm" preload="metadata"></audio>
 
     <div class="map-legend">
-      <span class="lg"><span class="lg-swatch"></span>色块＝考古学文化分布（示意范围）</span>
-      <span class="lg"><span class="lg-dot major"></span>重要都邑 / 命名地</span>
-      <span class="lg"><span class="lg-dot"></span>一般遗址</span>
-      <span class="lg"><span class="lg-dyn"></span>虚线框＝王朝势力范围（示意）</span>
+      <span class="lg"><span class="lg-swatch"></span><span data-i18n="lgCulture">色块＝考古学文化分布（示意范围）</span></span>
+      <span class="lg"><span class="lg-dot major"></span><span data-i18n="lgMajor">重要都邑 / 命名地</span></span>
+      <span class="lg"><span class="lg-dot"></span><span data-i18n="lgMinor">一般遗址</span></span>
+      <span class="lg"><span class="lg-dyn"></span><span data-i18n="lgDynasty">虚线框＝王朝势力范围（示意）</span></span>
     </div>
-    <div class="map-credit">底图：Natural Earth · DataV GeoAtlas ｜ 自制矢量底图与编年数据（一期）</div>
+    <div class="map-credit" data-i18n="credit">底图：Natural Earth · DataV GeoAtlas ｜ 自制矢量底图与编年数据（一期）</div>
     
     <aside id="info" class="infopanel" aria-live="polite"></aside>
   </main>
 </div>
 
-<div id="boot" class="boot">正在展开舆图……</div>
+<div id="boot" class="boot" data-i18n="boot">正在展开舆图……</div>
 
 <script src="basemap/leaflet.js"></script>
 <script src="js/app.js"></script>

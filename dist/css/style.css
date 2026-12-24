@@ -115,7 +115,7 @@ button{font-family:inherit;cursor:pointer}
 .site-dot:hover{stroke-width:2}
 
 /* ---------------- 信息面板 ---------------- */
-.infopanel{position:absolute;right:16px;top:16px;bottom:70px;width:372px;max-width:calc(100vw - 150px);z-index:600;overflow-y:auto;overscroll-behavior:contain;
+.infopanel{position:absolute;right:16px;top:66px;bottom:70px;width:372px;max-width:calc(100vw - 150px);z-index:600;overflow-y:auto;overscroll-behavior:contain;
   background:linear-gradient(180deg,rgba(250,245,232,.97),rgba(246,239,222,.97));border:1px solid rgba(190,171,134,.85);border-radius:8px;
   box-shadow:0 12px 34px rgba(30,40,32,.22),inset 0 0 0 1px rgba(255,255,255,.4);padding:20px 20px 22px;scrollbar-width:thin;scrollbar-color:#c3b390 transparent}
 .infopanel::-webkit-scrollbar{width:8px}
@@ -187,12 +187,21 @@ button{font-family:inherit;cursor:pointer}
   .infopanel{top:auto;left:8px;right:8px;bottom:60px;width:auto;max-width:none;max-height:40vh;padding:15px 15px 17px}
   .info-h{font-size:21px}
   .map-legend{left:10px;bottom:8px;max-width:calc(100% - 20px);font-size:10.5px;padding:5px 8px;bottom:calc(40vh + 74px)}
-  .map-credit,  .track{margin:0 6px}
+  .map-credit{display:none}
+  .track{margin:0 6px}
   .rail,.rail-fill{left:22px}
   .handle{left:24px}
   .ticks .tick{left:13px;width:20px}
   .tick.major{left:10px;width:26px}
   .tick span{left:32px;font-size:9.5px}
+  /* 手机上的英文界面：避免品牌名换行、时间轴/图例溢出 */
+  html[lang="en"] .brand{max-width:calc(100% - 86px)}
+  html[lang="en"] .brand h1{font-size:14.5px;letter-spacing:.02em;white-space:nowrap}
+  html[lang="en"] .tl-cap .tl-y{font-size:12.5px;letter-spacing:0}
+  html[lang="en"] .tl-cap .tl-s{font-size:8.5px;white-space:normal;line-height:1.25;letter-spacing:0}
+  html[lang="en"] .map-legend{font-size:9.5px;gap:3px 8px;line-height:1.3}
+  html[lang="en"] .lg{white-space:normal;align-items:flex-start}
+  html[lang="en"] .lg > span:not([class]){line-height:1.25}
 }
 @media(max-height:640px){
   .tl-cap{padding:9px 4px 6px}
@@ -216,3 +225,14 @@ button{font-family:inherit;cursor:pointer}
 .lg-dyn{width:18px;height:11px;border:2px dashed #8a5a3a;border-radius:2px;background:rgba(138,90,58,.08);display:inline-block}
 .dynasty-label.leaflet-tooltip{background:rgba(96,58,34,.88);border:1px solid #e0c79c;border-radius:11px;padding:1px 8px 2px;margin:0;color:#f8edda;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;box-shadow:0 1px 5px rgba(0,0,0,.18)}
 .dynasty-label.leaflet-tooltip::before{display:none}
+
+
+/* ---------------- 中英文切换按钮（顶部右侧，与整体墨绿/鎏金配色一致） ---------------- */
+.lang-btn{position:absolute;right:16px;top:16px;z-index:625;min-width:78px;height:34px;padding:0 16px;border-radius:17px;
+  border:1px solid rgba(214,184,122,.85);background:linear-gradient(180deg,#2c4a40,#1f3a32);color:#f6e8c8;
+  font-family:var(--serif);font-size:13.5px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+  box-shadow:0 2px 8px rgba(20,30,25,.22), inset 0 1px 0 rgba(255,255,255,.08);transition:background .18s,transform .12s,box-shadow .18s}
+.lang-btn:hover{background:linear-gradient(180deg,#35594d,#26473d);box-shadow:0 3px 10px rgba(20,30,25,.28), inset 0 1px 0 rgba(255,255,255,.1)}
+.lang-btn:active{transform:translateY(1px)}
+.lang-btn:focus-visible{outline:2px solid #e0b96e;outline-offset:2px}
+@media(max-width:900px){.lang-btn{top:14px;right:10px;height:30px;min-width:60px;padding:0 11px;font-size:12px}}
