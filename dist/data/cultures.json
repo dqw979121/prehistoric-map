@@ -1,0 +1,1841 @@
+[
+ {
+  "id": "shangshan",
+  "name": "上山文化",
+  "start_bce": 10000,
+  "end_bce": 6700,
+  "period": "新石器时代早期",
+  "region": "江南",
+  "color": "#c98a5a",
+  "summary": "钱塘江上游的新石器早期文化，以夹炭红衣陶和稻作遗存著称，是长江下游最早的新石器文化之一。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "shangshan_site",
+   "qiaotou",
+   "xiaohuangshan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "上山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8A%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": "上山文化是中国长江下游分布的一种新石器时代考古学文化，主要分布于浙江省境内的金衢盆地，年代约为公元前8000至6500年。文化得名于浦江县发现的上山遗址，由20余处遗址组成。经过考古发掘，发现相关遗址中已经出现规划特征和聚落结构，发现环壕、房址、灰坑、墓葬和器物坑等遗存。出土陶器以大口盆、双耳罐、平底盘、圈足罐为主，出土石器则包含磨盘、磨棒、石球等。陶器胎体"
+   }
+  ]
+ },
+ {
+  "id": "xianrendong",
+  "name": "仙人洞—吊桶环遗存",
+  "start_bce": 10000,
+  "end_bce": 8000,
+  "period": "旧石器向新石器过渡",
+  "region": "江南",
+  "color": "#b5896a",
+  "summary": "赣东北的洞穴遗址群，出土早期陶器与水稻植硅体，记录从狩猎采集向新石器过渡。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xianrendong_site",
+   "diaotonghuan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "仙人洞",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BB%99%E4%BA%BA%E6%B4%9E",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "pengtoushan",
+  "name": "彭头山文化",
+  "start_bce": 7000,
+  "end_bce": 5800,
+  "period": "新石器时代中期",
+  "region": "江汉",
+  "color": "#6d9e7e",
+  "summary": "澧水流域的新石器中期文化，出现稻作农业与环壕聚落，是长江中游稻作农业的重要源头。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "pengtoushan_site",
+   "bashidang"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "彭头山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BD%AD%E5%A4%B4%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": "彭头山文化是中國湖南及湖北境內發現的史前文化，因其位於湖南省澧縣澧陽平原中部的彭頭山遺址而得名。存在時間為公元前7500到公元前6100年，为长江文明中目前已知最早的新石器时代文化。該文化遺址中有發現稻穀，被認為應已有稻作出現。 2025年1月，彭頭山文化時期的古稻田遺迹在常德澧縣李家崗遺址被發現，而此發現將長江中游早期出現稻田的時間提早了2千年，即由距今6"
+   }
+  ]
+ },
+ {
+  "id": "peiligang",
+  "name": "裴李岗文化",
+  "start_bce": 7000,
+  "end_bce": 5300,
+  "period": "新石器时代中期",
+  "region": "中原",
+  "color": "#c68a4a",
+  "summary": "豫中地区的新石器中期文化，磨制石器、粟作农业与家畜饲养发展，贾湖遗址出土骨笛与契刻符号。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "peiligang_site",
+   "jiahu",
+   "shigu"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "裴李崗文化",
+    "url": "https://zh.wikipedia.org/wiki/%E8%A3%B4%E6%9D%8E%E5%B4%97%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "cishan",
+  "name": "磁山文化",
+  "start_bce": 6100,
+  "end_bce": 5600,
+  "period": "新石器时代中期",
+  "region": "中原",
+  "color": "#b97a48",
+  "summary": "冀南的新石器中期文化，以窖穴储粟、石磨盘磨棒和夹砂红褐陶为特征。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "cishan_site",
+   "beifudi"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "磁山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E7%A3%81%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": "磁山文化（公元前6000年 – 前5000年），是中国华北地区的新石器时代早期考古学文化，得名于1933年在河北省武安县发现的磁山遗址，年代约为距今8000年-7000年前，主要分布在太行山东麓、燕山山麓以南、黄河以北的低山丘陵和山前平原地区，即河北省。 與大地灣文化約為同時，與臨近的裴李崗文化及北辛文化分享了許多共同的文化特徵。磁山文化下接仰韶文化、龙山文"
+   }
+  ]
+ },
+ {
+  "id": "laoguantai",
+  "name": "老官台文化（含大地湾一期）",
+  "start_bce": 6050,
+  "end_bce": 5050,
+  "period": "新石器时代中期",
+  "region": "中原",
+  "color": "#d09a5a",
+  "summary": "渭水流域的新石器中期文化，彩陶初现，常被视为仰韶文化的前身之一。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "dadiwan",
+   "laoguantai_site",
+   "beishouling"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "老官台文化",
+    "url": "https://zh.wikipedia.org/wiki/%E8%80%81%E5%AE%98%E5%8F%B0%E6%96%87%E5%8C%96",
+    "snippet": "老官台文化，又称為大地湾文化（英語：Dadiwan culture）或白家村文化，是中国黄河中游已知最早的新石器时代考古学文化，，主要分布在渭河流域、关中及丹江上游地区，存在于约7000年至8000年前。 與位於東方的磁山文化及裴李崗文化約為同時存在。"
+   }
+  ]
+ },
+ {
+  "id": "xinglongwa",
+  "name": "兴隆洼文化",
+  "start_bce": 6200,
+  "end_bce": 5400,
+  "period": "新石器时代中期",
+  "region": "东北",
+  "color": "#a3a352",
+  "summary": "西辽河流域的新石器文化，半地穴房址成排分布，玉器与筒形罐发达。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "xinglongwa_site",
+   "chahai",
+   "baiyinchanghan"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.00；该文化样本稀疏，放宽为 density>0），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "兴隆洼文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%B4%E9%9A%86%E6%B4%BC%E6%96%87%E5%8C%96",
+    "snippet": "兴隆洼文化是中国北方的新石器时代文化类型，得名于1982年发现的内蒙古自治区赤峰市敖汉旗兴隆洼遗址。主要分布在内蒙古东部，辽宁西部的西辽河、大凌河流域。距今约7500-8000年，早于红山文化。"
+   }
+  ]
+ },
+ {
+  "id": "houli",
+  "name": "后李文化",
+  "start_bce": 6500,
+  "end_bce": 5600,
+  "period": "新石器时代中期",
+  "region": "海岱",
+  "color": "#b86b5a",
+  "summary": "鲁北的新石器中期文化，以圜底陶釜、夹砂红褐陶为特征。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "houli_site",
+   "xiaojingshan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "后李文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%90%8E%E6%9D%8E%E6%96%87%E5%8C%96",
+    "snippet": "后李文化（公元前7000年–公元前5000年）是中国山東省发现的一种新石器时代文化。因最早发现于山东临淄的后李官庄遗址而得名。其遗址主要分布在泰沂山脉以北和小清河以南的冲积平原地带，范围大致东起淄河、西到长清，呈狭长带状分布。是目前海岱地区发现最早的有陶新石器文化。 后李文化分为“后李类型”和“西河类型”。除后李遗址外，重要遗址还包括章丘市西河和小荆山遗址、"
+   }
+  ]
+ },
+ {
+  "id": "kuahuqiao",
+  "name": "跨湖桥文化",
+  "start_bce": 6250,
+  "end_bce": 5050,
+  "period": "新石器时代中期",
+  "region": "江南",
+  "color": "#5a96a8",
+  "summary": "浙江东北部的新石器文化，独木舟、漆弓与稻作遗存著名。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "kuahuqiao_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "跨湖桥遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E8%B7%A8%E6%B9%96%E6%A1%A5%E9%81%97%E5%9D%80",
+    "snippet": "跨湖桥遗址位于中国浙江省杭州市萧山区闻堰街道湘湖南岸，是新石器时代遗址，距今约8000～7000年。2002年被评为2001年度全国十大考古新发现之一，2006年被列为第六批全国重点文物保护单位。  "
+   }
+  ]
+ },
+ {
+  "id": "hemudu",
+  "name": "河姆渡文化",
+  "start_bce": 5050,
+  "end_bce": 3350,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#3f8a96",
+  "summary": "宁绍平原的新石器文化，干栏式建筑、稻作农业与骨耜发达。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "hemudu_site",
+   "tianluoshan",
+   "fujiashan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "河姆渡文化",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B2%B3%E5%A7%86%E6%B8%A1%E6%96%87%E5%8C%96",
+    "snippet": "河姆渡文化是分布於中國浙江杭州灣南岸平原地區至舟山群島的新石器時代文化，其年代大約在距今6000年到7000年之前，因以浙江余姚河姆渡遗址發掘最早，故稱作河姆渡文化。 該文化最早在1973年發現，河姆渡遺址在1973﹣1974和1977﹣1978年兩次發掘並有資料。在建築方面，遺址中發現大量干欄式建築的遺跡；在食物方面，植物有大量水稻發現，被斷定是人工栽培的"
+   }
+  ]
+ },
+ {
+  "id": "majiabang",
+  "name": "马家浜文化",
+  "start_bce": 5050,
+  "end_bce": 3950,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#4f9a8f",
+  "summary": "环太湖的新石器文化，水稻栽培、玉器与俯身葬为特色。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "majiabang_site",
+   "luojiajiao",
+   "weidun"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "马家浜文化",
+    "url": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E5%AE%B6%E6%B5%9C%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "beixin",
+  "name": "北辛文化",
+  "start_bce": 5550,
+  "end_bce": 4350,
+  "period": "新石器时代中期",
+  "region": "海岱",
+  "color": "#c98b5b",
+  "summary": "鲁南苏北的新石器中期文化，磨制石器与粟作农业发展。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "beixin_site"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.00；该文化样本稀疏，放宽为 density>0），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "北辛文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E8%BE%9B%E6%96%87%E5%8C%96",
+    "snippet": "北辛文化（公元前5300年–公元前4100年），中國新石器時代文化。的主要遗址位于山东省滕州市官桥镇北辛村北部，因北辛村而得名“北辛文化”。是距今约七千年前至六千年前的一个部落聚居地遗址。 為後李文化的後繼者，開啟大汶口文化。部分特色與仰韶文化接近，屬於新石器時代早期的文化。"
+   }
+  ]
+ },
+ {
+  "id": "dawenkou",
+  "name": "大汶口文化",
+  "start_bce": 4350,
+  "end_bce": 2500,
+  "period": "新石器时代晚期",
+  "region": "海岱",
+  "color": "#c56a5a",
+  "summary": "海岱地区的新石器晚期文化，彩陶、象牙器与贫富分化显著。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "dawenkou_site",
+   "huating",
+   "jiaojia",
+   "sanlihe"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "大汶口文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%B1%B6%E5%8F%A3%E6%96%87%E5%8C%96",
+    "snippet": "大汶口文化（公元前4300年～公元前2500年），與仰韶文化同時存在，新石器时代考古学文化，主要分布以中華人民共和國山東省泰山地区为中心的山东中、南部以及江苏北部地区，晚期遗址的分布更广，东起黄海之滨，西到河南东部，北至渤海南岸，南及淮北，安徽北部、河南中部也有受到该文化影响的遗存发现。 繼承了後李文化與北辛文化，大汶口文化之後演變為龍山文化。"
+   }
+  ]
+ },
+ {
+  "id": "daxi",
+  "name": "大溪文化",
+  "start_bce": 4450,
+  "end_bce": 3350,
+  "period": "新石器时代晚期",
+  "region": "江汉",
+  "color": "#5f9e86",
+  "summary": "长江三峡至江汉西部的新石器晚期文化，彩陶与屈肢葬为特征。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "daxi_site",
+   "chengtoushan",
+   "guanmiao"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "大溪文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E6%BA%AA%E6%96%87%E5%8C%96",
+    "snippet": "大溪文化（公元前4400—公元前3300年）是中国新石器时代的一种考古学文化，主要位於中華人民共和國長江流域中流的三峽地區。於1920年代由内尔斯·克里斯蒂安·纳尔逊首次發掘出來，因1959年发掘的四川省巫山县（今属重庆市）大溪遗址而得名，大溪也是大溪文化的西线。主要分布在峡江地区和两湖平原，长江中游鄂西、渝东山地丘陵地区，洞庭湖周围和江汉平原的一部分。 从"
+   }
+  ]
+ },
+ {
+  "id": "tangjiagang",
+  "name": "汤家岗文化",
+  "start_bce": 5050,
+  "end_bce": 4050,
+  "period": "新石器时代晚期",
+  "region": "江汉",
+  "color": "#7aa87a",
+  "summary": "洞庭湖西部的新石器文化，白陶与印纹陶发达。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "tangjiagang_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "汤家岗遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E6%B1%A4%E5%AE%B6%E5%B2%97%E9%81%97%E5%9D%80",
+    "snippet": "汤家岗遗址位于中国湖南省安乡县黄山头镇，是一处新石器时代遗址，2013年被列为第七批全国重点文物保护单位。 汤家岗遗址于1978年发现后进行了试掘，发掘面积308平方米。1990年进行了第二次发掘。随着澧县丁家岗遗址、湖北秭归柳林溪、朝天嘴，宜昌孙家河、金子山等地发现了相近的文化遗存，到九十年代末，考古学界正式提出了汤家岗文化。"
+   }
+  ]
+ },
+ {
+  "id": "gaomiao",
+  "name": "高庙文化",
+  "start_bce": 5850,
+  "end_bce": 4850,
+  "period": "新石器时代中期",
+  "region": "江汉",
+  "color": "#8a9e66",
+  "summary": "沅水流域的新石器文化，凤鸟獠牙纹白陶极具特色。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "gaomiao_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "高庙遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E5%BA%99%E9%81%97%E5%9D%80",
+    "snippet": "高庙遗址位于湖南省怀化市洪江市岔头乡岩里村，是一处新石器时代遗址，2006年被列为第六批全国重点文物保护单位。 高庙遗址地处沅水流域的安江盆地西北缘，1985年9月发现，历经1991年、2004年、2005年三次发掘，测定遗址面积3万平方米，揭露面积1700平方米。遗址主体为新石器时代贝丘，可分为上下两层。下层遗址年代距今7800至6600年，因遗址命名为高"
+   }
+  ]
+ },
+ {
+  "id": "yangshao",
+  "name": "仰韶文化",
+  "start_bce": 5050,
+  "end_bce": 2900,
+  "period": "新石器时代晚期",
+  "region": "中原",
+  "color": "#d58a52",
+  "summary": "黄河中游的新石器晚期核心文化，彩陶发达，半坡、庙底沟等类型影响广泛。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "dadiwan",
+   "beishouling",
+   "banpo",
+   "jiangzhai",
+   "miaodigou",
+   "xipo",
+   "dahecun",
+   "shuanghuaishu"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "仰韶文化",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BB%B0%E9%9F%B6%E6%96%87%E5%8C%96",
+    "snippet": "仰韶文化（公元前5000年—前2700年）是黄河中游地区重要的新石器時代中期考古学文化，分布在整个黄河中游从今天的中華人民共和國甘肃省到河南省之间，西至河湟，北至河套，東至太行山−豫東，南至淮河–漢水流域，以關中豫西晉南地區為中心的廣大區域。仰韶文化因最早发现于河南渑池仰韶村而得名；由于遗存中多带彩色花纹的陶器，故也曾称“彩陶文化”。 仰韶文化與磁山文化、馬"
+   }
+  ]
+ },
+ {
+  "id": "majiayao",
+  "name": "马家窑文化",
+  "start_bce": 3350,
+  "end_bce": 2000,
+  "period": "新石器时代晚期至铜石并用",
+  "region": "甘青",
+  "color": "#a273b0",
+  "summary": "甘青地区的新石器晚期至铜石并用文化，彩陶极盛，马家窑、半山、马厂类型相承。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "majiayao_site",
+   "liuwan",
+   "dahezhuang",
+   "linjia"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "马家窑文化",
+    "url": "https://zh.wikipedia.org/wiki/%E9%A9%AC%E5%AE%B6%E7%AA%91%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "zhaobaogou",
+  "name": "赵宝沟文化",
+  "start_bce": 5450,
+  "end_bce": 4750,
+  "period": "新石器时代中期",
+  "region": "东北",
+  "color": "#b4a34e",
+  "summary": "西辽河流域的新石器文化，刻划几何纹陶与鸟兽纹尊为特色。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "zhaobaogou_site"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.00；该文化样本稀疏，放宽为 density>0），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "hongshan",
+  "name": "红山文化",
+  "start_bce": 4750,
+  "end_bce": 3050,
+  "period": "新石器时代晚期",
+  "region": "东北",
+  "color": "#c7a552",
+  "summary": "西辽河流域的新石器晚期文化，玉龙、女神庙与积石冢著名。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "niuheliang",
+   "hongshanhou",
+   "dongshanzui"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "红山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": "红山文化是中国北方一个以农业为主的新石器时代文化，也是中国目前发现最早的史前文化。年代为公元前4700—前2900年（距今約五千至八千年前），持续时间約两千年。该文化遗迹最早由日本學者鳥居龍藏于1908年发现，在1924、1930和1935年由日本考古队进行了连续发掘。因发现于赤峰市郊的红山而得名，主要分布在以燕山为中心的内蒙古东南部西拉木伦河流域和辽西、冀"
+   }
+  ]
+ },
+ {
+  "id": "songze",
+  "name": "崧泽文化",
+  "start_bce": 4050,
+  "end_bce": 3350,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#4a8fa8",
+  "summary": "环太湖地区的新石器晚期文化，上承马家浜、下启良渚。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "songze_site",
+   "dongshancun"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "崧澤文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B4%A7%E6%BE%A4%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "lingjiatan",
+  "name": "凌家滩文化",
+  "start_bce": 3850,
+  "end_bce": 3350,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#5ba2b0",
+  "summary": "巢湖流域的新石器晚期文化，玉器精美，玉龟、玉版著称。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "lingjiatan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "凌家滩文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%87%8C%E5%AE%B6%E6%BB%A9%E6%96%87%E5%8C%96",
+    "snippet": "凌家滩文化為中國新石器文化之一，分布地點在長江中下游的巢湖地區， 凌家滩遗址位于安徽省含山县铜闸镇凌家滩村，地处裕溪河中段北岸，总面积约160万平方米，遗址约5000多年前为一处大型新石器时代晚期聚落。遗址区内发现有新石器时代晚期人工建造的祭坛、大型氏族墓地以及祭祀坑、红烧土和积石圈等重要遗迹，出土精美玉礼器、石器、陶器等珍贵文物。凌家滩文化被认为是中华五千"
+   }
+  ]
+ },
+ {
+  "id": "qujialing",
+  "name": "屈家岭文化",
+  "start_bce": 3350,
+  "end_bce": 2550,
+  "period": "新石器时代晚期",
+  "region": "江汉",
+  "color": "#3f8f7a",
+  "summary": "江汉平原的新石器晚期文化，蛋壳彩陶与城址群兴起。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "qujialing_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "屈家嶺文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B1%88%E5%AE%B6%E5%B6%BA%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "liangzhu",
+  "name": "良渚文化",
+  "start_bce": 3350,
+  "end_bce": 2300,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#2f7d96",
+  "summary": "环太湖的新石器晚期文化，良渚古城、外围水利与玉琮礼制，是早期国家的重要实证。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "liangzhu_gucheng",
+   "fanshan",
+   "yaoshan",
+   "huiguanshan",
+   "sidun",
+   "fuquanshan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "良渚文化",
+    "url": "https://zh.wikipedia.org/wiki/%E8%89%AF%E6%B8%9A%E6%96%87%E5%8C%96",
+    "snippet": "良渚文化，距今5300年至4000年期间，中國新石器時代考古学文化之一，出現并发展於長江下游環太湖地區，共發現500多處遺址，以良渚遺址附近的莫角山為中心區。良渚文化最主要特徵是玉器的使用和隨葬，包括大件的玉琮、玉璧、玉鉞。玉琮是工藝最精、最具權威性的玉器，往往刻有精緻的獸面紋，是神靈的圖象，玉鉞則是軍權、王權的象徵。良渚文化的政治體為酋邦，亦有學者認為已出"
+   }
+  ]
+ },
+ {
+  "id": "shijiahe",
+  "name": "石家河文化",
+  "start_bce": 2650,
+  "end_bce": 1950,
+  "period": "铜石并用时代",
+  "region": "江汉",
+  "color": "#4f9a88",
+  "summary": "江汉地区的铜石并用文化，石家河古城、肖家屋脊玉器著名。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "shijiahe_site",
+   "xiaojiawu",
+   "dengjiawan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "石家河遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%AE%B6%E6%B2%B3%E9%81%97%E5%9D%80",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "shandonglongshan",
+  "name": "山东龙山文化",
+  "start_bce": 2650,
+  "end_bce": 2050,
+  "period": "铜石并用时代",
+  "region": "海岱",
+  "color": "#bf5e4e",
+  "summary": "海岱地区的铜石并用文化，蛋壳黑陶高柄杯与城址为代表。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "sanlihe",
+   "chengziya",
+   "liangchengzhen",
+   "dinggong"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "龙山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "wangwan",
+  "name": "王湾三期文化（中原龙山）",
+  "start_bce": 2650,
+  "end_bce": 1900,
+  "period": "铜石并用时代",
+  "region": "中原",
+  "color": "#cf7d45",
+  "summary": "豫西的龙山时代文化，王城岗、瓦店等城址出现。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "wangwan_site",
+   "wangchenggang",
+   "wadian",
+   "meishan"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "taosi",
+  "name": "陶寺文化",
+  "start_bce": 2350,
+  "end_bce": 1950,
+  "period": "铜石并用时代",
+  "region": "中原",
+  "color": "#e09a4a",
+  "summary": "晋南的铜石并用文化，陶寺城址、观象祭祀区与朱书陶文著名。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "taosi_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "陶寺遺址",
+    "url": "https://zh.wikipedia.org/wiki/%E9%99%B6%E5%AF%BA%E9%81%BA%E5%9D%80",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "shimao",
+  "name": "石峁文化",
+  "start_bce": 2350,
+  "end_bce": 1850,
+  "period": "铜石并用时代",
+  "region": "塞北",
+  "color": "#b8a04a",
+  "summary": "陕北的龙山时代文化，石峁石城、石雕与皇城台为代表。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "shimao_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "石峁遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%B3%81%E9%81%97%E5%9D%80",
+    "snippet": "石峁（mǎo）遗址是中国陕西省神木县境内的一处新石器时代遗址。遗址位于高家堡镇石峁村秃尾河北侧山峁，在长城南边十余公里，黄河西边二十余公里。秃尾河与铜川沟交汇处，地处陕北黄土高原北部边缘，兴建于公元前2300年前后，废弃于公元前1800年前后。遗址中包含内、外城和“皇城台”，总面积为425万平方米，为已知中国新石器时代晚期面积最大的城址，但是没有任何文字史料"
+   }
+  ]
+ },
+ {
+  "id": "qijia",
+  "name": "齐家文化",
+  "start_bce": 2250,
+  "end_bce": 1650,
+  "period": "铜石并用时代",
+  "region": "甘青",
+  "color": "#9a7ea8",
+  "summary": "甘宁青的铜石并用文化，铜器、玉璧与篮纹陶发达。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "dahezhuang",
+   "qijiaping",
+   "lajia",
+   "huangniangniangtai"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "齊家文化",
+    "url": "https://zh.wikipedia.org/wiki/%E9%BD%8A%E5%AE%B6%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "baodun",
+  "name": "宝墩文化",
+  "start_bce": 2550,
+  "end_bce": 1750,
+  "period": "新石器时代晚期",
+  "region": "西南",
+  "color": "#c0605a",
+  "summary": "成都平原的新石器晚期城址群，宝墩等八座古城为代表。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "baodun_site",
+   "mangcheng",
+   "pixian_gu",
+   "sanxingdui_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "宝墩文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%9D%E5%A2%A9%E6%96%87%E5%8C%96",
+    "snippet": "宝墩文化（公元前2500年－公元前1750年）是分布在成都平原的新石器时代文化遗址，与三星堆文化有密切的关系。被考古界认为是成都平原迄今为止被发现的最早的考古学文化。"
+   }
+  ]
+ },
+ {
+  "id": "xiaoheyan",
+  "name": "小河沿文化",
+  "start_bce": 3050,
+  "end_bce": 2050,
+  "period": "铜石并用时代",
+  "region": "东北",
+  "color": "#a89e4a",
+  "summary": "西辽河地区的新石器晚期文化，上承红山、下启夏家店下层。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）",
+   "GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"
+  ],
+  "confidence": "中（年代约数；范围为密度网格提取，待校）",
+  "site_ids": [
+   "xiaoheyan_site"
+  ],
+  "range_source": "geodoi_density",
+  "range_note": "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>0.10），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "小河沿文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E6%B2%B3%E6%B2%BF%E6%96%87%E5%8C%96",
+    "snippet": "小河沿文化是中国北方的新石器时代文化类型，得名于1974年发现的内蒙古自治区赤峰市敖汉旗小河沿乡南台地遗址。主要分布在河北、北京、内蒙古、辽宁。 小河沿文化在赵宝沟文化、富河文化和红山文化的基础上，不断吸收其周围的庙底沟文化、义井类型、大汶口文化、大司空文化因素，形成小河沿文化。小河沿文化是夏家店下层文化重要源头。"
+   }
+  ]
+ },
+ {
+  "id": "laohushan",
+  "name": "老虎山文化",
+  "start_bce": 2350,
+  "end_bce": 1950,
+  "period": "铜石并用时代",
+  "region": "塞北",
+  "color": "#a8a55a",
+  "summary": "内蒙古中南山地的龙山时代文化，石城聚落成群分布。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "laohushan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "xiajiadian",
+  "name": "夏家店下层文化",
+  "start_bce": 2050,
+  "end_bce": 1450,
+  "period": "青铜时代",
+  "region": "东北",
+  "color": "#b7a24a",
+  "summary": "燕辽地区的青铜时代文化，城堡式聚落与彩绘陶。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xiajiadian_site",
+   "dadianzi"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "夏家店下層文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%8F%E5%AE%B6%E5%BA%97%E4%B8%8B%E5%B1%A4%E6%96%87%E5%8C%96",
+    "snippet": "夏家店下層文化為中国重要古文化之一，屬於遼河文明。該文化遺址因在赤峰市夏家店發現，依照考古慣例，以發現處所為名。另外，此於1959年發現的遺跡，之所以命名為「下層文化」，乃是為了同樣在夏家店垂直出現，但年代稍晚的夏家店上層文化相區隔。"
+   }
+  ]
+ },
+ {
+  "id": "erlitou",
+  "name": "二里头文化",
+  "start_bce": 1750,
+  "end_bce": 1530,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#d78a4f",
+  "summary": "豫西晋南的青铜时代早期文化，宫城、绿松石器与青铜礼器，多与夏代相联系。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "erlitou_site",
+   "dashigu",
+   "dongxiafeng"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "二里頭文化",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%87%8C%E9%A0%AD%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "xinzhai",
+  "name": "新砦文化",
+  "start_bce": 1870,
+  "end_bce": 1750,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#c97b55",
+  "summary": "豫中的龙山晚期至二里头早期过渡性文化。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xinzhai_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "新砦遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E7%A0%A6%E9%81%97%E5%9D%80",
+    "snippet": "新砦遗址，是一座位于河南省新密市刘寨镇新砦村西部的遗址，时间上介于龙山文化和二里头文化之间。1979年赵芝荃首次发掘新砦遗址。新砦遗址已发现大型建筑、城墙、护城河、内外两重濠沟的遗迹。遗址规模宏大，可能是一座早期都邑。新砦遗址的文化面貌同二里头遗址相近，有学者认为新砦可能是夏朝早期的都城。"
+   }
+  ]
+ },
+ {
+  "id": "xiaqiyuan",
+  "name": "下七垣文化",
+  "start_bce": 1850,
+  "end_bce": 1600,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#ba7250",
+  "summary": "冀南的先商时期青铜文化，被视为先商文化的重要一支。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xiaqiyuan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "下七垣文化",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E4%B8%83%E5%9E%A3%E6%96%87%E5%8C%96",
+    "snippet": "下七垣文化，是分布在太行山东麓的豫北冀南的考古学文化，考古学家通常认为它是先商的文化遗存，即指商汤灭夏以前，商族人或者以商族人为主体的人群创造和使用的考古学文化。由众多遗址中发掘出土的文物分析，整个商族人的活动中心区，大约是以滹沱河为轴向南延伸，以邯郸的漳河流域为文化核心。"
+   }
+  ]
+ },
+ {
+  "id": "yueshi",
+  "name": "岳石文化",
+  "start_bce": 1900,
+  "end_bce": 1600,
+  "period": "青铜时代",
+  "region": "海岱",
+  "color": "#c4667a",
+  "summary": "海岱地区的青铜时代文化，承接山东龙山文化，一般与东夷相联系。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "yueshi_site",
+   "yinjiacheng"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "岳石文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B2%B3%E7%9F%B3%E6%96%87%E5%8C%96",
+    "snippet": "岳石文化是中国黄河下游地区的新石器时代文化，得名于山东平度东岳石遗址。岳石文化晚于山东龙山文化而早于商代二里冈上层文化，年代大约在公元前1900～前1600年间，属于城邦国家发展时期。 岳石文化的分布范围比较明确，以泰沂山为中心，北起鲁北冀中及辽东半岛南端，向南越过淮河，西自山东省最西部、河南省的兰考、杞县、淮阳一线，东至黄海之滨。 牟平照格庄遗址出土的青铜"
+   }
+  ]
+ },
+ {
+  "id": "erligang",
+  "name": "二里岗文化（早商）",
+  "start_bce": 1600,
+  "end_bce": 1350,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#d4793e",
+  "summary": "早商青铜文化，郑州商城、偃师商城与盘龙城等城址为代表。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "zhengzhou_shangcheng",
+   "yanshi_shangcheng",
+   "panlongcheng"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "二里岗文化",
+    "url": "https://zh.wikipedia.org/wiki/%E4%BA%8C%E9%87%8C%E5%B2%97%E6%96%87%E5%8C%96",
+    "snippet": "二里岗文化，又作二里冈文化，是新石器时代晚期至青铜时代早期的一种考古学文化，以河南郑州二里岗遗址命名。二里岗遗址即郑州商城东南部的一处遗址，最早發現於1950年。二里岗分为下层、上层二层，下层为早、上层为晚，二层以下又各分为早、晚二期，总共四期。二里岗文化的绝对年代晚于偃师二里头遗址（夏中后时期文化），而早于安阳殷墟遗址的晚商文化。二里岗文化是早商文化（即成"
+   }
+  ]
+ },
+ {
+  "id": "yinxu",
+  "name": "殷墟文化（晚商）",
+  "start_bce": 1350,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#e08a4a",
+  "summary": "晚商青铜文化，安阳殷墟、甲骨文与青铜礼器达到高峰，前1046年商亡。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "yinruins",
+   "huanbei",
+   "subutun"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "殷墟",
+    "url": "https://zh.wikipedia.org/wiki/%E6%AE%B7%E5%A2%9F",
+    "snippet": "殷墟是中国商朝后期王都遗址，位于河南安阳市，以殷都区西郊鄉小屯村为中心，横跨洹河（今安阳河，注入卫河），东西长约6公里，南北宽约4公里，由殷墟王陵遗址与殷墟宫殿宗庙遗址、洹北商城遗址等共同组成。公元前14世纪，商汤的第九代孙盘庚即位后，把都城从奄（今山东曲阜）迁到殷（今河南安阳），直至帝辛纣灭亡的273年间，殷地一直是商朝后期的统治中心，因此商朝也称殷朝。周"
+   }
+  ]
+ },
+ {
+  "id": "sanxingdui",
+  "name": "三星堆文化",
+  "start_bce": 1750,
+  "end_bce": 1200,
+  "period": "青铜时代",
+  "region": "西南",
+  "color": "#c95650",
+  "summary": "成都平原的青铜文化，青铜神树、纵目面具与金杖著称。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "sanxingdui_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "三星堆遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E4%B8%89%E6%98%9F%E5%A0%86%E9%81%97%E5%9D%80",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "jinsha",
+  "name": "金沙文化（十二桥文化）",
+  "start_bce": 1250,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "西南",
+  "color": "#d06a5a",
+  "summary": "成都平原的青铜文化，太阳神鸟金箔、金面具为代表；本站年代截到前1046。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "jinsha_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "十二桥遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%81%E4%BA%8C%E6%A1%A5%E9%81%97%E5%9D%80",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "wucheng",
+  "name": "吴城文化",
+  "start_bce": 1500,
+  "end_bce": 1150,
+  "period": "青铜时代",
+  "region": "江南",
+  "color": "#3f8c8c",
+  "summary": "赣江流域的青铜文化，吴城城址、青铜器与原始瓷。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "wucheng_site",
+   "dayangzhou"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "吴城遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E5%9F%8E%E9%81%97%E5%9D%80",
+    "snippet": "吴城遗址位于中国江西省樟树市吴城乡吴城村，1996年被列为第四批全国重点文物保护单位。 吴城遗址于1973年秋季发现，遗址四周有残缺土墙环绕，总面积61.3平方米，自1974年开始对该遗址进行过9次考古发掘，证实在其周围约4平方千米的范围内有商周时期文化堆积，厚约0.5～2米。吴城遗址是长江以南首次发现的大规模商代人类居住遗址。"
+   }
+  ]
+ },
+ {
+  "id": "siba",
+  "name": "四坝文化",
+  "start_bce": 2050,
+  "end_bce": 1550,
+  "period": "青铜时代",
+  "region": "甘青",
+  "color": "#b0808f",
+  "summary": "河西走廊的青铜文化，彩陶与青铜器并用。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "sibatan",
+   "huoshaogou"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "xindian",
+  "name": "辛店文化",
+  "start_bce": 1550,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "甘青",
+  "color": "#9d7a9e",
+  "summary": "甘青地区的青铜文化，双耳罐、彩陶与火葬习俗。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xindian_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "辛店文化",
+    "url": "https://zh.wikipedia.org/wiki/%E8%BE%9B%E5%BA%97%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "siwa",
+  "name": "寺洼文化",
+  "start_bce": 1350,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "甘青",
+  "color": "#a086a8",
+  "summary": "洮河流域的青铜文化，马鞍形口陶罐为标志。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "siwatai"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "kayue",
+  "name": "卡约文化",
+  "start_bce": 1650,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "青藏",
+  "color": "#7d7ab0",
+  "summary": "青海东部的青铜文化，农牧并举，铜器与彩陶共存。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "kayue_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "xiaohe_culture",
+  "name": "小河文化（小河墓地）",
+  "start_bce": 2050,
+  "end_bce": 1450,
+  "period": "青铜时代",
+  "region": "新疆",
+  "color": "#c49a55",
+  "summary": "罗布泊地区的青铜时代文化，船形棺、毛织物与麻黄枝。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xiaohe_site",
+   "gumugou"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "小河墓地",
+    "url": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E6%B2%B3%E5%A2%93%E5%9C%B0",
+    "snippet": "小河墓地位于中華人民共和國新疆维吾尔自治区巴音郭楞蒙古自治州若羌县、罗布泊地区孔雀河下游河谷南约60公里的罗布沙漠中，为小河文化遗址。2013年，中国国务院公布为第七批全国重点文物保护单位（古墓葬）。 墓地名称来于孔雀河向南流出的一条支流——“小河”。而“小河”则由1934年进入小河墓地的瑞典考古家弗克·贝格曼命名。 2024年，考古學家在小河墓地發現了一塊"
+   }
+  ]
+ },
+ {
+  "id": "xinle",
+  "name": "新乐文化",
+  "start_bce": 5300,
+  "end_bce": 4300,
+  "period": "新石器时代晚期",
+  "region": "东北",
+  "color": "#9aa55e",
+  "summary": "辽河下游的新石器文化，半地穴房址与煤精制品。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xinle_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "新乐文化",
+    "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E4%B9%90%E6%96%87%E5%8C%96",
+    "snippet": "新乐文化是位于今天中国辽宁省遼河河谷地区的一个新石器时代文化，大约出現在距今7200年前至距今4000年前期间。新乐文化的代表是太阳鸟崇拜，据称太阳鸟是凤凰的雏形。 新乐遗址于1973年6月被首次发现，面积17.8万m2。遗址内分为展览区、仿古建筑和遗址。"
+   }
+  ]
+ },
+ {
+  "id": "karuo",
+  "name": "卡若文化",
+  "start_bce": 3300,
+  "end_bce": 2000,
+  "period": "新石器时代晚期",
+  "region": "青藏",
+  "color": "#8a80b5",
+  "summary": "藏东的新石器文化，石墙半地穴建筑与粟作。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "karuo_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "卡若遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%A1%E8%8B%A5%E9%81%97%E5%9D%80",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "qugong",
+  "name": "曲贡文化",
+  "start_bce": 1750,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "青藏",
+  "color": "#7f78a8",
+  "summary": "拉萨河谷的青铜时代文化，黑陶与铜镜。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "qugong_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "zengpiyan",
+  "name": "甑皮岩遗存",
+  "start_bce": 10550,
+  "end_bce": 5050,
+  "period": "新石器时代早期",
+  "region": "华南",
+  "color": "#4f9a8a",
+  "summary": "桂林的洞穴遗址，反映华南早期陶器与渔猎采集生活。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "zengpiyan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "甑皮岩遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E7%94%91%E7%9A%AE%E5%B2%A9%E9%81%97%E5%9D%80",
+    "snippet": "甑皮岩遗址位于中国广西壮族自治区桂林市象山区独山南麓甑皮岩路，是一处新石器时代洞穴文化遗址。 甑皮岩遗址于1973年发掘。有堆积层二。出土多属打制石器，有砍砸器、刮削器、盘状器等；磨制石器有斧、锛、矛等，少数为骨器和蚌器。陶器主要是夹砂红陶，作工简单，火候较低，多饰绳纹。出土无墓穴人骨和葬具，多为蹲葬，随葬品仅两件蚌刀。经碳14测定其年代约公元前7000—公"
+   }
+  ]
+ },
+ {
+  "id": "dingshishan",
+  "name": "顶蛳山文化",
+  "start_bce": 6050,
+  "end_bce": 5050,
+  "period": "新石器时代中期",
+  "region": "华南",
+  "color": "#4a9a85",
+  "summary": "南宁邕江流域的贝丘遗址文化。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "dingshishan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": []
+ },
+ {
+  "id": "tanshishan",
+  "name": "昙石山文化",
+  "start_bce": 3550,
+  "end_bce": 2050,
+  "period": "新石器时代晚期",
+  "region": "华南",
+  "color": "#3f98a0",
+  "summary": "闽江下游的新石器晚期文化，海洋性文化特征鲜明。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "tanshishan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "昙石山文化",
+    "url": "https://zh.wikipedia.org/wiki/%E6%98%99%E7%9F%B3%E5%B1%B1%E6%96%87%E5%8C%96",
+    "snippet": "昙石山文化，是距今大约4300—5000年的一处以采贝经济为主、具有海洋文化特征的贝丘类遗址。命名源自福州闽侯县的昙石山遗址的新石器时代文化，以福建省闽江下游一带及闽东沿海一带一系列遗址为代表。昙石山文化被认为是福建先秦时期闽族的发源地，以及南岛语族重要的溯源地。"
+   }
+  ]
+ },
+ {
+  "id": "dabenkeng",
+  "name": "大坌坑文化",
+  "start_bce": 5050,
+  "end_bce": 2500,
+  "period": "新石器时代晚期",
+  "region": "台湾",
+  "color": "#5a94b0",
+  "summary": "台湾新石器早期文化，以绳纹陶著称。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "dabenkeng_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "大坌坑文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9D%8C%E5%9D%91%E6%96%87%E5%8C%96",
+    "snippet": "大坌坑文化（臺羅：Tuā-hun-khinn bûn-huà），是台灣新石器時代的文化中最早的一層，名稱來自大坌坑遺址，被認為是島嶼東南亞地區最早的農業人群與南島語族人群，也是臺灣原住民族的起源文化。該文化的分佈地區，廣泛分佈於台灣西部地區。從各遺址或研究所得的推測年代不一，大致上約距今6000年至4200年之間。"
+   }
+  ]
+ },
+ {
+  "id": "yuanshan",
+  "name": "圆山文化",
+  "start_bce": 2550,
+  "end_bce": 1250,
+  "period": "新石器时代晚期",
+  "region": "台湾",
+  "color": "#4a8fa8",
+  "summary": "台北盆地的新石器晚期文化，有肩石斧与贝塚。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "yuanshan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "圓山遺址",
+    "url": "https://zh.wikipedia.org/wiki/%E5%9C%93%E5%B1%B1%E9%81%BA%E5%9D%80",
+    "snippet": "圓山遺址位於台灣台北市中山區圓山西邊（台北盆地西邊）緩坡，面積約有2.7公頃，為全台灣最珍貴的史前遺址之一，也是罕見的多文化層遺址，也稱圓山貝塚。依照國際通行辦法，從圓山遺址發現的新石器時代人類活動紀錄統稱圓山文化，也稱貝塚文化，該文化存在時間則約在西元前3300年至西元前2500年。  經1897年、1953年陸續出現的考古證據顯示，該遺址主要有兩個文化層"
+   }
+  ]
+ },
+ {
+  "id": "beinan",
+  "name": "卑南文化",
+  "start_bce": 1550,
+  "end_bce": 350,
+  "period": "青铜时代",
+  "region": "台湾",
+  "color": "#5f90a8",
+  "summary": "台东的史前文化，石板棺与玉器。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "beinan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "卑南文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8D%91%E5%8D%97%E6%96%87%E5%8C%96",
+    "snippet": "卑南文化是台灣東部新石器時代中期至晚期的史前文化，存續時間約在3500前至2300年前，並以臺東縣臺東市國定卑南考古遺址為命名及代表性遺址。"
+   }
+  ]
+ },
+ {
+  "id": "shixia",
+  "name": "石峡文化",
+  "start_bce": 2550,
+  "end_bce": 2050,
+  "period": "新石器时代晚期",
+  "region": "华南",
+  "color": "#3f8f9a",
+  "summary": "粤北的新石器晚期文化，稻作、玉器与石峡遗址。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "shixia_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "石峡遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E7%9F%B3%E5%B3%A1%E9%81%97%E5%9D%80",
+    "snippet": "石峡遗址位于广东省韶关市曲江区马坝镇西南3公里处的狮子岩，是新石器时代遗址，2001年被列为第五批全国重点文物保护单位。2006年公布第六批全国重点文物保护单位时，将马坝人遗址合并保护。 狮子岩是两座相邻的石灰岩山峰，远看像伏地的狮子，北山为狮头，南山为狮尾。1958年在狮头山的溶洞中发现古人类头骨化石，鉴定为直立人向智人过渡的早期类型人类化石，命名为马坝人"
+   }
+  ]
+ },
+ {
+  "id": "zhouyuan",
+  "name": "先周文化",
+  "start_bce": 1350,
+  "end_bce": 1046,
+  "period": "青铜时代",
+  "region": "中原",
+  "color": "#d48b50",
+  "summary": "关中西部周人的早期青铜文化，碾子坡、郑家坡、周原等遗址为代表。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "zhouyuan_site",
+   "zhengjiapo",
+   "nianzipo"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "周國",
+    "url": "https://zh.wikipedia.org/wiki/%E5%91%A8%E5%9C%8B",
+    "snippet": "周国，后世又称先周等，是一个存在于中国上古时代的关中地区（今陕西省中部），由姬姓家族所统治的一个商朝方国，于公元前1046-1045年起兵反叛商朝并推翻之，最终建立了周朝。据史书记载，周朝前期为商朝西部边陲的一个附庸国，直至其势力崛起超过商朝之前一直与其结盟以对抗西戎蛮族。"
+   }
+  ]
+ },
+ {
+  "id": "maqiao",
+  "name": "马桥文化",
+  "start_bce": 1950,
+  "end_bce": 1250,
+  "period": "青铜时代",
+  "region": "江南",
+  "color": "#4f8f9e",
+  "summary": "环太湖的青铜时代文化，印纹硬陶与原始瓷。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "maqiao_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "馬橋文化",
+    "url": "https://zh.wikipedia.org/wiki/%E9%A6%AC%E6%A9%8B%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "guangfulin",
+  "name": "广富林文化",
+  "start_bce": 2050,
+  "end_bce": 1750,
+  "period": "青铜时代",
+  "region": "江南",
+  "color": "#5a95a8",
+  "summary": "上海地区的青铜时代早期文化，含有北方文化因素。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "guangfulin_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "廣富林文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%BB%A3%E5%AF%8C%E6%9E%97%E6%96%87%E5%8C%96",
+    "snippet": ""
+   }
+  ]
+ },
+ {
+  "id": "haochuan",
+  "name": "好川文化",
+  "start_bce": 2350,
+  "end_bce": 1750,
+  "period": "铜石并用时代",
+  "region": "江南",
+  "color": "#4a8fa0",
+  "summary": "浙西南的新石器晚期至铜石并用文化，玉钺与石钺。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "haochuan_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "好川文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A5%BD%E5%B7%9D%E6%96%87%E5%8C%96",
+    "snippet": "好川文化是分布于浙江省西南部瓯江流域、仙霞岭山地的一支新石器时代晚期考古学文化，其年代距今约4300年至3700年。该文化是继河姆渡文化、马家浜文化和良渚文化之后，在浙江省确立的又一支史前考古学文化，填补了浙西南地区新石器时代考古的空白。"
+   }
+  ]
+ },
+ {
+  "id": "xuejiagang",
+  "name": "薛家岗文化",
+  "start_bce": 3450,
+  "end_bce": 2850,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#4f95a8",
+  "summary": "皖西南的新石器晚期文化，多孔石刀与玉器精致。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "xuejiagang_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "薛家岗文化",
+    "url": "https://zh.wikipedia.org/wiki/%E8%96%9B%E5%AE%B6%E5%B2%97%E6%96%87%E5%8C%96",
+    "snippet": "薛家岗文化（公元前3500年—前2800年）是中国新石器时代中期的考古学文化之一，得名自1980年前后发掘的薛家岗遗址。薛家岗文化是江淮地区重要的区域性文化，是以黄鳝嘴文化为基础、融合崧泽文化因素发展而来，因而属于崧泽-良渚区系，主要分布于以安徽省潜山市为中心的皖西南地区、湖北东部、江西北部，中晚期北进至巢湖西岸地区。约前2800年前后，伴随大汶口文化人群南"
+   }
+  ]
+ },
+ {
+  "id": "beiyinyangying",
+  "name": "北阴阳营文化",
+  "start_bce": 4050,
+  "end_bce": 3050,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#5b8fa5",
+  "summary": "宁镇地区的新石器晚期文化，彩陶与玉器。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "beiyinyangying_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "北阴阳营文化",
+    "url": "https://zh.wikipedia.org/wiki/%E5%8C%97%E9%98%B4%E9%98%B3%E8%90%A5%E6%96%87%E5%8C%96",
+    "snippet": "北阴阳营文化属于长江中下游的新石器时代和商周时代的文化，分布在江苏省宁镇地区和安徽省东南部。其年代大约在距今6000年到5000年左右。因南京发掘的北阴阳营遗址而被命名为北阴阳营文化。此处是南京市发现的最早的文明，故称南京文明的发源地。北阴阳营文化与东面的马家浜文化后期遗存，与西面的安徽潜山薛家岗遗址和北面邳县刘林遗址的大汶口文化遗存，都有一定的联系。 19"
+   }
+  ]
+ },
+ {
+  "id": "longqiuzhuang",
+  "name": "龙虬庄文化",
+  "start_bce": 4050,
+  "end_bce": 3150,
+  "period": "新石器时代晚期",
+  "region": "江南",
+  "color": "#5a9a9a",
+  "summary": "江淮东部的新石器文化，稻作与刻文陶片。",
+  "sources": [
+   "通行考古分期综合（一期整理，约数）",
+   "史图馆《中国历代疆域变化·上古三代合集》年代节点（参考）"
+  ],
+  "confidence": "中（示意范围，待逐条校核）",
+  "site_ids": [
+   "longqiuzhuang_site"
+  ],
+  "range_source": "schematic_ellipse",
+  "range_note": "一期示意性多边形：区域椭圆并集，近似覆盖范围，不是精确边界。",
+  "refs": [
+   {
+    "source": "中文维基百科",
+    "title": "龙虬庄遗址",
+    "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E8%99%AC%E5%BA%84%E9%81%97%E5%9D%80",
+    "snippet": "龙虬庄遗址位于中国江苏省高邮市龙虬镇龙虬庄村，2001年被列为第五批全国重点文物保护单位。  龙虬庄遗址于20世纪70年代被发现，1993～1995年进行了四次考古发掘，清理出墓葬402座，房屋遗址1处，可确认为新石器时代遗址，距今约5000～7000年，属于一分布于大运河以东江淮地区的古文化类型。"
+   }
+  ]
+ }
+]

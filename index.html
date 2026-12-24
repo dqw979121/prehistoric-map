@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>洪荒纪年 · 中国史前考古时空图（公元前10000—前1046）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2710%27 fill=%27%23a53f2a%27/%3E%3Ctext x=%2732%27 y=%2746%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27%23f8f2e3%27 font-family=%27serif%27%3E纪%3C/text%3E%3C/svg%3E">
+<meta name="description" content="中国史前至商亡的交互式考古地图：拖动年代滑块，看考古学文化范围与重要遗址随年代出现、变迁与消失。">
+<link rel="stylesheet" href="basemap/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="timeline" aria-label="年代时间轴">
+    <div class="tl-cap tl-top">
+      <span class="tl-k">公元前</span>
+      <span class="tl-y">10000 年</span>
+      <span class="tl-s">距今约 1.2 万年</span>
+    </div>
+    <div class="track" id="track" role="slider" tabindex="0" aria-label="年代滑块，顶端公元前10000年，底端公元前1046年"
+         aria-valuemin="1046" aria-valuemax="10000" aria-valuenow="3000" aria-orientation="vertical">
+      <div class="rail"></div>
+      <div class="rail-fill" id="railFill"></div>
+      <div class="ticks" id="ticks"></div>
+      <div class="handle" id="handle" aria-hidden="true"><span class="handle-dot"></span></div>
+    </div>
+    <div class="tl-cap tl-bottom">
+      <span class="tl-k">公元前</span>
+      <span class="tl-y">1046 年</span>
+      <span class="tl-s">商亡 · 西周建立</span>
+    </div>
+  </aside>
+
+  <main id="stage">
+    <div id="map"></div>
+
+    <header class="brand">
+      <div class="seal" aria-hidden="true">纪</div>
+      <div class="brand-text">
+        <h1>洪荒纪年</h1>
+        <p>中国史前考古时空图 · 公元前 10000 — 前 1046</p>
+      </div>
+    </header>
+
+    <section class="readout" aria-live="polite">
+      <div class="ro-main"><span class="ro-e">公元前</span><span id="roYear">3000</span><span class="ro-e">年</span></div>
+      <div class="ro-sub"><span id="roBp">距今约 5000 年</span><span class="dot">·</span><span id="roEra">新石器时代晚期</span></div>
+      <div class="ro-ctrl">
+        <button id="btnPlay" class="btn-play" type="button" aria-label="播放年代演进">▶ 播放</button>
+        <button id="btnSpeed" class="btn-ghost" type="button" aria-label="播放速度">1×</button>
+        <span class="ro-hint">拖动左侧时间轴 · ← → 微调十年 · 空格播放</span>
+      </div>
+    </section>
+
+    <button id="btnQuiz" class="btn-about btn-quiz" type="button">答题闯关</button>
+    <button id="btnAbout" class="btn-about" type="button">数据说明</button>
+
+    <div class="map-legend">
+      <span class="lg"><span class="lg-swatch"></span>色块＝考古学文化分布（示意范围）</span>
+      <span class="lg"><span class="lg-dot major"></span>重要都邑 / 命名地</span>
+      <span class="lg"><span class="lg-dot"></span>一般遗址</span>
+    </div>
+    <div class="map-credit">底图：Natural Earth · DataV GeoAtlas ｜ 自制矢量底图与编年数据（一期）</div>
+
+    <aside id="info" class="infopanel" aria-live="polite"></aside>
+  </main>
+</div>
+
+<div id="boot" class="boot">正在展开舆图……</div>
+
+<script src="basemap/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

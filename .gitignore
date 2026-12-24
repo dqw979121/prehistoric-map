@@ -1,0 +1,8 @@
+# 本地中间产物与大体积工具，不进入 Git / GitHub Pages
+build/
+.venv/
+tools/pylib/
+tools/bin/
+basemap/src/
+*.log
+__pycache__/
