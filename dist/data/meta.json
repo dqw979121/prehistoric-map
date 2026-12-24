@@ -4,9 +4,9 @@
  "year_max_bce": 10000,
  "generated_note": "一期数据：年代为约数，文化范围为示意性多边形；部分文化延续到前1046之后，本站截到商亡。",
  "stats": {
-  "cultures": 74,
+  "cultures": 66,
   "sites": 134,
-  "features": 84
+  "features": 76
  },
  "range_sources": {
   "geodoi_density": [
@@ -22,7 +22,6 @@
   ],
   "schematic_ellipse": [
    "shangshan",
-   "xianrendong",
    "pengtoushan",
    "cishan",
    "laoguantai",
@@ -63,7 +62,6 @@
    "xinle",
    "karuo",
    "qugong",
-   "zengpiyan",
    "dingshishan",
    "tanshishan",
    "dabenkeng",
@@ -79,13 +77,7 @@
    "longqiuzhuang",
    "zhukaigou",
    "xiaonanshan",
-   "beifudi",
-   "donghulin",
-   "zhuannian",
-   "nanzhuangtou",
-   "lijlagou",
-   "bianbiandong",
-   "zhaojiaxuyao"
+   "beifudi"
   ]
  }
 }

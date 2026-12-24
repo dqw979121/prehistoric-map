@@ -55,6 +55,9 @@
   function shortLabel(name) {
     return String(name).replace(/（[^）]*）/g, '').replace(/文化$|类型$|遗存$/, '').trim();
   }
+  function shortSiteLabel(name) {
+    return String(name).replace(/（[^）]*）/g, '').trim();
+  }
 
   // ------------------------------------------------------------ 加载数据
   async function loadAll() {
@@ -125,15 +128,19 @@
     map.on('click', () => {
       if (state.selected) { state.selected = null; renderInfo(); refreshCultures(); refreshSites(); }
     });
-    map.on('zoomend', () => { if (state.ready) refreshCultures(); });
+    map.on('zoomend', () => { if (state.ready) { refreshCultures(); refreshSites(); } });
   }
 
   // 文化标注的避让：同名标注挤在一起时，保留面积较大的文化，小的先隐去，可在右侧清单里找到
   function labelWeight(id) { return (state.labelArea && state.labelArea.get(id)) || 0; }
   function resolveLabelCollisions() {
-    const els = Array.from(document.querySelectorAll('.culture-label'));
+    const els = Array.from(document.querySelectorAll('.culture-label, .site-name-label'));
     if (!els.length) return;
-    const sorted = els.slice().sort((a, b) => labelWeight(b.dataset.culture) - labelWeight(a.dataset.culture));
+    const sorted = els.slice().sort((a, b) => {
+      const ka = a.dataset.kind === 'site' ? 1 : 0, kb = b.dataset.kind === 'site' ? 1 : 0;
+      if (ka !== kb) return kb - ka; // 无文化归属的遗址名优先显示
+      return labelWeight(b.dataset.culture) - labelWeight(a.dataset.culture);
+    });
     const kept = [];
     for (const el of sorted) {
       el.style.visibility = 'visible';
@@ -143,7 +150,9 @@
       for (const k of kept) {
         if (!(r.right + pad < k.left || r.left - pad > k.right || r.bottom + pad < k.top || r.top - pad > k.bottom)) { hit = true; break; }
       }
-      if (hit) el.style.visibility = 'hidden'; else kept.push(r);
+      // 没有文化归属的遗址名一律显示（用不同方位错开）；文化名与它们冲突时隐藏文化名
+      const isSiteLabel = el.dataset.kind === 'site';
+      if (hit && !isSiteLabel) el.style.visibility = 'hidden'; else kept.push(r);
     }
   }
 
@@ -203,7 +212,7 @@
       cultureGroup.addLayer(layer);
       layer.eachLayer(l => {
         const tt = l.getTooltip(); const el = tt && tt.getElement();
-        if (el) el.dataset.culture = c.id;
+        if (el) { el.dataset.culture = c.id; el.dataset.kind = 'culture'; }
       });
     }
     state.cultureKey = cultureLayerKey();
@@ -218,19 +227,34 @@
       if (!isActive(s, state.year)) continue;
       const major = isMajorSite(s);
       const sel = selected === s.id;
+      const standalone = !(s.culture_ids && s.culture_ids.length); // 只有遗址、没有文化归属
       const m = L.circleMarker([s.lat, s.lon], {
         pane: 'pSite', radius: major ? (sel ? 6.5 : 5.2) : (sel ? 5 : 3.9),
         color: sel ? '#f7d68d' : '#f8f2e3', weight: sel ? 2.2 : 1.1,
         fillColor: major ? '#8a2f1f' : '#3a2c1f', fillOpacity: 0.92, className: 'site-dot',
       });
-      m.bindTooltip(esc(s.name) + ' · ' + s.start_bce + '–' + s.end_bce + ' BCE', { direction: 'top', offset: [0, -4], className: 'site-label', sticky: false });
+      if (standalone) {
+        // 没有归入任何已命名文化的遗址：只标遗址自己的名字，不画文化范围
+        // 几个相邻的北方遗址用不同方位错开，保证名字都能看到
+        const LD = { diaotonghuan: 'right', zhuannian_site: 'right', donghulin_site: 'left', nanzhuangtou_site: 'bottom', lijlagou_site: 'left', zhaojiaxuyao_site: 'right', bianbiandong_site: 'top' };
+        const dir = LD[s.id] || 'top';
+        const off = dir === 'right' ? [7, 0] : dir === 'left' ? [-7, 0] : dir === 'bottom' ? [0, 5] : [0, -5];
+        m.bindTooltip(esc(shortSiteLabel(s.name)), { permanent: true, direction: dir, offset: off, className: 'site-name-label', opacity: 1, interactive: false });
+      } else {
+        m.bindTooltip(esc(s.name) + ' · ' + s.start_bce + '–' + s.end_bce + ' BCE', { direction: 'top', offset: [0, -4], className: 'site-label', sticky: false });
+      }
       m.on('click', (e) => {
         if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
         selectSite(s.id);
       });
       siteGroup.addLayer(m);
+      if (standalone) {
+        const tt = m.getTooltip(); const el = tt && tt.getElement();
+        if (el) { el.dataset.kind = 'site'; el.dataset.site = s.id; }
+      }
     }
     state.siteKey = siteLayerKey();
+    requestAnimationFrame(() => requestAnimationFrame(resolveLabelCollisions));
   }
 
   // ------------------------------------------------------------ 时间轴
@@ -474,7 +498,13 @@
     html += '<div class="site-detail"><h2 class="info-h">' + esc(s.name) + '</h2></div>';
     html += '<p class="detail-range">使用年代 ' + yearRangeText(s) + (activeNow ? '' : ' <span class="badge red">此年不在场</span>') + '</p>';
     html += '<p class="summary">' + esc(s.note) + '</p>';
-    html += '<dl class="kv"><dt>级别</dt><dd><span class="badge ' + (isMajorSite(s) ? 'red' : '') + '">' + esc(s.level) + '</span></dd><dt>省区</dt><dd>' + esc(s.province) + '</dd><dt>所属文化</dt><dd>' + cs.map(c => '<button class="chip" type="button" data-culture="' + c.id + '" style="margin:1px 2px"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('') + '</dd></dl>';
+    const cultureCell = cs.length
+      ? cs.map(c => '<button class="chip" type="button" data-culture="' + c.id + '" style="margin:1px 2px"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('')
+      : '<span class="badge">未归入已命名文化（仅遗址点）</span>';
+    html += '<dl class="kv"><dt>级别</dt><dd><span class="badge ' + (isMajorSite(s) ? 'red' : '') + '">' + esc(s.level) + '</span></dd><dt>省区</dt><dd>' + esc(s.province) + '</dd><dt>所属文化</dt><dd>' + cultureCell + '</dd></dl>';
+    if (!cs.length) {
+      html += '<p class="warn">此遗址在公开资料中以“遗址/遗存”相称，尚未被命名为独立的考古学文化。按“两条线”原则：遗址永远是一个点，这里只标它的遗址名，不给它画文化范围；它也不属于任何已命名的文化色块。</p>';
+    }
     html += '<p class="coord">坐标（WGS84 约位）：东经 ' + s.lon + '° · 北纬 ' + s.lat + '°</p>';
     html += '<div class="sec-title">出处与口径</div><ul class="sources">' + (s.sources || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     html += refsHtml(s);
