@@ -16,7 +16,7 @@
   const handle = $('handle');
   const railFill = $('railFill');
 
-  // ------------------------------------------------------------------ 工具
+  // ---------------------------------------------------- 工具
   function isActive(item, year) { return item.start_bce >= year && year >= item.end_bce; }
   function pctOf(bce) { return (YEAR_TOP - bce) / SPAN * 100; }
   function bpText(bce) {

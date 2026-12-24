@@ -4,8 +4,8 @@
   "name": "上山遗址",
   "lon": 120.0,
   "lat": 29.45,
-  "start_bce": 10000,
-  "end_bce": 6700,
+  "start_bce": 9500,
+  "end_bce": 6650,
   "province": "浙江浦江",
   "level": "文化命名地",
   "culture_ids": [
@@ -32,8 +32,8 @@
   "name": "桥头遗址",
   "lon": 120.08,
   "lat": 29.28,
-  "start_bce": 10000,
-  "end_bce": 6700,
+  "start_bce": 9500,
+  "end_bce": 6650,
   "province": "浙江义乌",
   "level": "重要遗址",
   "culture_ids": [
@@ -60,8 +60,8 @@
   "name": "小黄山遗址",
   "lon": 120.82,
   "lat": 29.55,
-  "start_bce": 10000,
-  "end_bce": 6700,
+  "start_bce": 9500,
+  "end_bce": 6650,
   "province": "浙江嵊州",
   "level": "重要遗址",
   "culture_ids": [
