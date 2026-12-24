@@ -14,7 +14,7 @@ URL = "http://127.0.0.1:8000/?year=3000"
 def main():
     errs = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--disable-gpu", "--autoplay-policy=no-user-gesture-required"])
+        b = p.chromium.launch(executable_path=CHROME, headless=True, args=["--disable-gpu"])
         pg = b.new_page(viewport={"width": 1600, "height": 950})
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
@@ -27,11 +27,12 @@ def main():
                 return {src:(a.currentSrc||a.src||'').split('/').pop(), paused:a.paused, vol:Math.round(a.volume*100), mtext:m.textContent, on:m.classList.contains('on'), volText:document.getElementById('volText').textContent}; }""")
 
         print("initial:", info())
-        # 首次用户手势：点击 play
-        pg.click("#btnPlay")
-        pg.wait_for_timeout(500)
-        st = info(); print("after play click:", st)
-        assert st["paused"] is False, "music did not start after first gesture"
+        st0 = info(); assert st0["paused"] is True and st0["on"] is False, "music should default to off"
+        # 点一次音乐按钮：应当直接开启并开始播放（不依赖自动播放策略）
+        pg.click("#btnMusic")
+        pg.wait_for_timeout(700)
+        st = info(); print("after one music click:", st)
+        assert st["paused"] is False and st["on"] is True, "music did not start after one click"
         assert st["src"] in ("moongate.mp3", "a_great_stirring.mp3"), st
         first = st["src"]
         pg.click("#btnPlay")  # stop timeline play

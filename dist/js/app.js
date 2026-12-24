@@ -285,7 +285,6 @@
       const arr = [1, 2, 4]; state.speed = arr[(arr.indexOf(state.speed) + 1) % arr.length];
       $('btnSpeed').textContent = state.speed + '×';
     });
-    $('btnAbout').addEventListener('click', () => { state.selected = { type: 'about' }; renderInfo(); refreshCultures(); });
 
     document.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
@@ -377,7 +376,6 @@
     if (!sel) return renderOverview();
     if (sel.type === 'culture') return renderCulture(cultureById.get(sel.id));
     if (sel.type === 'site') return renderSite(siteById.get(sel.id));
-    if (sel.type === 'about') return renderAbout();
   }
 
   function overviewData() {
@@ -485,26 +483,12 @@
     info.scrollTop = 0;
   }
 
-  function renderAbout() {
-    let html = '<button class="btn-back" type="button" data-back="1">← 返回本年概览</button>';
-    html += '<div class="info-kicker">数据说明 · 一期</div><h2 class="info-h">关于这幅图</h2>';
-    html += '<p class="summary">本图把中国史前至商亡（公元前10000—前1046）的考古学文化分布与重要遗址放在同一条年代轴上：色块是文化的示意分布范围，圆点是遗址。拖动左侧竖向时间轴，二者按各自年代出现、变迁、消失。</p>';
-    html += '<div class="sec-title">本期收录</div><ul class="sources"><li>考古学文化 ' + cultures.length + ' 个；遗址 ' + sites.length + ' 处。</li><li>年代口径：公元前（BCE）约数，取通行分期；公元前1046年按武王克商、商亡周立的通行定年截断。</li><li>文化范围：9 个北方主要文化（仰韶、大汶口、马家窑、红山、兴隆洼、赵宝沟、小河沿、裴李岗、北辛）依据 GEODATA 2025《新石器时代中国北方人类活动数据集》的 0.5° 遗址密度网格提取；其余为区域概括的示意多边形。均不是测绘边界。</li></ul>';
-    html += '<div class="sec-title">底图</div><ul class="sources"><li>海陆轮廓/河湖：Natural Earth（公有领域）。</li><li>现代省级边界：DataV GeoAtlas（阿里云）；仅作定位参照，不表示历史疆界。</li><li>界面与配色为本项目自制，未使用视频画面。</li></ul>';
-    html += '<div class="sec-title">区系范围数据</div><ul class="sources"><li>刘欣睿、张学珍、郑景云《新石器时代中国北方人类活动数据集》(2025)，DOI:10.3974/geodb.2025.05.01.V1，全球变化科学研究数据出版系统。据《中国文物地图集》13185 处遗址给出 12 个文化的 0.5° 密度网格；本图用其中 9 个文化提取范围多边形（阈值 + 平滑）。</li></ul>';
-    html += '<div class="sec-title">背景音乐</div><ul class="sources"><li>《Moongate（月之门）》— Tsorthan Grove，CC0 公有领域，OpenGameArt。</li><li>《A Great Stirring》（选自《Drums in the Deepwood》）— Elyvilon，CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），OpenGameArt；未改动原曲。</li><li>两首随机轮换播放；右上角「背景乐」开关，🔊 按钮可调音量。</li></ul>';
-    html += '<div class="sec-title">年代与编年札记</div><ul class="sources"><li>“当年图景”文字由资料视频《中国历代疆域变化 第十五版 上古三代合集》画面 OCR 整理，已做少量校正，仍有识别误差，仅供参考。</li><li>文化与遗址年代综合通行考古分期；与公开文献有冲突时以文献为准。详情页已附中文维基百科对照条目（部分条目暂无对应页），更权威的逐条引注与图形校正为后续工作。</li></ul>';
-    html += '<div class="sec-title">操作</div><ul class="sources"><li>拖动右侧轨道 / 滚轮：选年；← →：十年一档（Shift 为百年）；空格：播放/暂停；Esc：取消选择。</li><li>点击文化色块或遗址圆点：看详情；链接带 ?year= 可直接定位到某年。</li></ul>';
-    info.innerHTML = html;
-    info.scrollTop = 0;
-  }
-
   // ------------------------------------------------------------ 背景音乐（两首随机轮换 + 开关 + 音量）
   const BGM_TRACKS = [
     { src: 'audio/bgm/moongate.mp3', title: 'Moongate · Tsorthan Grove' },
     { src: 'audio/bgm/a_great_stirring.mp3', title: 'A Great Stirring · Elyvilon' },
   ];
-  let bgm = null, musicEnabled = true, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
+  let bgm = null, musicEnabled = false, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
 
   function showMusicToast(txt) {
     const el = $('musicToast'); if (!el) return;
@@ -521,7 +505,7 @@
     if (!musicEnabled) t = '背景音乐已关闭（点击开启）';
     else if (musicCurrent < 0) t = '背景音乐已开启，点击页面任意处开始播放';
     else t = '正在播放：' + BGM_TRACKS[musicCurrent].title + '（点击暂停）';
-    b.title = t + '｜两首随机轮换：Moongate、A Great Stirring';
+    b.title = t + '｜两首随机轮换：Moongate（Tsorthan Grove, CC0）、A Great Stirring（Elyvilon, CC BY 4.0）';
   }
   function playNextTrack() {
     if (!bgm) return;
@@ -575,7 +559,7 @@
       const pop = $('volPop');
       if (pop && !pop.hidden && !e.target.closest('.vol-wrap')) { pop.hidden = true; $('btnVol').setAttribute('aria-expanded', 'false'); }
     });
-    // 浏览器禁止无交互自动播放：在用户第一次点击/按键/拖动时开始背景乐
+    // 背景乐默认关闭，用户点「♪ 背景乐 · 关」一次即开启并播放；开启后若被浏览器暂停，任何点击/按键都会续播
     const onGesture = () => { if (musicEnabled) ensureMusicPlaying(); };
     document.addEventListener('pointerdown', onGesture, true);
     document.addEventListener('keydown', onGesture, true);

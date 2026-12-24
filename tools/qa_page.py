@@ -80,10 +80,8 @@ def run():
         print("deep culture:", page.inner_text("#info .info-h"), "| year", page.inner_text("#roYear"))
         page.screenshot(path=str(SHOTS / "qa_culture_yangshao.png"))
 
-        # 7) 数据说明
-        page.locator("#btnAbout").click()
-        page.wait_for_timeout(200)
-        print("about:", page.inner_text("#info .info-h"))
+        # 7) 数据说明按钮已移除（确认不存在）
+        print("about button count:", page.locator("#btnAbout").count())
         browser.close()
 
         # 8) 移动端视口

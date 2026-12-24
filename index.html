@@ -52,8 +52,8 @@
       </div>
     </section>
 
-    <div class="top-controls" id="topControls">
-      <button id="btnMusic" class="btn-about btn-music on" type="button" aria-pressed="true" title="背景音乐开关">♪ 背景乐 · 开</button>
+    <div class="audio-controls" id="audioControls">
+      <button id="btnMusic" class="btn-about btn-music" type="button" aria-pressed="false" title="背景音乐开关（点击开启）">♪ 背景乐 · 关</button>
       <div class="vol-wrap">
         <button id="btnVol" class="btn-about btn-vol" type="button" aria-expanded="false" title="调整背景音乐音量">🔊 <span id="volText">35%</span></button>
         <div class="vol-pop" id="volPop" hidden>
@@ -61,7 +61,6 @@
           <input id="volSlider" type="range" min="0" max="100" step="5" value="35" aria-label="背景音乐音量">
         </div>
       </div>
-      <button id="btnAbout" class="btn-about" type="button">数据说明</button>
     </div>
     <audio id="bgm" preload="metadata"></audio>
     <div id="musicToast" class="music-toast" aria-live="polite"></div>
@@ -72,7 +71,7 @@
       <span class="lg"><span class="lg-dot"></span>一般遗址</span>
     </div>
     <div class="map-credit">底图：Natural Earth · DataV GeoAtlas ｜ 自制矢量底图与编年数据（一期）</div>
-
+    
     <aside id="info" class="infopanel" aria-live="polite"></aside>
   </main>
 </div>
