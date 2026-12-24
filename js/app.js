@@ -30,7 +30,20 @@
   function dynastyLabel(d) { return isEn() ? ((EN.dynasties[d.id] && (EN.dynasties[d.id].label || EN.dynasties[d.id].name)) || d.label || d.name) : (d.label || d.name); }
   function dynastySummary(d) { return isEn() && EN.dynasties[d.id] && EN.dynasties[d.id].summary ? EN.dynasties[d.id].summary : d.summary; }
   function sourceList(arr) { if (!isEn()) return arr || []; return (arr || []).map(x => (EN.sources && EN.sources[x]) || tr(x, 'Compiled from public sources (approximate)')); }
-  function timelineText(note) { return (isEn() && note && EN.timeline && EN.timeline[note._i] != null) ? EN.timeline[note._i] : (note ? note.text : ''); }
+  function timelineText(note) { if (!note) return ''; if (note.editorial) return note.text; return (isEn() && EN.timeline && EN.timeline[note._i] != null) ? EN.timeline[note._i] : note.text; }
+  // 本站修订后的年代口径与视频OCR原文在少数时段不一致（二里头/二里岗/晚商边界）；这些时段改显“本站校正”说明，避免右侧面板与地图矛盾。
+  function editorialNote(year) {
+    if (year >= 1751 && year <= 1850) return {
+      zh: '【本站校正】本站年代口径：二里头文化定为约前1750—前1600年。前1850—前1751年二里头文化尚未在本图出现；夏朝（约前2070—前1600年）已进入前期，二里头遗址为夏都的讨论属于约前1750年以后。原视频OCR的“二里头文化兴起”在本站口径下后移至约前1750年。',
+      en: 'Editorial note: In this atlas Erlitou culture is dated c. 1750–1600 BCE. It does not yet appear on the map during 1850–1751 BCE: the Xia dynasty (c. 2070–1600 BCE) is already in its earlier phase, and discussion of Erlitou as a Xia capital concerns the period after c. 1750 BCE. The reference video’s OCR date for the rise of Erlitou culture is therefore moved back to c. 1750 BCE here.' };
+    if (year >= 1520 && year <= 1600) return {
+      zh: '【本站校正】本站年代口径：前1600年夏朝结束、商朝（早、中期）开始；二里头文化约前1750—前1600年退场，二里岗文化（早商）与盘龙城文化约前1600—前1350年在场（郑州商城、偃师商城、盘龙城等）。原视频OCR把二里头四期及二里岗文化的出现排在约前1600—前1500年；本图按修订口径把商代早、中期的起点统一到前1600年，与王朝层“商朝（早、中期）”一致。',
+      en: 'Editorial note: In this atlas 1600 BCE marks the end of the Xia dynasty and the beginning of the Shang (Early–Middle period): Erlitou culture (c. 1750–1600 BCE) leaves the map, while Erligang culture (early Shang) and Panlongcheng culture (c. 1600–1350 BCE) are present (Zhengzhou Shang City, Yanshi Shang City, Panlongcheng, etc.). The reference video’s OCR places Erlitou Phase IV and the appearance of Erligang around 1600–1500 BCE; here the start of Early–Middle Shang is unified at 1600 BCE to match the dynastic layer.' };
+    if (year >= 1300 && year <= 1350) return {
+      zh: '【本站校正】本站年代口径：前1350年起进入王朝层“商朝（晚商）”（约前1350—前1046年），二里岗文化、盘龙城文化在前1350年退场，晚商以殷墟为都；传统上盘庚迁殷约在前1300年，属晚商前期。原视频OCR关于“白家庄期崩溃／中商三期”的叙述，在本图中不再另立“中商”分期；此前的前1400—前1351年仍属于商朝（早、中期）。',
+      en: 'Editorial note: In this atlas the Late Shang period of the dynastic layer begins at 1350 BCE (c. 1350–1046 BCE): Erligang and Panlongcheng cultures leave the map, and the Late Shang court is based at Yinxu. The traditional date of Pan Geng’s move to Yin, c. 1300 BCE, falls within the early part of this period. The reference video’s OCR wording about the “Baijiazhuang collapse / Middle Shang Phase III” is not shown as a separate Middle Shang layer here; 1400–1351 BCE still belongs to Shang (Early–Middle).' };
+    return null;
+  }
 
   const $ = (id) => document.getElementById(id);
   const info = $('info');
@@ -485,6 +498,8 @@
     }
   }
   function currentNote(year) {
+    const ed = editorialNote(year);
+    if (ed) return { text: isEn() ? ed.en : ed.zh, editorial: true };
     const cands = timeline.filter(n => n.start_bce >= year && year >= n.end_bce && n.text && n.text.length > 2);
     if (!cands.length) return null;
     cands.sort((a, b) => (a.end_bce - a.start_bce) - (b.end_bce - b.start_bce) || b.start_bce - a.start_bce);
@@ -532,8 +547,14 @@
     html += '<div class="info-kicker">' + tr('编年 · 概览', 'CHRONOLOGY · OVERVIEW') + '</div>';
     html += '<h2 class="info-h" id="ovYear">' + tr('公元前 ' + year + ' 年', year + ' BCE') + '</h2>';
     html += '<p class="info-sub" id="ovSub">' + bpText(year) + ' · ' + eraOf(year) + '</p>';
-    html += '<div class="note-box" id="ovNoteBox" style="' + (note ? '' : 'display:none') + '"><div class="note-title">' + tr('当年图景', 'The World in This Year') + '</div><p class="note-text" id="ovNote">' + esc(note ? timelineText(note) : '') + '</p><div class="note-src">' + tr('据资料视频画面文字整理（OCR，约数）', 'Compiled from on-screen text of reference videos (OCR; approximate)') + '</div></div>';
-    html += '<div class="counts">' + tr('本年在场：', 'Present this year: ') + '<b id="ovCountC">' + ac.length + '</b>' + tr(' 个文化 · ', ' cultures · ') + '<b id="ovCountS">' + as.length + '</b>' + tr(' 处遗址', ' sites') + '</div>';
+    const noteTitle = note && note.editorial ? tr('当年图景 · 本站校正', 'The World in This Year · Editorial note') : tr('当年图景', 'The World in This Year');
+    const noteSrc = note && note.editorial ? tr('按本站修订后的文化/王朝年代口径校正；原 OCR 文字见资料说明', 'Corrected to this atlas’s revised culture/dynasty chronology; original OCR text in the project notes') : tr('据资料视频画面文字整理（OCR，约数）', 'Compiled from on-screen text of reference videos (OCR; approximate)');
+    html += '<div class="note-box" id="ovNoteBox" style="' + (note ? '' : 'display:none') + '"><div class="note-title" id="ovNoteTitle">' + noteTitle + '</div><p class="note-text" id="ovNote">' + esc(note ? timelineText(note) : '') + '</p><div class="note-src" id="ovNoteSrc">' + noteSrc + '</div></div>';
+    if (isEn()) {
+      html += '<div class="counts">Present this year: <b id="ovCountC">' + ac.length + '</b> ' + (ac.length === 1 ? 'culture' : 'cultures') + ' · <b id="ovCountS">' + as.length + '</b> ' + (as.length === 1 ? 'site' : 'sites') + '</div>';
+    } else {
+      html += '<div class="counts">本年在场：<b id="ovCountC">' + ac.length + '</b> 个文化 · <b id="ovCountS">' + as.length + '</b> 处遗址</div>';
+    }
     html += '<div class="counts" id="ovDyn" style="' + (ad.length ? '' : 'display:none') + '">' + tr('王朝层：', 'Dynasty layer: ') + ad.map(x => '<b>' + esc(dynastyName(x)) + '</b>').join(' · ') + '</div>';
     html += '<div class="sec-title">' + tr('在场的考古学文化', 'Archaeological cultures present') + '</div>';
     if (ac.length) {
@@ -566,7 +587,12 @@
     const note = currentNote(year);
     const box = document.getElementById('ovNoteBox');
     box.style.display = note ? '' : 'none';
-    if (note) document.getElementById('ovNote').textContent = timelineText(note);
+    if (note) {
+      document.getElementById('ovNote').textContent = timelineText(note);
+      const nt = document.getElementById('ovNoteTitle'), ns = document.getElementById('ovNoteSrc');
+      if (nt) nt.textContent = note.editorial ? tr('当年图景 · 本站校正', 'The World in This Year · Editorial note') : tr('当年图景', 'The World in This Year');
+      if (ns) ns.textContent = note.editorial ? tr('按本站修订后的文化/王朝年代口径校正；原 OCR 文字见资料说明', 'Corrected to this atlas’s revised culture/dynasty chronology; original OCR text in the project notes') : tr('据资料视频画面文字整理（OCR，约数）', 'Compiled from on-screen text of reference videos (OCR; approximate)');
+    }
   }
 
   function refsHtml(item) {
@@ -616,12 +642,17 @@
     html += '<div class="site-detail"><h2 class="info-h">' + esc(siteName(s)) + '</h2></div>';
     html += '<p class="detail-range">' + tr('使用年代 ', 'Used dates: ') + yearRangeText(s) + (activeNow ? '' : ' <span class="badge red">' + tr('此年不在场', 'Not present in this year') + '</span>') + '</p>';
     html += '<p class="summary">' + esc(siteNote(s)) + '</p>';
+    const lateShangSite = ['yinruins', 'huanbei', 'subutun'].includes(s.id);
     const cultureCell = cs.length
       ? cs.map(c => '<button class="chip" type="button" data-culture="' + c.id + '" style="margin:1px 2px"><i style="background:' + c.color + '"></i>' + esc(cultureName(c)) + '</button>').join('')
-      : '<span class="badge">' + tr('未归入已命名文化（仅遗址点）', 'Not assigned to a named culture (site point only)') + '</span>';
+      : (lateShangSite ? '<span class="badge">' + tr('未列入文化层（晚商王朝遗址）', 'Not in the culture layer (Late Shang dynastic site)') + '</span>' : '<span class="badge">' + tr('未归入已命名文化（仅遗址点）', 'Not assigned to a named culture (site point only)') + '</span>');
     html += '<dl class="kv"><dt>' + tr('级别', 'Status') + '</dt><dd><span class="badge ' + (isMajorSite(s) ? 'red' : '') + '">' + esc(siteLevel(s)) + '</span></dd><dt>' + tr('省区', 'Modern location') + '</dt><dd>' + esc(siteProvince(s)) + '</dd><dt>' + tr('所属文化', 'Culture') + '</dt><dd>' + cultureCell + '</dd></dl>';
     if (!cs.length) {
-      html += '<p class="warn">' + tr('此遗址在公开资料中以“遗址/遗存”相称，尚未被命名为独立的考古学文化。按“两条线”原则：遗址永远是一个点，这里只标它的遗址名，不给它画文化范围；它也不属于任何已命名的文化色块。', 'In the published literature this site is known only as a “site/remains” and has not been designated as a separate archaeological culture. Under the two-track rule, a site is always a point: only its own site name is labelled here, no cultural range is drawn for it, and it does not belong to any named cultural colour area.') + '</p>';
+      if (lateShangSite) {
+        html += '<p class="warn">' + tr('此遗址属于商代晚期（王朝层“晚商”，约前1350—前1046年），不列入考古学文化色块。按“两条线”原则，晚商是王朝分期，图上只把它标为遗址点并常显该遗址名。', 'This is a late Shang site (Late Shang dynastic layer, c. 1350–1046 BCE) and is not placed inside an archaeological-culture colour area. Under the two-track rule, Late Shang is a dynastic period, so the site is shown only as a labelled site point.') + '</p>';
+      } else {
+        html += '<p class="warn">' + tr('此遗址在公开资料中以“遗址/遗存”相称，尚未被命名为独立的考古学文化。按“两条线”原则：遗址永远是一个点，这里只标它的遗址名，不给它画文化范围；它也不属于任何已命名的文化色块。', 'In the published literature this site is known only as a “site/remains” and has not been designated as a separate archaeological culture. Under the two-track rule, a site is always a point: only its own site name is labelled here, no cultural range is drawn for it, and it does not belong to any named cultural colour area.') + '</p>';
+      }
     }
     html += '<p class="coord">' + tr('坐标（WGS84 约位）：东经 ' + s.lon + '° · 北纬 ' + s.lat + '°', 'Coordinates (approx., WGS84): ' + Math.abs(s.lon).toFixed(2) + '°E · ' + s.lat.toFixed(2) + '°N') + '</p>';
     html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(s.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';

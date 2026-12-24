@@ -191,332 +191,332 @@
  },
  "cultures": {
   "shangshan": {
-   "name": "Shangshan",
+   "name": "Shangshan Culture",
    "label": "Shangshan",
    "summary": "Early Neolithic culture of the upper Qiantang River, famous for carbon-tempered red-slipped pottery and rice remains. Published dates of c. 11,400–8,600 BP (c. 9450–6650 BCE) are rounded here to 9500–6650 BCE."
   },
   "pengtoushan": {
-   "name": "Pengtoushan",
+   "name": "Pengtoushan Culture",
    "label": "Pengtoushan",
    "summary": "Middle Neolithic culture of the Li River basin; rice agriculture and moated settlements appear; a key source of rice farming in the middle Yangtze."
   },
   "peiligang": {
-   "name": "Peiligang",
+   "name": "Peiligang Culture",
    "label": "Peiligang",
    "summary": "Middle Neolithic culture of central Henan; ground stone tools, millet agriculture and animal husbandry developed; Jiahu yielded bone flutes and incised signs. c. 9000–7000 BP (c. 7050–5050 BCE, conventional approximate dates)."
   },
   "cishan": {
-   "name": "Cishan",
+   "name": "Cishan Culture",
    "label": "Cishan",
    "summary": "Middle Neolithic culture of southern Hebei, characterised by storage pits for millet, stone grinding slabs and rollers, and sandy red-brown pottery."
   },
   "laoguantai": {
-   "name": "Laoguantai",
+   "name": "Laoguantai Culture",
    "label": "Laoguantai",
    "summary": "Middle Neolithic culture of the Wei River basin, also called Dadiwan culture (Dadiwan Phase I); painted pottery first appears and it is often seen as a forerunner of Yangshao. Centred on the Wei valley in Shaanxi; representative sites include Laoguantai (Huazhou), Baijia (Lintong), Beishouling (Baoji) and Dadiwan (Qin'an)."
   },
   "xinglongwa": {
-   "name": "Xinglongwa",
+   "name": "Xinglongwa Culture",
    "label": "Xinglongwa",
    "summary": "Neolithic culture of the West Liao River basin; rows of semi-subterranean houses, developed jade working and cylindrical jars."
   },
   "houli": {
-   "name": "Houli",
+   "name": "Houli Culture",
    "label": "Houli",
    "summary": "Middle Neolithic culture of northern Shandong, characterised by round-bottomed pottery cauldrons and sandy red-brown ware."
   },
   "kuahuqiao": {
-   "name": "Kuahuqiao",
+   "name": "Kuahuqiao Culture",
    "label": "Kuahuqiao",
    "summary": "Neolithic culture of northeastern Zhejiang, noted for a dugout canoe, a lacquered bow and rice remains."
   },
   "hemudu": {
-   "name": "Hemudu",
+   "name": "Hemudu Culture",
    "label": "Hemudu",
    "summary": "Neolithic culture of the Ningshao Plain, known for pile-dwellings, rice cultivation and bone spades."
   },
   "majiabang": {
-   "name": "Majiabang",
+   "name": "Majiabang Culture",
    "label": "Majiabang",
    "summary": "Neolithic culture around Lake Tai, known for rice cultivation, jade objects and prone burials."
   },
   "beixin": {
-   "name": "Beixin",
+   "name": "Beixin Culture",
    "label": "Beixin",
    "summary": "Middle Neolithic culture of southern Shandong and northern Jiangsu; ground stone tools and millet farming developed."
   },
   "dawenkou": {
-   "name": "Dawenkou",
+   "name": "Dawenkou Culture",
    "label": "Dawenkou",
    "summary": "Late Neolithic culture of Haidai (the Shandong region); painted pottery, ivory objects and marked social differentiation."
   },
   "daxi": {
-   "name": "Daxi",
+   "name": "Daxi Culture",
    "label": "Daxi",
    "summary": "Late Neolithic culture from the Three Gorges to western Jianghan, known for painted pottery and flexed burials."
   },
   "tangjiagang": {
-   "name": "Tangjiagang",
+   "name": "Tangjiagang Culture",
    "label": "Tangjiagang",
    "summary": "Neolithic culture of western Dongting Lake, with developed white pottery and impressed pottery."
   },
   "gaomiao": {
-   "name": "Gaomiao",
+   "name": "Gaomiao Culture",
    "label": "Gaomiao",
    "summary": "Neolithic culture of the Yuan River basin, famous for white pottery with bird-and-fang motifs."
   },
   "yangshao": {
-   "name": "Yangshao",
+   "name": "Yangshao Culture",
    "label": "Yangshao",
    "summary": "Core Late Neolithic culture of the middle Yellow River; painted pottery flourished; Banpo and Miaodigou types had wide influence."
   },
   "majiayao": {
-   "name": "Majiayao",
+   "name": "Majiayao Culture",
    "label": "Majiayao",
    "summary": "Late Neolithic to Chalcolithic culture of Gansu–Qinghai; painted pottery at its height, with successive Majiayao, Banshan and Machang types."
   },
   "zhaobaogou": {
-   "name": "Zhaobaogou",
+   "name": "Zhaobaogou Culture",
    "label": "Zhaobaogou",
    "summary": "Neolithic culture of the West Liao River basin, characterised by incised geometric pottery and vessels with bird and animal motifs."
   },
   "hongshan": {
-   "name": "Hongshan",
+   "name": "Hongshan Culture",
    "label": "Hongshan",
    "summary": "Late Neolithic culture of the West Liao River basin, famous for jade dragons, the Goddess Temple and stone-cairn tombs."
   },
   "songze": {
-   "name": "Songze",
+   "name": "Songze Culture",
    "label": "Songze",
    "summary": "Late Neolithic culture around Lake Tai; succeeds Majiabang and leads into Liangzhu."
   },
   "lingjiatan": {
-   "name": "Lingjiatan",
+   "name": "Lingjiatan Culture",
    "label": "Lingjiatan",
    "summary": "Late Neolithic culture of the Chaohu basin; fine jade objects, notably the jade turtle and jade plaque."
   },
   "qujialing": {
-   "name": "Qujialing",
+   "name": "Qujialing Culture",
    "label": "Qujialing",
    "summary": "Late Neolithic culture of the Jianghan Plain; eggshell painted pottery and groups of walled settlements emerged."
   },
   "liangzhu": {
-   "name": "Liangzhu",
+   "name": "Liangzhu Culture",
    "label": "Liangzhu",
    "summary": "Late Neolithic culture around Lake Tai; Liangzhu ancient city, peripheral hydraulic works and a jade-cong ritual system provide key evidence for an early state."
   },
   "shijiahe": {
-   "name": "Shijiahe",
+   "name": "Shijiahe Culture",
    "label": "Shijiahe",
    "summary": "Chalcolithic culture of Jianghan; famous for Shijiahe ancient city and the jades from Xiaojiawuji."
   },
   "shandonglongshan": {
-   "name": "Shandong Longshan",
+   "name": "Shandong Longshan Culture",
    "label": "Shandong Longshan",
    "summary": "Chalcolithic culture of Haidai; known for eggshell black-pottery stem cups and walled settlements."
   },
   "wangwan": {
-   "name": "Wangwan III",
+   "name": "Wangwan III Culture (Central Plains Longshan)",
    "label": "Wangwan III",
    "summary": "Longshan-period culture of western Henan; walled sites such as Wangchenggang and Wadian appeared."
   },
   "taosi": {
-   "name": "Taosi",
+   "name": "Taosi Culture",
    "label": "Taosi",
    "summary": "Chalcolithic culture of the Linfen Basin in southern Shanxi, famous for the Taosi walled settlement, its observatory-ceremonial area and red-ink pottery signs. The schematic extent covers the Linfen Basin core around Taosi and excludes the Yuncheng Basin (Dongxiafeng) and the northwestern edge of Wangwan III."
   },
   "shimao": {
-   "name": "Shimao",
+   "name": "Shimao Culture",
    "label": "Shimao",
    "summary": "Longshan-period culture of northern Shaanxi; represented by Shimao stone city, stone carvings and Huangchengtai."
   },
   "qijia": {
-   "name": "Qijia",
+   "name": "Qijia Culture",
    "label": "Qijia",
    "summary": "Chalcolithic culture of Gansu–Ningxia–Qinghai; metallurgy, jade discs and basket-marked pottery flourished."
   },
   "baodun": {
-   "name": "Baodun",
+   "name": "Baodun Culture",
    "label": "Baodun",
    "summary": "Late Neolithic walled-town group of the Chengdu Plain; represented by eight walled towns including Baodun."
   },
   "xiaoheyan": {
-   "name": "Xiaoheyan",
+   "name": "Xiaoheyan Culture",
    "label": "Xiaoheyan",
    "summary": "Late Neolithic culture of the West Liao River region; succeeds Hongshan and precedes Lower Xiajiadian."
   },
   "laohushan": {
-   "name": "Laohushan",
+   "name": "Laohushan Culture",
    "label": "Laohushan",
    "summary": "Longshan-period culture of the hills of central-southern Inner Mongolia; stone-walled settlements occur in groups."
   },
   "xiajiadian": {
-   "name": "Lower Xiajiadian",
+   "name": "Lower Xiajiadian Culture",
    "label": "Lower Xiajiadian",
    "summary": "Bronze Age culture of the Yan–Liao area; fort-like settlements and painted pottery."
   },
   "erlitou": {
-   "name": "Erlitou",
+   "name": "Erlitou Culture",
    "label": "Erlitou",
    "summary": "Early Bronze Age culture of western Henan and southern Shanxi; palace city, turquoise objects and bronze ritual vessels are often linked to the Xia. The lower limit is taken here as 1600 BCE (roughly meeting the Xia–Shang transition), ending the former overlap with Erligang."
   },
   "xinzhai": {
-   "name": "Xinzhai",
+   "name": "Xinzhai Culture",
    "label": "Xinzhai",
    "summary": "Transitional culture of central Henan between the late Longshan and early Erlitou."
   },
   "xiaqiyuan": {
-   "name": "Xiaqiyuan",
+   "name": "Xiaqiyuan Culture",
    "label": "Xiaqiyuan",
    "summary": "Proto-Shang Bronze Age culture of southern Hebei, regarded as an important branch of pre-Shang culture."
   },
   "yueshi": {
-   "name": "Yueshi",
+   "name": "Yueshi Culture",
    "label": "Yueshi",
    "summary": "Bronze Age culture of Haidai, succeeding Shandong Longshan and generally associated with the Dongyi."
   },
   "erligang": {
-   "name": "Erligang",
+   "name": "Erligang Culture (Early Shang)",
    "label": "Erligang",
    "summary": "Early Shang Bronze Age culture, represented by Zhengzhou Shang City and Yanshi Shang City. Panlongcheng culture is listed separately and is not part of this cultural polygon."
   },
   "panlongcheng": {
-   "name": "Panlongcheng",
+   "name": "Panlongcheng Culture",
    "label": "Panlongcheng",
    "summary": "Early Shang Bronze Age culture of the Jianghan Plain, represented by the Panlongcheng city site in Huangpi, Wuhan. Some scholars regard it as the Panlongcheng type of Erligang culture; here it is listed separately as Panlongcheng culture."
   },
   "sanxingdui": {
-   "name": "Sanxingdui",
+   "name": "Sanxingdui Culture",
    "label": "Sanxingdui",
    "summary": "Bronze Age culture of the Chengdu Plain, famous for bronze sacred trees, protruding-eye masks and gold staffs."
   },
   "jinsha": {
-   "name": "Jinsha",
+   "name": "Jinsha Culture (Shierqiao Culture)",
    "label": "Jinsha",
    "summary": "Bronze Age culture of the Chengdu Plain, represented by the Sun and Immortal Birds gold foil and gold masks; dates in this map are cut off at 1046 BCE."
   },
   "wucheng": {
-   "name": "Wucheng",
+   "name": "Wucheng Culture",
    "label": "Wucheng",
    "summary": "Bronze Age culture of the Gan River basin; Wucheng city site, bronzes and proto-porcelain."
   },
   "siba": {
-   "name": "Siba",
+   "name": "Siba Culture",
    "label": "Siba",
    "summary": "Bronze Age culture of the Hexi Corridor; painted pottery and bronze objects used together."
   },
   "xindian": {
-   "name": "Xindian",
+   "name": "Xindian Culture",
    "label": "Xindian",
    "summary": "Bronze Age culture of Gansu–Qinghai; two-handled jars, painted pottery and cremation."
   },
   "siwa": {
-   "name": "Siwa",
+   "name": "Siwa Culture",
    "label": "Siwa",
    "summary": "Bronze Age culture of the Tao River basin, distinguished by saddle-mouthed pottery jars."
   },
   "kayue": {
-   "name": "Kayue",
+   "name": "Kayue Culture",
    "label": "Kayue",
    "summary": "Bronze Age culture of eastern Qinghai; farming and herding combined, bronze and painted pottery coexist."
   },
   "xiaohe_culture": {
-   "name": "Xiaohe",
+   "name": "Xiaohe Culture (Xiaohe Cemetery)",
    "label": "Xiaohe",
    "summary": "Bronze Age culture of the Lop Nur region; boat-shaped coffins, woollen textiles and ephedra twigs."
   },
   "xinle": {
-   "name": "Xinle",
+   "name": "Xinle Culture",
    "label": "Xinle",
    "summary": "Neolithic culture of the lower Liao River; semi-subterranean houses and jet objects."
   },
   "karuo": {
-   "name": "Karuo",
+   "name": "Karuo Culture",
    "label": "Karuo",
    "summary": "Neolithic culture of eastern Tibet; stone-walled semi-subterranean houses and millet cultivation."
   },
   "qugong": {
-   "name": "Qugong",
+   "name": "Qugong Culture",
    "label": "Qugong",
    "summary": "Bronze Age culture of the Lhasa River valley; black pottery and bronze mirrors."
   },
   "dingshishan": {
-   "name": "Dingshishan",
+   "name": "Dingshishan Culture",
    "label": "Dingshishan",
    "summary": "Shell-mound culture of the Yong River basin in Nanning."
   },
   "tanshishan": {
-   "name": "Tanshishan",
+   "name": "Tanshishan Culture",
    "label": "Tanshishan",
    "summary": "Late Neolithic culture of the lower Min River, with strong maritime characteristics."
   },
   "dabenkeng": {
-   "name": "Dabenkeng",
+   "name": "Dabenkeng Culture",
    "label": "Dabenkeng",
    "summary": "Early Neolithic culture of Taiwan, known for cord-marked pottery."
   },
   "yuanshan": {
-   "name": "Yuanshan",
+   "name": "Yuanshan Culture",
    "label": "Yuanshan",
    "summary": "Late Neolithic culture of the Taipei Basin; shouldered stone adzes and shell middens."
   },
   "beinan": {
-   "name": "Beinan",
+   "name": "Beinan Culture",
    "label": "Beinan",
    "summary": "Prehistoric culture of Taitung; slate coffins and jade objects."
   },
   "shixia": {
-   "name": "Shixia",
+   "name": "Shixia Culture",
    "label": "Shixia",
    "summary": "Late Neolithic culture of northern Guangdong; rice farming, jade objects and the Shixia site."
   },
   "zhouyuan": {
-   "name": "Proto-Zhou",
+   "name": "Proto-Zhou Culture",
    "label": "Proto-Zhou",
    "summary": "Early Bronze Age culture of the Zhou people in western Shaanxi; represented by Nianzipo, Zhengjiapo and Zhouyuan sites."
   },
   "maqiao": {
-   "name": "Maqiao",
+   "name": "Maqiao Culture",
    "label": "Maqiao",
    "summary": "Bronze Age culture around Lake Tai; stamped hard pottery and proto-porcelain."
   },
   "guangfulin": {
-   "name": "Guangfulin",
+   "name": "Guangfulin Culture",
    "label": "Guangfulin",
    "summary": "Early Bronze Age culture of the Shanghai area, containing northern cultural elements."
   },
   "haochuan": {
-   "name": "Haochuan",
+   "name": "Haochuan Culture",
    "label": "Haochuan",
    "summary": "Late Neolithic to Chalcolithic culture of southwestern Zhejiang; jade and stone yue axes."
   },
   "xuejiagang": {
-   "name": "Xuejiagang",
+   "name": "Xuejiagang Culture",
    "label": "Xuejiagang",
    "summary": "Late Neolithic culture of southwestern Anhui; perforated stone knives and fine jade objects."
   },
   "beiyinyangying": {
-   "name": "Beiyinyangying",
+   "name": "Beiyinyangying Culture",
    "label": "Beiyinyangying",
    "summary": "Late Neolithic culture of the Ning–Zhen area; painted pottery and jade."
   },
   "longqiuzhuang": {
-   "name": "Longqiuzhuang",
+   "name": "Longqiuzhuang Culture",
    "label": "Longqiuzhuang",
    "summary": "Neolithic culture of east-central Jianghuai; rice farming and incised pottery sherds."
   },
   "zhukaigou": {
-   "name": "Zhukaigou",
+   "name": "Zhukaigou Culture",
    "label": "Zhukaigou",
    "summary": "Late Longshan to early Shang culture of the eastern Ordos Plateau, named after Zhukaigou; located in the northern farming–pastoral ecotone."
   },
   "xiaonanshan": {
-   "name": "Xiaonanshan",
+   "name": "Xiaonanshan Culture",
    "label": "Xiaonanshan",
    "summary": "Early Neolithic culture of the Ussuri River basin (represented by Phase II remains at Xiaonanshan), known for large-scale stone-cairn cemeteries and numerous jades. Over 200 jade slotted rings, rings, tubes, beads and disc ornaments have been found — the earliest known jade assemblage in China and an important source of systematic jade use in East Asia."
   },
   "beifudi": {
-   "name": "Beifudi I",
+   "name": "Beifudi Phase I Culture",
    "label": "Beifudi I",
    "summary": "Middle Neolithic culture of the Yi County area on the northern Taihang piedmont, characterised by straight-walled basin-shaped vessels and ring-footed pottery supports; broadly contemporary with Cishan and part of the same straight-walled basin tradition. Once discussed together with Cishan, it is now usually called Beifudi Phase I culture."
   }
