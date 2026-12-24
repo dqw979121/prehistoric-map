@@ -20,15 +20,15 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------------- 时间轴 ---------------- */
 #timeline{
-  flex:0 0 118px;width:118px;position:relative;z-index:900;
+  flex:0 0 118px;width:118px;position:relative;z-index:900;order:2;
   display:flex;flex-direction:column;align-items:stretch;
   background:
     radial-gradient(120% 50% at 50% 0%,rgba(201,162,92,.16),transparent 70%),
     linear-gradient(180deg,#1f2f27 0%,#17241e 100%);
-  color:#e9dfc4;box-shadow:4px 0 18px rgba(0,0,0,.28);
+  color:#e9dfc4;box-shadow:-4px 0 18px rgba(0,0,0,.28);
   user-select:none;-webkit-user-select:none;
 }
-#timeline::before{content:"";position:absolute;top:0;bottom:0;right:0;width:1px;background:linear-gradient(180deg,transparent,rgba(201,162,92,.55) 12%,rgba(201,162,92,.55) 88%,transparent)}
+#timeline::before{content:"";position:absolute;top:0;bottom:0;left:0;right:auto;width:1px;background:linear-gradient(180deg,transparent,rgba(201,162,92,.55) 12%,rgba(201,162,92,.55) 88%,transparent)}
 .tl-cap{text-align:center;padding:16px 6px 12px;line-height:1.25}
 .tl-cap .tl-k{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.18em;color:#c9a25c}
 .tl-cap .tl-y{display:block;font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.02em;color:#f4e7c6;white-space:nowrap}
@@ -193,29 +193,3 @@ button{font-family:inherit;cursor:pointer}
 .sources a{color:#2f6b86;text-decoration:none;border-bottom:1px dotted rgba(47,107,134,.5)}
 .sources a:hover{color:#8a2f1f;border-bottom-color:#8a2f1f}
 .ref-snippet{margin-top:3px;font-size:10.8px;line-height:1.65;color:#7a6d57}
-
-/* ---------------- 答题闯关 ---------------- */
-.btn-quiz{right:108px}
-.q-prog{display:flex;gap:6px;margin:2px 0 12px;align-items:center}
-.q-dot{width:9px;height:9px;border-radius:50%;background:#e0d4bb;display:inline-block}
-.q-dot.done{background:#3b7a5a}
-.q-dot.bad{background:#c07a5a}
-.q-dot.now{background:#a53f2a;box-shadow:0 0 0 3px rgba(165,63,42,.18)}
-.q-stem{font-family:var(--serif);font-size:20px;line-height:1.45;font-weight:800;color:#1f2c25;margin:2px 0 6px}
-.qopts{display:flex;flex-direction:column;gap:8px;margin:14px 0}
-.qopt{text-align:left;border:1px solid #d6c7a8;background:rgba(255,252,243,.88);border-radius:6px;padding:9px 12px;font-size:13px;color:#332c21;line-height:1.55;transition:.12s}
-.qopt:hover:not(:disabled){border-color:#a53f2a;background:#fffaf0}
-.qopt:disabled{cursor:default;opacity:1}
-.qopt.correct{border-color:#3b7a5a;background:#e6f0e4;color:#1f4030;font-weight:700}
-.qopt.wrong{border-color:#b04a3a;background:#f6e2da;color:#8a2f1f;text-decoration:line-through}
-.qopt .qn{display:inline-block;width:1.4em;color:#9a6a3f;font-family:var(--serif)}
-.q-feedback{border-radius:6px;padding:10px 12px;font-size:12.8px;line-height:1.8;margin:10px 0 6px}
-.q-feedback.ok{background:#e8f1e5;border:1px solid #b7cfb3;color:#224331}
-.q-feedback.no{background:#f7e5df;border:1px solid #e0b8ab;color:#7c2c1d}
-.q-feedback b{font-family:var(--serif)}
-.q-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.btn-primary{border:1px solid #2a3d33;background:#22352c;color:#f2e5c6;padding:7px 16px;border-radius:16px;font-size:12.5px;letter-spacing:.05em}
-.btn-primary:hover{background:#2d483b}
-.q-result-score{font-family:var(--serif);font-size:56px;color:#8a2f1f;font-weight:800;line-height:1;margin:14px 0 4px}
-.q-result-rank{font-family:var(--serif);font-size:22px;color:#1f2c25;font-weight:800;margin:0 0 8px;letter-spacing:.06em}
-@media(max-width:900px){.btn-quiz{right:92px}}
