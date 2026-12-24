@@ -59,7 +59,7 @@ def main():
         if not cid:
             continue
         a = dens[ci]
-        thr = 0.0 if cid in GEOD_SPARSE else 0.1
+        thr = 0.0 if (cid in GEOD_SPARSE or cid == "dawenkou") else 0.1
         cells = []
         for j in range(a.shape[0]):
             for k in range(a.shape[1]):
@@ -97,7 +97,7 @@ def main():
     for c in cultures:
         if c["id"] in replaced:
             c["range_source"] = "geodoi_density"
-            c["range_note"] = "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>%.2f%s），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。" % (0.0 if c["id"] in GEOD_SPARSE else 0.1, "；该文化样本稀疏，放宽为 density>0" if c["id"] in GEOD_SPARSE else "")
+            c["range_note"] = "据 GEODATA《新石器时代中国北方人类活动数据集》（2025）0.5° 遗址密度网格提取（density>%.2f%s），外扩内收做平滑；是数据驱动的示意范围，不是精确边界。" % (0.0 if (c["id"] in GEOD_SPARSE or c["id"] == "dawenkou") else 0.1, "；该文化低密度边缘一并纳入以覆盖整个半岛" if c["id"] == "dawenkou" else ("；该文化样本稀疏，放宽为 density>0" if c["id"] in GEOD_SPARSE else ""))
             c["confidence"] = "中（年代约数；范围为密度网格提取，待校）"
             c["sources"] = list(dict.fromkeys(list(c.get("sources", [])) + ["GEODATA 2025《新石器时代中国北方人类活动数据集》0.5°遗址密度网格（二次提取范围）"]))
             refs = c.get("refs", [])

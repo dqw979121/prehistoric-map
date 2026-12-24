@@ -55,8 +55,8 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------------- 舞台 ---------------- */
 #stage{flex:1 1 auto;min-width:0;position:relative;background:#cfdfe0;overflow:hidden}
-#map{position:absolute;inset:0;background:#c9dce0;font-family:var(--sans)}
-.leaflet-container{background:#c9dce0;font-family:var(--sans)}
+#map{position:absolute;inset:0;background:#bdd3d9;font-family:var(--sans)}
+.leaflet-container{background:#bdd3d9;font-family:var(--sans)}
 .leaflet-control-container{display:none}
 
 .brand{position:absolute;left:22px;top:16px;z-index:500;display:flex;align-items:center;gap:12px;pointer-events:none;
@@ -210,3 +210,9 @@ button{font-family:inherit;cursor:pointer}
 .site-name-label.leaflet-tooltip{background:transparent;border:none;box-shadow:none;padding:0;margin:0;color:#7a2e1e;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.02em;white-space:nowrap;pointer-events:none;
   text-shadow:0 0 3px rgba(255,250,238,.98),0 1px 1px rgba(255,250,238,.98),0 -1px 1px rgba(255,250,238,.85)}
 .site-name-label.leaflet-tooltip::before{display:none}
+
+
+/* ---------------- 王朝层（第三层） ---------------- */
+.lg-dyn{width:18px;height:11px;border:2px dashed #8a5a3a;border-radius:2px;background:rgba(138,90,58,.08);display:inline-block}
+.dynasty-label.leaflet-tooltip{background:rgba(96,58,34,.88);border:1px solid #e0c79c;border-radius:11px;padding:1px 8px 2px;margin:0;color:#f8edda;font-family:var(--serif);font-weight:700;font-size:11.5px;letter-spacing:.08em;white-space:nowrap;pointer-events:none;box-shadow:0 1px 5px rgba(0,0,0,.18)}
+.dynasty-label.leaflet-tooltip::before{display:none}
