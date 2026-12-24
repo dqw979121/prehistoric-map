@@ -4,5 +4,6 @@ build/
 tools/pylib/
 tools/bin/
 basemap/src/
+audio/candidates/
 *.log
 __pycache__/

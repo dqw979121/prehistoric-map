@@ -5,7 +5,7 @@
   const YEAR_BOTTOM = 1046; // 滑块底端：公元前1046年
   const SPAN = YEAR_TOP - YEAR_BOTTOM;
 
-  const state = { year: 3000, playing: false, speed: 1, selected: null, ready: false };
+  const state = { year: 3000, playing: false, speed: 1, selected: null, ready: false, cultureKey: null, siteKey: null, overviewSig: null };
   let cultures = [], sites = [], timeline = [], geo = null, cultureById = new Map(), siteById = new Map();
   let map, cultureGroup, siteGroup;
   const basemapLayers = [];
@@ -16,7 +16,7 @@
   const handle = $('handle');
   const railFill = $('railFill');
 
-  // --------------------------------------------------------------- 工具
+  // ------------------------------------------------------------------ 工具
   function isActive(item, year) { return item.start_bce >= year && year >= item.end_bce; }
   function pctOf(bce) { return (YEAR_TOP - bce) / SPAN * 100; }
   function bpText(bce) {
@@ -122,7 +122,7 @@
       animate: false,
     });
     map.on('click', () => {
-      if (state.selected) { state.selected = null; renderInfo(); refreshCultures(); }
+      if (state.selected) { state.selected = null; renderInfo(); refreshCultures(); refreshSites(); }
     });
     map.on('zoomend', () => { if (state.ready) refreshCultures(); });
   }
@@ -144,6 +144,20 @@
       }
       if (hit) el.style.visibility = 'hidden'; else kept.push(r);
     }
+  }
+
+  // 只有“在场集合/选中态”发生变化时才重建图层与清单，播放时避免每帧重建 DOM
+  function cultureLayerKey() {
+    const sel = state.selected && state.selected.type === 'culture' ? state.selected.id : '';
+    const ids = [];
+    for (const c of cultures) if (isActive(c, state.year)) ids.push(c.id + (c.id === sel ? '*' : ''));
+    return ids.join(',');
+  }
+  function siteLayerKey() {
+    const sel = state.selected && state.selected.type === 'site' ? state.selected.id : '';
+    const ids = [];
+    for (const s of sites) if (isActive(s, state.year)) ids.push(s.id + (s.id === sel ? '*' : ''));
+    return ids.join(',');
   }
 
   function refreshCultures() {
@@ -191,6 +205,7 @@
         if (el) el.dataset.culture = c.id;
       });
     }
+    state.cultureKey = cultureLayerKey();
     requestAnimationFrame(() => requestAnimationFrame(resolveLabelCollisions));
   }
 
@@ -214,6 +229,7 @@
       });
       siteGroup.addLayer(m);
     }
+    state.siteKey = siteLayerKey();
   }
 
   // ------------------------------------------------------------ 时间轴
@@ -326,9 +342,12 @@
   }
   function applyYear() {
     updateTimelineUI();
-    refreshCultures();
-    refreshSites();
-    if (!state.selected) renderInfo();
+    if (cultureLayerKey() !== state.cultureKey) refreshCultures();
+    if (siteLayerKey() !== state.siteKey) refreshSites();
+    if (!state.selected) {
+      if (overviewSig() !== state.overviewSig) renderOverview();
+      else updateOverviewLive();
+    }
   }
 
   // ------------------------------------------------------------ 选择与面板
@@ -360,36 +379,57 @@
     if (sel.type === 'about') return renderAbout();
   }
 
-  function renderOverview() {
+  function overviewData() {
     const year = state.year;
     const ac = cultures.filter(c => isActive(c, year)).sort((a, b) => b.start_bce - a.start_bce || a.name.localeCompare(b.name, 'zh'));
     const as = sites.filter(s => isActive(s, year)).sort((a, b) => (isMajorSite(b) ? 1 : 0) - (isMajorSite(a) ? 1 : 0));
-    const note = currentNote(year);
+    return { ac: ac, as: as, note: currentNote(year) };
+  }
+  function overviewSig() {
+    const d = overviewData();
+    return d.ac.map(c => c.id).join(',') + '|' + d.as.map(s => s.id).join(',');
+  }
+
+  function renderOverview() {
+    const year = state.year;
+    const d = overviewData();
+    const ac = d.ac, as = d.as, note = d.note;
     let html = '';
     html += '<div class="info-kicker">编年 · 概览</div>';
-    html += '<h2 class="info-h">公元前 ' + year + ' 年</h2>';
-    html += '<p class="info-sub">' + bpText(year) + ' · ' + eraOf(year) + '</p>';
-    if (note) {
-      html += '<div class="note-box"><div class="note-title">当年图景</div><p class="note-text">' + esc(note.text) + '</p><div class="note-src">据资料视频画面文字整理（OCR，约数）</div></div>';
-    }
-    html += '<div class="counts">本年在场：<b>' + ac.length + '</b> 个文化 · <b>' + as.length + '</b> 处遗址</div>';
+    html += '<h2 class="info-h" id="ovYear">公元前 ' + year + ' 年</h2>';
+    html += '<p class="info-sub" id="ovSub">' + bpText(year) + ' · ' + eraOf(year) + '</p>';
+    html += '<div class="note-box" id="ovNoteBox" style="' + (note ? '' : 'display:none') + '"><div class="note-title">当年图景</div><p class="note-text" id="ovNote">' + esc(note ? note.text : '') + '</p><div class="note-src">据资料视频画面文字整理（OCR，约数）</div></div>';
+    html += '<div class="counts">本年在场：<b id="ovCountC">' + ac.length + '</b> 个文化 · <b id="ovCountS">' + as.length + '</b> 处遗址</div>';
     html += '<div class="sec-title">在场的考古学文化</div>';
     if (ac.length) {
-      html += '<div class="chips">' + ac.map(c => '<button class="chip" type="button" data-culture="' + c.id + '"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('') + '</div>';
+      html += '<div class="chips" id="ovChips">' + ac.map(c => '<button class="chip" type="button" data-culture="' + c.id + '"><i style="background:' + c.color + '"></i>' + esc(c.name) + '</button>').join('') + '</div>';
     } else {
-      html += '<p class="summary muted">这一年还没有已命名的文化进入本图。</p>';
+      html += '<p class="summary muted" id="ovChips">这一年还没有已命名的文化进入本图。</p>';
     }
     html += '<div class="sec-title">本年在场的重要遗址</div>';
     if (as.length) {
       const show = as.slice(0, 14);
-      html += '<ul class="site-list">' + show.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(s.name) + '</span><span class="sl-meta">' + esc(s.province) + '</span></li>').join('') + '</ul>';
-      if (as.length > show.length) html += '<p class="warn">另有 ' + (as.length - show.length) + ' 处遗址在本年在场，可在地图上点选。</p>';
+      html += '<ul class="site-list" id="ovSites">' + show.map(s => '<li data-site="' + s.id + '"><span class="rank-dot' + (isMajorSite(s) ? ' major' : '') + '"></span><span class="sl-name">' + esc(s.name) + '</span><span class="sl-meta">' + esc(s.province) + '</span></li>').join('') + '</ul>';
+      if (as.length > show.length) html += '<p class="warn" id="ovMore">另有 ' + (as.length - show.length) + ' 处遗址在本年在场，可在地图上点选。</p>';
     } else {
-      html += '<p class="summary muted">这一年暂无收录的在场遗址。</p>';
+      html += '<p class="summary muted" id="ovSites">这一年暂无收录的在场遗址。</p>';
     }
     html += '<p class="warn">一期整理：年代为约数；色块范围为示意性复原，不是测绘边界；点击色块或圆点查看详情。可在右侧时间轴拖动、滚轮微调，或按空格播放。</p>';
     info.innerHTML = html;
     info.scrollTop = 0;
+    state.overviewSig = overviewSig();
+  }
+
+  // 播放/拖动时只改文字，不重建按钮和列表，避免鼠标小手（cursor）频闪
+  function updateOverviewLive() {
+    if (!document.getElementById('ovYear')) { renderOverview(); return; }
+    const year = state.year;
+    document.getElementById('ovYear').textContent = '公元前 ' + year + ' 年';
+    document.getElementById('ovSub').textContent = bpText(year) + ' · ' + eraOf(year);
+    const note = currentNote(year);
+    const box = document.getElementById('ovNoteBox');
+    box.style.display = note ? '' : 'none';
+    if (note) document.getElementById('ovNote').textContent = note.text;
   }
 
   function refsHtml(item) {

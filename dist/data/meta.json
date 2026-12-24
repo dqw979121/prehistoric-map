@@ -4,9 +4,9 @@
  "year_max_bce": 10000,
  "generated_note": "一期数据：年代为约数，文化范围为示意性多边形；部分文化延续到前1046之后，本站截到商亡。",
  "stats": {
-  "cultures": 65,
-  "sites": 126,
-  "features": 75
+  "cultures": 66,
+  "sites": 127,
+  "features": 76
  },
  "range_sources": {
   "geodoi_density": [
@@ -76,7 +76,8 @@
    "haochuan",
    "xuejiagang",
    "beiyinyangying",
-   "longqiuzhuang"
+   "longqiuzhuang",
+   "zhukaigou"
   ]
  }
 }
