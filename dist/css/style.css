@@ -81,9 +81,22 @@ button{font-family:inherit;cursor:pointer}
 .ro-hint{font-size:11px;color:#4e5a50;margin-left:4px;display:none;text-shadow:0 1px 0 rgba(255,255,255,.4)}
 @media(min-width:1150px){.ro-hint{display:inline}}
 
-.btn-about{position:absolute;right:18px;top:18px;z-index:620;border:1px solid rgba(42,61,51,.4);background:rgba(248,242,227,.86);color:#2a3d33;
-  padding:6px 12px;border-radius:16px;font-size:12px;letter-spacing:.05em;backdrop-filter:blur(4px)}
+.top-controls{position:absolute;right:18px;top:18px;z-index:620;display:flex;align-items:center;gap:8px}
+.btn-about{border:1px solid rgba(42,61,51,.4);background:rgba(248,242,227,.86);color:#2a3d33;
+  padding:6px 12px;border-radius:16px;font-size:12px;letter-spacing:.05em;backdrop-filter:blur(4px);white-space:nowrap;line-height:1.35}
 .btn-about:hover{background:#fbf5e5}
+.btn-music{background:#22352c;color:#f2e5c6;border-color:#2a3d33}
+.btn-music:hover{background:#2d483b}
+.btn-music:not(.on){background:rgba(248,242,227,.86);color:#5a4d38;border-color:rgba(42,61,51,.35)}
+.vol-wrap{position:relative}
+.vol-pop{position:absolute;top:100%;right:0;margin-top:8px;background:rgba(248,242,227,.98);border:1px solid rgba(190,171,134,.9);border-radius:10px;
+  padding:9px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(0,0,0,.22);white-space:nowrap;z-index:700}
+.vol-pop[hidden]{display:none}
+.vol-label{font-size:11px;color:#6a5d49;letter-spacing:.08em}
+#volSlider{width:120px;accent-color:#a53f2a;cursor:pointer}
+.music-toast{position:absolute;top:62px;right:18px;z-index:610;background:rgba(28,42,36,.9);color:#f2e5c6;padding:6px 12px;border-radius:16px;
+  font-size:11.5px;letter-spacing:.03em;opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap;max-width:calc(100% - 40px);overflow:hidden;text-overflow:ellipsis}
+.music-toast.show{opacity:1}
 
 .map-legend{position:absolute;left:20px;bottom:30px;z-index:500;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;pointer-events:none;
   padding:7px 12px;background:rgba(248,242,227,.86);border:1px solid rgba(210,196,166,.8);border-radius:5px;font-size:11.5px;color:#3b3428;max-width:calc(100% - 420px)}
@@ -165,12 +178,15 @@ button{font-family:inherit;cursor:pointer}
   .brand h1{font-size:21px}
   .brand p{display:none}
   .seal{width:34px;height:34px;flex-basis:34px;font-size:21px}
-  .readout{left:12px;top:60px}
+  .readout{left:12px;top:96px}
+  .music-toast{top:132px;right:10px}
   #roYear{font-size:38px}
   .ro-main .ro-e{font-size:15px}
   .ro-sub{font-size:11.5px;margin-top:6px}
   .ro-hint{display:none}
-  .btn-about{top:12px;right:10px}
+  .top-controls{top:52px;right:10px;gap:6px}
+  .top-controls .btn-about{padding:5px 9px;font-size:11.5px}
+  #volSlider{width:100px}
   .infopanel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-width:none;max-height:40vh;padding:15px 15px 17px}
   .info-h{font-size:21px}
   .map-legend{left:10px;bottom:8px;max-width:calc(100% - 20px);font-size:10.5px;padding:5px 8px;bottom:calc(40vh + 14px)}
@@ -186,7 +202,7 @@ button{font-family:inherit;cursor:pointer}
   .tl-cap{padding:9px 4px 6px}
   .tl-cap .tl-s{display:none}
   .brand p{display:none}
-  .readout{top:64px}
+  .readout{top:96px}
   #roYear{font-size:38px}
 }
 

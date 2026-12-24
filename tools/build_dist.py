@@ -20,6 +20,7 @@ def main():
     for f in ["leaflet.js", "leaflet.css", "land.geojson", "lakes.geojson", "rivers.geojson", "provinces.geojson"]:
         shutil.copyfile(ROOT / "basemap" / f, DIST / "basemap" / f)
     shutil.copytree(ROOT / "docs", DIST / "docs")
+    shutil.copytree(ROOT / "audio" / "bgm", DIST / "audio" / "bgm")
     shutil.copyfile(ROOT / "start-local.bat", DIST / "start-local.bat")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     total = sum(p.stat().st_size for p in DIST.rglob("*") if p.is_file())

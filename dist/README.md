@@ -105,6 +105,7 @@ prehistoric-map\
 - `prepare_basemap.py`：底图裁切简化
 - `generate_docs.py`：清单文档
 - `qa_page.py`：Playwright 冒烟测试（点击详情、拖动滑块、键盘、深链、手机视口）
+- `qa_playback.py`：播放时 DOM 稳定性回归（修“小手频闪”）；`qa_music.py`：背景乐启动、开关、音量、随机轮换测试
 - `build_dist.py`：生成 `dist\` 最小发布目录（待建）
 
 依赖（只装在本项目 `tools\pylib`，不改系统环境）：imageio-ffmpeg（自带 ffmpeg）、Pillow、numpy、opencv-python-headless、rapidocr_onnxruntime、onnxruntime、shapely、playwright。
@@ -133,5 +134,5 @@ prehistoric-map\
 ## 十一、新增视频与背景音乐候选（2026-12-24）
 
 - 用户新增 3 个视频已抽帧比对，结论见 `docs\新增视频对照.md`：新增“朱开沟文化”“朱开沟遗址”（依据视频①标注与公开资料），其余以文献为准，未按视频逐条改年代。
-- 背景音乐候选 5 首已下载到 `audio\candidates\`，本地试听页：`audio/candidates/index.html`（<http://127.0.0.1:8000/audio/candidates/>）；均为 OpenGameArt 上 CC0/CC BY 4.0 授权，详见 `audio\candidates\CREDITS.md`。**尚未接入主页面**，等用户选定编号后再加开关与循环。
+- 用户已选定 **② Moongate（月之门）** 与 **⑤ A Great Stirring（伟大的涌动）** 两首作为背景音乐，已接入主页面（`audio\bgm\`）：两首随机洗牌轮换（不连续重复同一首）；右上角「♪ 背景乐 · 开/关」按钮开关，🔊 按钮打开音量滑杆（默认 35%）。因浏览器禁止无交互自动播放，首次点击/按键/拖动后才开始播放；此后再点「播放」年代演进不影响音乐。授权：Moongate（Tsorthan Grove，CC0）；A Great Stirring（Elyvilon，CC BY 4.0，需署名，已在页面“数据说明”与 `audio\bgm\CREDITS.md` 署名）。其余候选仍在 `audio\candidates\`（试听页 <http://127.0.0.1:8000/audio/candidates/>，不进 Git）。
 - 播放“小手频闪”已修：根因是播放时每 80ms 重建全部图层与右侧清单 DOM，鼠标悬停处的元素反复被删掉/重建；已改为只有“在场集合或选中态”变化时才重建，播放时只改文字。回归脚本 `tools\qa_playback.py`。

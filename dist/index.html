@@ -52,7 +52,19 @@
       </div>
     </section>
 
-    <button id="btnAbout" class="btn-about" type="button">数据说明</button>
+    <div class="top-controls" id="topControls">
+      <button id="btnMusic" class="btn-about btn-music on" type="button" aria-pressed="true" title="背景音乐开关">♪ 背景乐 · 开</button>
+      <div class="vol-wrap">
+        <button id="btnVol" class="btn-about btn-vol" type="button" aria-expanded="false" title="调整背景音乐音量">🔊 <span id="volText">35%</span></button>
+        <div class="vol-pop" id="volPop" hidden>
+          <span class="vol-label">音量</span>
+          <input id="volSlider" type="range" min="0" max="100" step="5" value="35" aria-label="背景音乐音量">
+        </div>
+      </div>
+      <button id="btnAbout" class="btn-about" type="button">数据说明</button>
+    </div>
+    <audio id="bgm" preload="metadata"></audio>
+    <div id="musicToast" class="music-toast" aria-live="polite"></div>
 
     <div class="map-legend">
       <span class="lg"><span class="lg-swatch"></span>色块＝考古学文化分布（示意范围）</span>

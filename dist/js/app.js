@@ -82,6 +82,7 @@
     initMap(land, rivers, lakes, provinces);
     initTimeline();
     initControls();
+    initMusic();
     const params = new URLSearchParams(location.search);
     const y = parseInt(params.get('year'), 10);
     state.year = (Number.isFinite(y) && y >= YEAR_BOTTOM && y <= YEAR_TOP) ? y : 3000;
@@ -491,10 +492,94 @@
     html += '<div class="sec-title">本期收录</div><ul class="sources"><li>考古学文化 ' + cultures.length + ' 个；遗址 ' + sites.length + ' 处。</li><li>年代口径：公元前（BCE）约数，取通行分期；公元前1046年按武王克商、商亡周立的通行定年截断。</li><li>文化范围：9 个北方主要文化（仰韶、大汶口、马家窑、红山、兴隆洼、赵宝沟、小河沿、裴李岗、北辛）依据 GEODATA 2025《新石器时代中国北方人类活动数据集》的 0.5° 遗址密度网格提取；其余为区域概括的示意多边形。均不是测绘边界。</li></ul>';
     html += '<div class="sec-title">底图</div><ul class="sources"><li>海陆轮廓/河湖：Natural Earth（公有领域）。</li><li>现代省级边界：DataV GeoAtlas（阿里云）；仅作定位参照，不表示历史疆界。</li><li>界面与配色为本项目自制，未使用视频画面。</li></ul>';
     html += '<div class="sec-title">区系范围数据</div><ul class="sources"><li>刘欣睿、张学珍、郑景云《新石器时代中国北方人类活动数据集》(2025)，DOI:10.3974/geodb.2025.05.01.V1，全球变化科学研究数据出版系统。据《中国文物地图集》13185 处遗址给出 12 个文化的 0.5° 密度网格；本图用其中 9 个文化提取范围多边形（阈值 + 平滑）。</li></ul>';
+    html += '<div class="sec-title">背景音乐</div><ul class="sources"><li>《Moongate（月之门）》— Tsorthan Grove，CC0 公有领域，OpenGameArt。</li><li>《A Great Stirring》（选自《Drums in the Deepwood》）— Elyvilon，CC BY 4.0（https://creativecommons.org/licenses/by/4.0/），OpenGameArt；未改动原曲。</li><li>两首随机轮换播放；右上角「背景乐」开关，🔊 按钮可调音量。</li></ul>';
     html += '<div class="sec-title">年代与编年札记</div><ul class="sources"><li>“当年图景”文字由资料视频《中国历代疆域变化 第十五版 上古三代合集》画面 OCR 整理，已做少量校正，仍有识别误差，仅供参考。</li><li>文化与遗址年代综合通行考古分期；与公开文献有冲突时以文献为准。详情页已附中文维基百科对照条目（部分条目暂无对应页），更权威的逐条引注与图形校正为后续工作。</li></ul>';
     html += '<div class="sec-title">操作</div><ul class="sources"><li>拖动右侧轨道 / 滚轮：选年；← →：十年一档（Shift 为百年）；空格：播放/暂停；Esc：取消选择。</li><li>点击文化色块或遗址圆点：看详情；链接带 ?year= 可直接定位到某年。</li></ul>';
     info.innerHTML = html;
     info.scrollTop = 0;
+  }
+
+  // ------------------------------------------------------------ 背景音乐（两首随机轮换 + 开关 + 音量）
+  const BGM_TRACKS = [
+    { src: 'audio/bgm/moongate.mp3', title: 'Moongate · Tsorthan Grove' },
+    { src: 'audio/bgm/a_great_stirring.mp3', title: 'A Great Stirring · Elyvilon' },
+  ];
+  let bgm = null, musicEnabled = true, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
+
+  function showMusicToast(txt) {
+    const el = $('musicToast'); if (!el) return;
+    el.textContent = txt; el.classList.add('show');
+    clearTimeout(musicToastTimer);
+    musicToastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+  function updateMusicButton() {
+    const b = $('btnMusic'); if (!b) return;
+    b.classList.toggle('on', musicEnabled);
+    b.textContent = musicEnabled ? '♪ 背景乐 · 开' : '♪ 背景乐 · 关';
+    b.setAttribute('aria-pressed', musicEnabled ? 'true' : 'false');
+    let t;
+    if (!musicEnabled) t = '背景音乐已关闭（点击开启）';
+    else if (musicCurrent < 0) t = '背景音乐已开启，点击页面任意处开始播放';
+    else t = '正在播放：' + BGM_TRACKS[musicCurrent].title + '（点击暂停）';
+    b.title = t + '｜两首随机轮换：Moongate、A Great Stirring';
+  }
+  function playNextTrack() {
+    if (!bgm) return;
+    if (!musicBag.length) {
+      // 每轮把两首洗牌；保证新一轮第一首不是上一首，两首轮流且起点随机
+      let order = Math.random() < 0.5 ? [0, 1] : [1, 0];
+      if (musicLast !== -1 && order[0] === musicLast) order.reverse();
+      musicBag = order;
+    }
+    let idx = musicBag.shift();
+    if (idx === musicLast && musicBag.length) { const alt = musicBag.shift(); musicBag.unshift(idx); idx = alt; }
+    musicCurrent = idx; musicLast = idx;
+    bgm.src = BGM_TRACKS[idx].src;
+    bgm.load();
+    bgm.volume = musicVolume;
+    const pr = bgm.play();
+    if (pr && pr.catch) pr.catch(() => {});
+    updateMusicButton();
+    showMusicToast('♪ ' + (idx === 0 ? '月之门 · Moongate' : '伟大的涌动 · A Great Stirring'));
+  }
+  function ensureMusicPlaying() {
+    if (!musicEnabled || !bgm) return;
+    if (musicCurrent < 0 || !bgm.getAttribute('src')) { playNextTrack(); return; }
+    if (bgm.paused) { const pr = bgm.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    updateMusicButton();
+  }
+  function initMusic() {
+    bgm = $('bgm'); if (!bgm) return;
+    bgm.volume = musicVolume;
+    bgm.addEventListener('ended', playNextTrack);
+    $('btnMusic').addEventListener('click', () => {
+      musicEnabled = !musicEnabled;
+      if (musicEnabled) ensureMusicPlaying(); else if (bgm) bgm.pause();
+      updateMusicButton();
+    });
+    $('btnVol').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pop = $('volPop'); if (!pop) return;
+      const willOpen = pop.hidden;
+      pop.hidden = !willOpen;
+      $('btnVol').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    $('volSlider').addEventListener('input', (e) => {
+      const v = Math.max(0, Math.min(100, Number(e.target.value)));
+      musicVolume = v / 100;
+      if (bgm) bgm.volume = musicVolume;
+      $('volText').textContent = v + '%';
+      updateMusicButton();
+    });
+    document.addEventListener('click', (e) => {
+      const pop = $('volPop');
+      if (pop && !pop.hidden && !e.target.closest('.vol-wrap')) { pop.hidden = true; $('btnVol').setAttribute('aria-expanded', 'false'); }
+    });
+    // 浏览器禁止无交互自动播放：在用户第一次点击/按键/拖动时开始背景乐
+    const onGesture = () => { if (musicEnabled) ensureMusicPlaying(); };
+    document.addEventListener('pointerdown', onGesture, true);
+    document.addEventListener('keydown', onGesture, true);
+    updateMusicButton();
   }
 
   // ------------------------------------------------------------ 启动
