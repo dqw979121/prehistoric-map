@@ -189,8 +189,8 @@
       const layer = L.geoJSON({ type: 'FeatureCollection', features: feats }, {
         pane: 'pCulture',
         style: {
-          stroke: true, color: shade(c.color, -0.32), weight: isSel ? 2.6 : 1.15,
-          opacity: isSel ? 1 : 0.8, fillColor: c.color, fillOpacity: isSel ? 0.7 : 0.5,
+          stroke: true, color: shade(c.color, -0.22), weight: isSel ? 2.2 : 0.9,
+          opacity: isSel ? 0.95 : 0.5, fillColor: c.color, fillOpacity: isSel ? 0.5 : 0.27,
           lineCap: 'round', lineJoin: 'round',
         },
       });
@@ -206,8 +206,8 @@
           if (e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
           selectCulture(c.id);
         });
-        l.on('mouseover', () => { if (selected !== c.id) l.setStyle({ fillOpacity: 0.66, weight: 1.9 }); });
-        l.on('mouseout', () => { if (selected !== c.id) l.setStyle({ fillOpacity: 0.5, weight: 1.15 }); });
+        l.on('mouseover', () => { if (selected !== c.id) l.setStyle({ fillOpacity: 0.38, weight: 1.5, opacity: 0.7 }); });
+        l.on('mouseout', () => { if (selected !== c.id) l.setStyle({ fillOpacity: 0.27, weight: 0.9, opacity: 0.5 }); });
       });
       cultureGroup.addLayer(layer);
       layer.eachLayer(l => {
@@ -229,9 +229,9 @@
       const sel = selected === s.id;
       const standalone = !(s.culture_ids && s.culture_ids.length); // 只有遗址、没有文化归属
       const m = L.circleMarker([s.lat, s.lon], {
-        pane: 'pSite', radius: major ? (sel ? 6.5 : 5.2) : (sel ? 5 : 3.9),
-        color: sel ? '#f7d68d' : '#f8f2e3', weight: sel ? 2.2 : 1.1,
-        fillColor: major ? '#8a2f1f' : '#3a2c1f', fillOpacity: 0.92, className: 'site-dot',
+        pane: 'pSite', radius: major ? (sel ? 8.5 : 7.0) : (sel ? 6.2 : 4.8),
+        color: sel ? '#ffd45c' : '#fff8e7', weight: sel ? 2.6 : (major ? 1.7 : 1.15),
+        fillColor: major ? '#d23b2a' : '#3a2c1f', fillOpacity: 0.97, className: 'site-dot',
       });
       if (standalone) {
         // 没有归入任何已命名文化的遗址：只标遗址自己的名字，不画文化范围
@@ -518,14 +518,8 @@
     { src: 'audio/bgm/moongate.mp3', title: 'Moongate · Tsorthan Grove' },
     { src: 'audio/bgm/a_great_stirring.mp3', title: 'A Great Stirring · Elyvilon' },
   ];
-  let bgm = null, musicEnabled = true, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [], musicToastTimer = null;
+  let bgm = null, musicEnabled = true, musicVolume = 0.35, musicCurrent = -1, musicLast = -1, musicBag = [];
 
-  function showMusicToast(txt) {
-    const el = $('musicToast'); if (!el) return;
-    el.textContent = txt; el.classList.add('show');
-    clearTimeout(musicToastTimer);
-    musicToastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-  }
   function updateMusicButton() {
     const b = $('btnMusic'); if (!b) return;
     b.classList.toggle('on', musicEnabled);
@@ -554,7 +548,6 @@
     const pr = bgm.play();
     if (pr && pr.catch) pr.catch(() => {});
     updateMusicButton();
-    showMusicToast('♪ ' + (idx === 0 ? '月之门 · Moongate' : '伟大的涌动 · A Great Stirring'));
   }
   function ensureMusicPlaying() {
     if (!musicEnabled || !bgm) return;
