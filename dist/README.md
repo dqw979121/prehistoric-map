@@ -1,206 +1,232 @@
-# 洪荒纪年 · 中国史前考古时空图（一期）
+# Primordial Annals · A Spatiotemporal Atlas of Prehistoric Chinese Archaeology (Phase 1)
 
-一个纯静态、可离线运行的交互网页：把中国史前至商亡（**公元前 10000 年 — 前 1046 年**）的考古学文化分布与重要遗址放在同一条**竖向年代滑块**上。色块代表考古学文化（面），圆点代表遗址（点）；拖动滑块，二者按各自年代出现、变迁、消失。
+**Live site:** <https://honghuang.cc/>  
+**Current release:** V1.0 · [GitHub Releases](https://github.com/dqw979121/prehistoric-map/releases)  
+**Repository:** <https://github.com/dqw979121/prehistoric-map>
 
-> 一期定位：先把主要内容和可用版本做出来，数据分层收录、后续持续补充校正。**现在显示的年代、坐标、范围为约数；二期须逐条补文献出处并校正范围多边形。**
+A pure static, offline-capable interactive atlas. It places the distribution of archaeological cultures and important sites in China from the end of the last glacial period to the fall of Shang (**10000 BCE – 1046 BCE**) on one **vertical chronology slider**. Coloured areas represent archaeological cultures (polygons); dots represent sites (points). Drag the slider and both appear, change and disappear according to their own dates.
 
+> **Phase 1 scope:** establish the main content and a usable release first, with data collected layer by layer and corrected over time. **Dates, coordinates and ranges shown now are approximate; Phase 2 will add item-by-item literature citations and refine range polygons.**
 
-## 一、怎么看（本地）
+## 1. At a glance
 
-在工作区根目录执行（需要系统 Python 3，无需装任何第三方包）：
+- **Live:** <https://honghuang.cc/> (custom domain on GitHub Pages).
+- **Run locally:** `http://127.0.0.1:8000/` only; this address is not public.
+- **No backend, no build step at runtime:** Leaflet + vanilla JavaScript + local JSON/GeoJSON.
+- **Bilingual:** Chinese is the default; the top-right `EN` / `ZH` button switches the whole interface and data labels.
+- **Version:** the current page shows `V1.0` beside the title. Version bumps are explicit maintainer decisions, not automatic.
+
+## 2. Run locally
+
+Requires system Python 3; no third-party Python packages are needed for viewing.
+
+From the project folder:
 
 ```powershell
 cd E:\prehistoric\prehistoric-map
-python -m http.server 8000 --bind 127.0.0.1 --directory E:\prehistoric\prehistoric-map
+python -X utf8 -m http.server 8000 --bind 127.0.0.1
 ```
 
-然后浏览器打开：<http://127.0.0.1:8000/>
+Then open <http://127.0.0.1:8000/>.
 
-也可以直接双击项目根目录的 `start-local.bat`（等价于上面的启动 + 打开浏览器）。
-不要直接双击 `index.html`，浏览器会因本地文件跨域策略拒绝加载 JSON。
+Alternatively, double-click `start-local.bat` in the project root. It opens the browser automatically if the local server is already running; otherwise it starts the server, waits two seconds and opens the page. Keep its console window open while testing — closing it stops the local server.
 
-- 竖向滑块：顶端 = 公元前 10000 年（距今约 1.2 万年），底端 = 公元前 1046 年（商亡·西周建立）。
-- 拖动 / 滚轮选年；`← →` 十年一档（`Shift` 百年）；`空格` 播放/暂停；`Esc` 取消选择。
-- 点色块或圆点看详情；点右侧清单里的文化 / 遗址也可看详情。
-- 深链：`?year=3000`、`?year=3000&culture=yangshao`、`?year=2700&site=erlitou_site`。
+Browsers refuse to `fetch` local JSON from `file://`, so opening `index.html` directly without a running server gives a `Failed to fetch` message. When the local server is running, opening `index.html` automatically redirects to `http://127.0.0.1:8000/`.
 
-## 二、页面功能
+### Controls
 
-- 竖向年代滑块（拖拽、滚轮、键盘、播放、1×/2×/4× 调速），顶部/底部固定年代标注；
-- 年代表述：「公元前 XXXX 年」「距今约 N 年」「所处时代」；
-- 文化：半透明色块 + 避让式标注；悬停高亮；点击出详情（年代、分期、区域、简介、代表遗址、出处与置信度）；
-- 遗址：圆点（都邑/命名地等重点用朱砂大点，其余小点）；点击出详情（年代、省区、级别、所属文化、约位坐标、说明）；
-- 右侧「编年 · 概览」：本年图景（资料视频画面文字 OCR 整理）、在场文化、在场重要遗址列表；
-- 响应式：电脑横向三栏、手机竖屏时间轴在左、信息面板下降为底部抽屉；
-- 纯静态：Leaflet + 原生 JS，本地数据，无后端、无外部请求、断网可用。
+- Vertical slider: top = 10000 BCE (about 12,000 years BP); bottom = 1046 BCE (fall of Shang / founding of Western Zhou).
+- On opening the page, playback starts automatically from the top year (10000 BCE) unless a year is explicitly supplied in the URL. Press `▶ / ⏸` to pause or resume.
+- Drag the slider or use the mouse wheel to change the year. `←` / `→` step by ten years; hold `Shift` for a century step. `Space` toggles playback; `Esc` clears a selection.
+- Click a coloured area or dot, or an item in the right-hand overview, to open its details.
+- Deep links: `?year=3000`, `?year=3000&culture=yangshao`, `?year=2700&site=erlitou_site`, and `?lang=en`.
+- Mobile: the timeline is a compact 62 px strip on the right; the overview panel is collapsed by default. Tap `▲ Overview` above the audio buttons to open it, and `▼ Hide` to close it. The legend sits above the toggle and is covered when the panel opens.
 
-## 三、一期数据规模
+## 3. Features
 
-- 考古学文化 **66** 个（见 `docs/文化清单.md`）
-- 遗址 **134** 处（见 `docs/遗址清单.md`）
-- 范围多边形 **77** 个 features：其中 9 个北方主要文化（仰韶、大汶口、马家窑、红山、兴隆洼、赵宝沟、小河沿、裴李岗、北辛）由 GEODATA 2025 数据集的 0.5° 遗址密度网格提取（阈值 + 平滑），其余为区域概括示意多边形。
-- 时间覆盖：前 10000 — 前 1046；`data/timeline.json` 收录 79 条由资料视频 OCR 整理的编年注记。
+- Vertical chronology slider with drag, wheel, keyboard and playback controls (1× / 2× / 4× speed).
+- Readout shows the year in BCE, approximate years BP, and the current period.
+- **Cultures:** translucent coloured areas with collision-avoiding labels; hover highlights; clicking opens dates, period, region, summary, representative sites and confidence. The detail panel no longer includes a separate “Sources & conventions” block or bottom caveat paragraphs.
+- **Sites:** dots (major capitals / type sites use larger cinnabar dots, others smaller); clicking opens dates, modern province, status, associated cultures, approximate coordinates and notes.
+- **Overview panel:** “The World in This Year” (OCR-derived notes), archaeological cultures present, and major sites present.
+- **Dynasty layer (third layer):** dashed outlines and labels for Xia, early–middle Shang and late Shang; clicking a dynasty opens its details. This layer is separate from the culture polygons.
+- **Responsive layout:** desktop has a fixed right-hand information panel; mobile prioritises the map with a narrower timeline and a collapsible bottom sheet. During playback the panel only updates the year and subtitle so buttons and lists do not jump under the pointer; the rest of the panel catches up when playback pauses or ends.
+- **Bilingual UI:** everything switches between Chinese and English through `data/i18n_en.json`; in English mode the toggle shows `ZH`, and no Chinese interface text should remain except that button.
+- **Pure static and offline-capable:** Leaflet and all data/audio assets are local; there are no external requests at runtime.
 
-数据文件：
+## 4. Phase 1 data scale
 
-| 文件 | 内容 |
+- **66 archaeological cultures** — see [culture list](docs/%E6%96%87%E5%8C%96%E6%B8%85%E5%8D%95.md)
+- **134 sites** — see [site list](docs/%E9%81%97%E5%9D%80%E6%B8%85%E5%8D%95.md)
+- **77 range polygon features** in `data/culture_phases.geojson`: nine major northern cultures (Yangshao, Dawenkou, Majiayao, Hongshan, Xinglongwa, Zhaobaogou, Xiaoheyan, Peiligang, Beixin) use 0.5° site-density grids extracted from the GEODATA 2025 dataset (threshold plus smoothing); the rest are generalised schematic regional polygons.
+- **Chronological coverage:** 10000 BCE – 1046 BCE; `data/timeline.json` contains 79 chronology notes transcribed from reference-video OCR.
+- **Dynasty layer:** 3 schematic dynasty features in `data/dynasty_ranges.geojson`.
+
+### Data files
+
+| File | Content |
 |---|---|
-| `data/cultures.json` | 文化元数据：起止年代（BCE）、分期、区域、颜色、简介、遗址、出处、置信度 |
-| `data/sites.json` | 遗址：经纬度（WGS84 约位）、使用年代、省区、级别、所属文化、说明 |
-| `data/culture_phases.geojson` | 文化示意范围多边形（GeoJSON EPSG:4326） |
-| `data/timeline.json` | 编年注记（OCR 整理，待校） |
-| `data/meta.json` | 标题、年份范围、统计 |
+| `data/cultures.json` | Culture metadata: start/end dates (BCE), period, region, colour, summary, sites, sources, confidence |
+| `data/sites.json` | Sites: approximate WGS84 coordinates, dates in use, modern province, status, cultures, notes |
+| `data/culture_phases.geojson` | Schematic culture-range polygons (GeoJSON, EPSG:4326) |
+| `data/dynasties.json` | Dynasty metadata for Xia and Shang phases |
+| `data/dynasty_ranges.geojson` | Schematic dynasty outlines |
+| `data/timeline.json` | Chronology notes (OCR-derived; awaiting correction) |
+| `data/meta.json` | Title, year range and counts |
+| `data/i18n_en.json` | English translations for UI, cultures, sites, dynasties, timeline notes and vocabularies |
 
-## 四、目录
+## 5. Repository layout
 
-```
+```text
 prehistoric-map\
-  index.html            页面入口
-  start-local.bat       本机启动脚本
-  css\style.css         自有视觉样式
-  js\app.js             逻辑（Leaflet + 原生 JS）
-  data\                 数据与清单（页面读取）
-  basemap\              本地底图：land/lakes/rivers/provinces + leaflet
-  basemap\src\          下载的原始底图数据（不参与发布）
-  docs\                 数据来源与口径、文化清单、遗址清单、开发日志
-  tools\                构建/抽帧/OCR/测试脚本
-  build\                中间产物（抽帧、OCR、截图、参考数据、临时文件；不参与发布）
-  dist\                 （生成）仅运行所需的最小发布目录
+  index.html            page entry
+  start-local.bat       local preview launcher
+  css\style.css         custom visual style
+  js\app.js             application logic (Leaflet + vanilla JS)
+  data\                 data and lists read by the page
+  basemap\              local basemap: land / lakes / rivers / provinces + Leaflet
+  basemap\src\          downloaded original basemap data (not published)
+  docs\                 sources and conventions, culture/site lists, review notes
+  tools\                build, frame-extraction, OCR and test scripts
+  build\                intermediate outputs (frames, OCR, screenshots, references; not published)
+  dist\                 generated minimal runtime bundle for GitHub Pages
 ```
 
-## 五、底图与视觉
+Only `dist\` is uploaded as the GitHub Pages artifact by `.github/workflows/pages.yml`; the repository itself is public.
 
-- 底图：Natural Earth 1:10m 陆界、河流、湖泊（公有领域）+ DataV GeoAtlas 省级边界（阿里云，仅作定位参照）+ 自制配色与排版。
-- 视觉（墨绿竹简式竖向时间轴、宣纸色信息面板、朱砂强调）为本项目自制。
-- 用户提供的资料夹与视频只作内容参考与文字/年代核对，**没有把视频截图或画面当作页面底图、美工或产品本体**；页面的色块与点位是矢量重绘的。
+## 6. Basemap and visual design
 
-## 六、来源、口径与已知局限（一期，务必读）
+- **Basemap:** Natural Earth 1:10m land boundaries, rivers and lakes (public domain), plus DataV GeoAtlas provincial boundaries (Alibaba Cloud; used only as a locator reference), with our own colours and typography.
+- **Visual language:** dark-green bamboo-slip-like vertical timeline, rice-paper information panels and cinnabar accents, designed for this project.
+- The reference folders and videos supplied by the maintainer were used only for content and chronological checking. **No video screenshots or footage are used as map backgrounds, artwork or the product itself**; culture polygons and site points are redrawn as vectors.
 
-1. **范围仍是示意性的。** 9 个北方主要文化已改用 GEODATA 2025《新石器时代中国北方人类活动数据集》的 0.5° 遗址密度网格提取（阈值 density>0.1，稀疏文化放宽到 >0；外扩内收平滑），属于数据驱动的分布范围，但仍是 0.5° 粗网格+平滑，不是精确边界。其余文化仍为“区域概括椭圆并集”的占位示意。二期继续依据资料图片、视频画面与专业图集逐段校正。
-2. **年代为约数。** 取通行考古分期；同一文化不同文献有出入。与视频或资料图冲突时以公开文献为准。前 1046 年按武王克商、商亡周立的通行定年截断。
-3. **上山文化的起点（2026-12-24 已更正）。** 滑块顶端仍是公元前 10000 年（距今约 1.2 万年）；但上山文化按公开测年取距今约 11400–8600 年（约当前 9450–前 6650 年，本表取整为**前 9500–前 6650 年**）。所以滑块最顶端（前 10000 年）**不再显示上山文化**，到约前 9500 年它才出现。前 10000 年顶端在场的是更早的仙人洞—吊桶环、甑皮岩等遗存。前一版为了“顶端即有上山”把起始拉伸到前 10000，与测年自相矛盾，是错的，已改正。
-4. **遗址日期** 多数默认取所属文化的年代区间（多文化则取并集），少数按公开测年单独覆盖；均为约数。坐标为十进制度约位，误差可能达数公里到数十公里。
-5. **布局为示意。** 文化只在时间轴节点上切换显示，没有逐年插值；同名文化未按类型/期别细分（例如仰韶只作一个整体）。
-6. **“当年图景”文字** 由资料视频画面 OCR 整理，已修少量常见误字，仍存在识别错字；只作辅助阅读，不是权威原文。
-7. **一期只收重要遗址**（命名地、都邑、全国重点文物保护单位、重大发现等），不是“全部遗址”。后续按分层口径扩充。
+## 7. Sources, conventions and known limitations (Phase 1 — please read)
 
-更完整说明见 `docs/数据来源与口径.md`。
+1. **Ranges remain schematic.** Nine major northern cultures use 0.5° site-density grids derived from the GEODATA 2025 dataset *Human Activity in Northern China during the Neolithic* (threshold density > 0.1; sparse cultures relaxed to > 0; outward growth and inward smoothing). These are data-driven distribution ranges, but they are still derived from a coarse 0.5° grid plus smoothing, not precise boundaries. Other cultures remain placeholder schematic ellipse unions and will be corrected against reference maps, images and specialist atlases in Phase 2.
+2. **Dates are approximate.** Conventional archaeological periodisations are used; published dates differ between sources. Where reference videos or images conflict with published literature, public scholarship takes precedence. The range ends at 1046 BCE, the conventional date for the fall of Shang and founding of Western Zhou.
+3. **Shangshan culture start date (corrected 2026-12-24).** The slider top remains 10000 BCE (about 12,000 BP). Shangshan is dated by published measurements to about 11,400–8,600 BP (roughly 9450–6650 BCE; rounded here to **9500–6650 BCE**). Therefore the very top, 10000 BCE, **no longer shows Shangshan**; it appears from about 9500 BCE. At 10000 BCE the earliest remains present are Xiangrendong–Diaotonghuan and Zengpiyan. The earlier arrangement that stretched Shangshan back to 10000 BCE contradicted the dating and was corrected.
+4. **Site dates** usually inherit their culture’s date range (union when several cultures apply); a few use independent published dates. All are approximate. Coordinates are approximate decimal degrees; errors may reach several to tens of kilometres.
+5. **Layout is schematic.** Cultures switch on and off at timeline nodes rather than being interpolated year by year; named cultures are not subdivided by type or phase at this stage (for example, Yangshao is shown as one whole).
+6. **“The World in This Year” text** comes from OCR of reference-video captions. Some common misrecognitions have been repaired, but OCR errors remain; it is a reading aid, not an authoritative transcription.
+7. **Phase 1 includes major sites only** (type sites, capitals, nationally protected sites, major discoveries and similar), not every known site. Later phases will expand coverage systematically.
 
-### 贾湖遗址、裴李岗文化与磁山文化（2026-12-24 核对）
+More detailed conventions are in `docs/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%8F%A3%E5%BE%84.md`.
 
-- **“距今”不是“公元前”**：考古学的“距今”以 1950 年为基准，约等于“公元前年份 + 1950”。
-- **贾湖遗址**（河南舞阳，裴李岗文化时期）：国家文物局、光明日报等记为**距今约 9000–7500 年**，换算约**公元前 7050–前 5550 年**（不是前 8000 年，也不是前 18000 年）。已按此把贾湖遗址的年代改为前 7050–前 5550 年；裴李岗文化约前 7050–前 5050 年（距今约 9000–7000 年）。
-- **磁山文化**（河北武安）一直在本站数据中（文化 id `cishan`，遗址 `磁山遗址`）；碳十四测年约**距今 8000–7600 年**，即约**前 6050–前 5600 年**。它比上山晚约两千年，不走“前 10000 年”的顶端；把滑块拖到前 6000 年就能看到它。详细来源见 `docs/数据来源与口径.md` 第 10 节。
+### Jiahu, Peiligang and Cishan (checked 2026-12-24)
 
+- **“Years BP” is not the same as BCE:** archaeological BP uses 1950 as its baseline, so BP is approximately BCE + 1950.
+- **Jiahu** (Wuyang, Henan; Peiligang-period site): the National Cultural Heritage Administration, Guangming Daily and other sources give **about 9000–7500 BP**, i.e. roughly **7050–5550 BCE** (not 8000 BCE and not 18000 BCE). Jiahu’s dates were corrected to 7050–5550 BCE; Peiligang culture is about 7050–5050 BCE (roughly 9000–7000 BP).
+- **Cishan culture** (Wu’an, Hebei) has always been in the dataset (culture id `cishan`, the Cishan site); radiocarbon dates are roughly **8000–7600 BP**, i.e. about **6050–5600 BCE**. It is roughly two millennia later than Shangshan and is not placed at the 10000 BCE top; drag the slider to 6000 BCE to see it. See section 10 of `docs/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%8F%A3%E5%BE%84.md`.
 
-### 小南山遗址与小南山文化（2026-12-24 增补）
+### Xiaonanshan site and culture (added 2026-12-24)
 
-- **小南山遗址**：黑龙江省双鸭山市饶河县饶河镇东南、乌苏里江左岸，约 **东经 134°01′16″、北纬 46°47′13″**。以小南山遗址第二期遗存命名的 **小南山文化**（约距今 9200–8600 年，约前 7250–前 6650 年）出土玉玦、玉环、玉管、玉珠、璧饰等 200 余件，是迄今所知中国最早的玉器组合面貌、东亚地区系统用玉的最早证据之一。本站已增补“小南山文化”与“小南山遗址”。该遗址还有距今约 17000–13000 年的第一期早期陶器遗存等，站点界面当前只标出第二期玉器文化这一段；详见 `docs/数据来源与口径.md` 第 11 节。
+- **Xiaonanshan site:** southeast of Raohe Town, Raohe County, Shuangyashan, Heilongjiang, on the left bank of the Wusuli (Ussuri) River, approximately **134°01′16″ E, 46°47′13″ N**. The **Xiaonanshan culture** (about 9200–8600 BP, roughly 7250–6650 BCE), named after the site’s second-phase remains, has yielded more than 200 jade objects including slit rings, rings, tubes, beads and ornaments — one of the earliest known jade assemblages in China and among the earliest evidence of systematic jade use in East Asia. The culture and site were added. The site also contains first-phase pottery remains of roughly 17,000–13,000 BP, but the current interface shows only the second-phase jade-culture interval. See section 11 of `docs/%E6%95%B0%E6%8D%AE%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%8F%A3%E5%BE%84.md`.
 
+### Do sites fall inside their own culture’s range? (checked 2026-12-24)
 
-### 遗址落在自己文化范围里了吗（2026-12-24 核对）
+The previous version had seven sites outside their own culture’s schematic area: Laoguantai, Beifudi, Sibatan, Panlongcheng, Subutun, Yinjiacheng and Huangniangniangtai. Several sites also had dates misaligned with their culture’s interval. These were corrected item by item: Laoguantai culture is now centred on the Wei River in the Guanzhong region (including Laoguantai, Dadiwan and Beishouling); Beifudi site is assigned to the newly named Beifudi Phase I culture rather than Cishan; other boundaries were aligned with site dates. “Laoguantai culture (including Dadiwan Phase I)” was renamed “Laoguantai culture”, with the alternative name noted in its summary, to avoid implying that Dadiwan is a separate culture polygon. Result: **128/128 sites lie within their assigned culture’s range**, with no floating points inside the mapped area. See `docs/%E4%B8%80%E8%87%B4%E6%80%A7%E6%A0%B8%E5%AF%B9.md`.
 
-上一版有 7 处遗址落在自己文化示意色块外：老官台、北福地、四坝滩、盘龙城、苏埠屯、尹家城、皇娘娘台；另有若干遗址的年代与文化区间不齐（点还在、色块没出现）。已逐条修正：老官台文化范围改以关中渭水为中心（含老官台遗址、大地湾遗址、北首岭）；北福地遗址改归新设的“北福地一期文化”（原挂磁山文化不确）；其余范围边界与遗址年代对齐。另将“老官台文化（含大地湾一期）”正名为“老官台文化”（简介注明又称大地湾文化/大地湾一期），避免误以为“大地湾”是另一个文化色块。核对结果：**128/128 遗址都在自己所属文化的范围内**，图幅范围内无“悬浮点”。详见 `docs/一致性核对.md`。
+### Early northern sites (2026-12-24; corrected under the “two tracks” principle)
 
+Six early northern transitional/Neolithic sites were added as **sites only** — not as cultures with their own areas:
 
-### 北方早期遗址补漏（2026-12-24；已按“两条线”改正）
+- **Zhaojiaxuyao** (Linzi, Zibo, Shandong; about 11,000–15,000 BP, roughly 13050–9050 BCE);
+- **Donghulin** (Mentougou, Beijing; about 11,000–9000 BP, roughly 9050–7050 BCE);
+- **Nanzhuangtou** (Xushui, Baoding, Hebei; about 10,500–9700 BP, roughly 8550–7750 BCE);
+- **Lijiagou** (Xinmi, Henan; about 10,500–8600 BP, roughly 8550–6650 BCE);
+- **Zhuannian** (Huairou, Beijing; radiocarbon about 9200–9800 BP, calibrated around 10,000 BP; roughly 8050–7050 BCE);
+- **Bianbiandong** (Yiyuan, Zibo, Shandong; about 9000–10,000 BP, roughly 8050–7050 BCE).
 
-一期漏收了一批北方旧新过渡/新石器早期遗址，现已补入 **6 处遗址**（它们只是**遗址点**，不再被当成“文化”画圈）：
-- **赵家徐姚遗址**（山东淄博临淄，距今约 1.1–1.5 万年，约前 13050–前 9050 年）；
-- **东胡林遗址**（北京门头沟，距今约 11000–9000 年，约前 9050–前 7050 年）；
-- **南庄头遗址**（河北保定徐水，距今约 10500–9700 年，约前 8550–前 7750 年）；
-- **李家沟遗址**（河南新密，距今约 10500–8600 年，约前 8550–前 6650 年）；
-- **转年遗址**（北京怀柔，碳十四距今约 9200–9800 年、校正后约 10000 年，约前 8050–前 7050 年）；
-- **扁扁洞遗址**（山东淄博沂源，距今约 9000–10000 年，约前 8050–前 7050 年）。
+Xiaonanshan culture/site (Heilongjiang; second-phase jade interval about 7250–6650 BCE) was also added. After these additions: at 10000 BCE, Zhaojiaxuyao is present; at 9000 BCE, Donghulin; at 8500 BCE, Donghulin, Nanzhuangtou and Lijiagou; at 8000 BCE, Donghulin, Zhuannian, Nanzhuangtou, Lijiagou and Bianbiandong. Current totals: **66 cultures, 134 sites, 77 culture-range features**.
 
-另有黑龙江 **小南山文化/遗址**（第二期玉器期约前 7250–前 6650 年）。补后：前 10000 年有山东赵家徐姚遗址；前 9000 年有北京东胡林遗址；前 8500 年有东胡林、南庄头、李家沟；前 8000 年有东胡林、转年、南庄头、李家沟、扁扁洞。现在共 **66 个文化、134 处遗址、77 个范围 features**。
+### Two-track principle: sites are sites, cultures are cultures (revised 2026-12-24)
 
-### 两条线原则：遗址是遗址，文化是文化（2026-12-24 整改）
+- **Site track:** a site is always a point, large or small, labelled beside the point. Sites not assigned to a named culture (**12** in this dataset: Xiangrendong, Diaotonghuan, Zengpiyan, Donghulin, Zhuannian, Nanzhuangtou, Lijiagou, Bianbiandong, Zhaojiaxuyao, Yinxu, Huanbei Shang City, Subutun) **only carry their own site name and never get a culture polygon**. Their details show “Not assigned to a named culture (site point only)”.
+- **Culture track:** only archaeological cultures with a named basis in the discipline receive range polygons. Sites belonging to a culture fall inside its coloured area. Culture ranges remain schematic (ellipses or density grids), not surveyed boundaries.
+- Eight entities previously treated as cultures were stripped of that status and kept only as sites: “Xiangrendong–Diaotonghuan remains”, “Zengpiyan remains”, “Donghulin remains”, “Zhuannian remains”, “Nanzhuangtou remains”, “Lijiagou remains”, “Bianbiandong remains”, “Zhaojiaxuyao remains”. “Zengpiyan” is normally called a site in public sources and has no established “Zengpiyan culture”; the Xiaonanshan and Beifudi Phase I names are retained because they have literature support.
+- See `docs/%E4%B8%A4%E6%9D%A1%E7%BA%BF_%E9%81%97%E5%9D%80%E4%B8%8E%E6%96%87%E5%8C%96.md`.
 
-- **遗址线**：遗址永远是点（有大有小），名字标在点旁。没有归入已命名文化的遗址（本站 **12 处**：仙人洞、吊桶环、甑皮岩、东胡林、转年、南庄头、李家沟、扁扁洞、赵家徐姚、殷墟、洹北商城、苏埠屯），**只标遗址自己的名字，不画文化圈**；点开详情“所属文化”显示“未归入已命名文化（仅遗址点）”。
-- **文化线**：只有考古学界有命名依据的考古学文化才画范围色块；有文化归属的遗址点落在其文化色块内。文化范围仍是示意（椭圆/密度网格），不是测绘边界。
-- 之前误把“仙人洞—吊桶环遗存”“甑皮岩遗存”“东胡林遗存”“转年遗存”“南庄头遗存”“李家沟遗存”“扁扁洞遗存”“赵家徐姚遗存”当作 8 个文化画了圈——已全部撤掉文化身份，只留遗址点。“甑皮岩”在公开资料中通常只称**甑皮岩遗址**，没有通行的“甑皮岩文化”命名，故不再有圈。小南山文化、北福地一期文化等有文献依据的名称保留。
-- 详细说明见 `docs/两条线_遗址与文化.md`。
+### Third layer: dynasty ranges (Xia–Shang) and related corrections (2026-12-24)
 
-### 第三层：王朝范围（夏—商）与相关修正（2026-12-24）
+- **Dynasty layer added:** data in `data/dynasties.json` and `data/dynasty_ranges.geojson`. Dashed outlines and dynasty labels overlay culture areas and can be clicked.
+  - **Xia:** about 2070–1600 BCE (Xia–Shang–Zhou Chronology Project dates); range enlarged to cover western Henan, southern Shanxi and central Henan as its core, including Wangwan III, Xinzhai, Erlitou and Dongxiafeng; it borders Shijiahe culture to the south and Yueshi to the east, slightly overlaps southern Xiazhuang culture to the northeast, and excludes the Linfen Basin around Taosi (and does not enclose Taosi site).
+  - **Shang (early–middle):** about 1600–1350 BCE; one continuous large ellipse including both Erligang culture and Panlongcheng culture, roughly 108.8–118.8°E and 29.0–39.0°N: from central Hebei and the southern Yan Mountains in the north, into eastern Guanzhong in the west (including Xi’an), to western Shandong and Jinan in the east (not the Shandong Peninsula), and including Panlongcheng in the south.
+  - **Shang (late):** about 1350–1046 BCE; extends the earlier late-Shang range slightly northwards; it does not reach the Shandong Peninsula.
+  - The equation of Erlitou culture with Xia culture remains debated; the dynasty layer is a chronological/sphere-of-influence schematic, not an archaeological culture distribution, and its outlines are schematic.
+- **Erlitou and Erligang no longer overlap:** Erlitou culture is about 1750–1600 BCE; Erligang is 1600–1350 BCE. Boundaries use half-open intervals: at 1601 BCE Xia and Erlitou are shown; from 1600 BCE Xia disappears, Shang appears, and Erlitou and its sites leave the map, leaving Erligang and Panlongcheng cultures.
+- **Panlongcheng culture separated:** its area was removed from Erligang; Panlongcheng culture (about 1600–1350 BCE, Jianghan, centred on Panlongcheng) was added and Panlongcheng site reassigned to it.
+- **“Yinxu culture” removed; replaced by “late Shang”:** Yinxu is no longer used as a culture name; its polygon became the dynasty layer’s late Shang range, extended slightly northwards. Yinxu site remains a point (a World Heritage site, shown with a major red dot and a permanent label); Huanbei Shang City and Subutun cemetery remain late-Shang sites without a culture affiliation.
+- **Dawenkou range corrected:** the original GEODATA density threshold missed low-density parts of the peninsula; for Dawenkou all cells with density > 0 were included and smoothed, so the range now covers the Shandong Peninsula (tested with peninsula points such as 121.8°E, 37.2°N).
+- Current totals: **66 cultures, 134 sites (12 without a culture affiliation), 77 culture-range features, 3 schematic dynasty features**. See `docs/%E7%8E%8B%E6%9C%9D%E5%B1%82%E4%B8%8E%E5%A4%8F%E5%95%86%E8%8C%83%E5%9B%B4.md`.
 
-- **新增王朝层（第三层）**：数据在 `data/dynasties.json`、`data/dynasty_ranges.geojson`。在文化色块之上叠加**虚线框 + 王朝标签**（可点击看详情）：
-  - **夏朝**：约前 2070—前 1600 年（夏商周断代工程定年）；范围已按用户蓝圈放大：以豫西—晋南南部—豫中为核心，覆盖王湾三期、新砦、二里头、东下冯；**南与石家河文化接壤，东与岳石文化相邻，东北与下七垣文化南部略重叠，不包含陶寺所在的临汾盆地（也不圈陶寺遗址）**。
-  - **商朝（早、中期）**：约前 1600—前 1350 年；**一个连续的大椭圆（不再分成南北两块）**，把**二里岗文化**与**盘龙城文化**都完整包括进去；范围约 108.8°–118.8°E、29.0°–39.0°N：北起冀中—燕山南麓、西入陕西关中东部（含西安）、东到鲁西—济南一线（不到山东半岛）、南包盘龙城。
-  - **商朝（晚商）**：约前 1350—前 1046 年；沿用原晚商范围并略向北扩展，东边未到山东半岛，东西基本不变。
-  - 说明：二里头文化是否等同夏文化学界仍有讨论；王朝层只是年代/势力示意，不等于考古学文化分布；范围仍是示意多边形。
-- **二里头文化与二里岗文化不再同时并列**：二里头文化改为约前 1750—前 1600 年；二里岗文化前 1600—前 1350 年；把年份切换按“进入结束年即进入下一段”处理（半开区间），实测前 1601 年显示夏朝+二里头文化，前 1600 年起夏朝消失、商朝出现、二里头与二里头三遗址退场，只剩二里岗、盘龙城文化。
-- **盘龙城文化单列**：二里岗文化范围去掉盘龙城一块；新增**盘龙城文化**（约前 1600—前 1350 年，江汉，圆心盘龙城一带），盘龙城遗址改属盘龙城文化。
-- **“殷墟文化”取消，改为“晚商”**：不再把殷墟当文化名；原殷墟文化范围改作王朝层“晚商”，略向北扩展。**殷墟遗址**仍保留为遗址点（世界文化遗产，重点红点，常显“殷墟遗址”名）；洹北商城遗址、苏埠屯墓地也作为无文化归属的晚商遗址点保留。
-- **大汶口文化范围修正**：GEODATA 密度网格原阈值漏掉半岛低密度边；对**大汶口**改为把 density>0 的单元全部纳入并平滑，范围现覆盖**山东半岛**（已用 121.8°E,37.2°N 等半岛点验证在多边形内）。
-- 现共 **66 个文化、134 处遗址（12 处无文化归属）、77 个文化范围 features、3 个王朝示意层**。详细原理与来源见 `docs/王朝层与夏商范围.md`。
+### Chinese/English switching (2026-12-24)
 
+- A language button at the top right (above the text panel) shows `EN` in Chinese mode; click once for English (`ZH` shown) and again to return. It follows the dark-green/gold visual system.
+- English content is in `data/i18n_en.json` (about 69 KB): interface strings; names, short labels and summaries for 66 cultures; names, notes, provinces and status for 134 sites; three dynasty summaries; 79 “World in This Year” notes; sources; period/region/status vocabularies; map labels, detail pages, lists, legend, timeline ticks, playback and music buttons and hints all switch together. No Chinese interface text remains in English mode except the `ZH` button itself.
+- In English mode the Wikipedia section shows only “View source on Wikipedia ↗” links for English-language references; Chinese mode keeps the Chinese Wikipedia titles and snippets.
+- `?lang=en` opens the English interface directly. Switching writes `lang=en` into the URL; switching back removes it.
+- English translations are manual. Where OCR-derived notes are garbled, the English version marks `[OCR partly garbled]` rather than inventing content. Culture, site and dynasty names use conventional English names or pinyin.
 
-### 中/英文切换（2026-12-24）
+### Right-hand panel consistency check (2026-12-24)
 
-- 地图右上角（文字面板上方）新增**语言切换按钮**：默认显示 `EN`（中文界面）；点一次切到英文，按钮显示 `ZH`；再点回中文。整体墨绿—鎏金配色，与画面一致。
-- 为给按钮腾位置，文字面板顶部从 16px 下移到 66px，底部仍在 70px（不遮声音按钮）。
-- 英文内容全部在 `data/i18n_en.json`（约 69 KB）：界面固定文案、66 个文化的名称/简称/简介、134 处遗址的名称/注释/省区/级别、3 条王朝简介、79 条“当年图景”编年注记、来源、分期/区域/级别等全部译文；地图标签、详情页、清单、图例、时间轴刻度、播放/音乐按钮、提示文字都会一起切。英文界面里不出现中文（语言按钮在英文模式显示 `ZH`）。 
-- 维基百科对照在英文模式只列“View source on Wikipedia ↗”链接，不显示中文摘要（摘要为中文维基原文）；中文模式照旧。
-- 支持 `?lang=en` 深链直接打开英文界面；默认不带参数是中文。切换时会把 `lang=en` 写入地址栏（切回中文则去掉）。
-- 说明：英文翻译为本项目人工译文；编年注记中的 OCR 原文有乱码处，英文译文对不可辨部分以 `[OCR partly garbled]` 标注，不臆造内容。其余文化/遗址/王朝名称采用通行英文译名或拼音。
+- **Overview:** counts, present-culture chips, site list and dynasty line are computed live from data. Examples: at 3000 BCE, 10 cultures and 27 sites; at 1600 BCE, 10 cultures and 14 sites, with Erlitou absent and Erligang plus Panlongcheng present; at 1350 BCE, late Shang. English singular/plural forms were corrected.
+- **Culture details:** Erlitou (1750–1600), Erligang (1600–1350; sites Zhengzhou Shang City and Yanshi Shang City), Panlongcheng (1600–1350; site Panlongcheng), Taosi (range note centred on the Linfen Basin) and Dawenkou agree with map data. English culture names include “Culture” where appropriate; short map labels remain Yangshao, Erligang, Wangwan III and so on.
+- **Site details:** at 1600 BCE Erlitou site shows “Not present in this year”; Zhengzhou Shang City and Yanshi Shang City belong to Erligang, Panlongcheng site to Panlongcheng culture; Yinxu, Huanbei Shang City and Subutun are late-Shang sites with no culture layer and show the specific late-Shang badge/note; Zengpiyan keeps “Not assigned to a named culture (site point only)”.
+- **OCR notes versus revised chronology:** for three conflict intervals the panel displays “The World in This Year · Editorial note” in both languages: 1850–1751 BCE (Erlitou enters around 1750 BCE), 1600–1520 BCE (Xia → early–middle Shang; Erlitou leaves; Erligang/Panlongcheng present), and 1350–1300 BCE (late Shang begins at 1350; no separate “middle Shang” layer; Pan Geng’s move to Yin around 1300 belongs to early late Shang). Elsewhere the OCR translation is shown as before; original OCR text remains in `data/timeline.json`. The source line states that the note follows this atlas’s revised chronology.
+- **Bilingual check:** verified across 1850/1827/1751/1750/1600/1550/1520/1510/1350/1300/1260/3000/8000 BCE and for Erlitou, Erligang, Panlongcheng, Yinxu and Zengpiyan details: no Chinese characters and no JavaScript errors in English mode.
 
+### Detail-panel cleanup and versioning (2026-12-25)
 
-### 右侧面板一致性核对（2026-12-24）
+- The detail panels for cultures, sites and dynasties no longer show a “Sources & conventions” block or bottom caveat notes; the English heading is simply “Wikipedia”.
+- The page title row shows the version number (`V1.0` at release) in small text aligned with the bottom of the title. The single source of truth is `APP_VERSION` in `js/app.js`; it is mirrored into the visible label and the `version` meta tag.
+- Versions are never bumped automatically. A normal publish keeps the current version and tag; a version bump happens only on explicit instruction. Each version release records what changed relative to the previous tag in GitHub Release notes/CHANGELOG, and old versions remain available through Git history and tags.
 
-改完地图后逐项核对了右侧面板，中英文一起改：
-- **概览**：文化/遗址数量、在场文化 chips、遗址清单、王朝层一行均由当前数据实时计算（例如前3000年：10 个文化·27 处遗址；前1600年：10 个文化·14 处遗址，二里头不在列、二里岗与盘龙城在列；前1350年：晚商）。英文计数单复数已修（“1 culture · 11 sites”）。
-- **文化详情**：二里头文化（前1750–前1600）、二里岗文化（前1600–前1350，代表遗址只有郑州商城、偃师商城）、盘龙城文化（前1600–前1350，代表遗址盘龙城）、陶寺文化（范围说明已改为临汾盆地核心）、大汶口文化等均与地图数据一致。英文文化全名补了 “Culture”：如 Yangshao Culture、Erligang Culture (Early Shang)、Wangwan III Culture (Central Plains Longshan)；地图上的短标签仍用 Yangshao、Erligang、Wangwan III。
-- **遗址详情**：二里头遗址在1600年显示“此年不在场”；郑州商城/偃师商城归二里岗文化，盘龙城遗址归盘龙城文化；殷墟遗址、洹北商城遗址、苏埠屯墓地为无文化归属的晚商王朝遗址，详情徽标改为“未列入文化层（晚商王朝遗址）”并配专门说明（不再套用“公开资料只称遗址/遗存”的泛泛提示）；甑皮岩遗址仍为“未归入已命名文化（仅遗址点）”。
-- **当年图景（OCR 注记）与修订年代口径的冲突**：原视频 OCR 把二里头/二里岗/白家庄期/中商的年代排得与本站修订后的口径不同，导致某些年份右栏与地图矛盾。现对三个冲突时段改显“**当年图景 · 本站校正**”（英文 “The World in This Year · Editorial note”），中英文内容一一对应：①前1850–前1751年（二里头在本图约前1750年才出现）；②前1600–前1520年（前1600年夏→商早中期、二里头退场、二里岗/盘龙城在场）；③前1350–前1300年（前1350年起进入晚商，不另设“中商”层；盘庚迁殷约前1300年属晚商前期）。其余年份照旧显示 OCR 译文；原 OCR 原文未删除，仍在 `data/timeline.json`，英文译文在 `data/i18n_en.json`。校正注记的来源行写明“按本站修订后的文化/王朝年代口径校正”。
-- **双语一致性**：英文模式在 1850/1827/1751/1750/1600/1550/1520/1510/1350/1300/1260/3000/8000 等年份及二里头、二里岗、盘龙城、殷墟、甑皮岩等详情页核对，页面无中文字符、无 JS 报错。
+## 8. Phase 2 roadmap
 
-## 七、二期路线（已与用户约定的方向）
+1. Add literature citations item by item (textbooks, excavation reports, heritage lists, papers) and cross-check culture dates and coordinates.
+2. Refine ranges and add more cultures (including local types) using reference-folder images and distribution maps.
+3. Expand sites systematically (provincial protected sites, important settlements, cemeteries and city sites).
+4. **Palaeogeography (pending):** build time-sliced schematic layers for the Holocene coastline and ancient wetlands, especially the Yunmeng Marshes in the Jianghan Plain, while keeping modern provincial boundaries as reference; a detailed proposal is kept in the workspace memo outside this repository.
+5. Continue validation on mobile and desktop and publish accepted changes through the existing GitHub Pages workflow.
 
-1. 逐条补文献出处（教材、考古报告、名录、论文），与文化日期/坐标交叉校核；
-2. 用资料夹图片（`6000-1680bc_*`、`文化分布_*`、`背景地图_*`）与两条视频的分布图校正范围、补更多文化（含地方类型）；
-3. 分层扩充遗址（省级文保、重要聚落/墓地/城址）；
-5. 公网发布（待用户定托管：GitHub Pages / Cloudflare Pages 等），拿到国内外可访问的网址，便于发到 X；
-6. 验收后再封装桌面程序（Electron 或 Tauri 套壳）。
+## 9. Tools and reproduction
 
-## 八、工具与复现
+Scripts in `tools\` use project-relative paths only and write nothing outside the project:
 
-`tools\` 里是本次用到的脚本（均为项目内相对路径，不写项目外）：
+- `extract_frames.py`, `make_contact_sheet.py`, `ocr_frames.py` — frame extraction, contact sheets, batch OCR.
+- `build_timeline.py` — OCR results → `data/timeline.json`.
+- `build_dataset.py` — culture/site/range data → `data/*.json|geojson`.
+- `apply_geodoi_ranges.py` — GEODATA-derived density-grid ranges for northern cultures.
+- `enrich_sources.py` — batch Wikipedia reference metadata.
+- `prepare_basemap.py` — basemap cropping and simplification.
+- `generate_docs.py` — generated lists and documentation.
+- `qa_page.py` — Playwright smoke tests (details, slider, keyboard, deep links, mobile viewport).
+- `qa_playback.py` — DOM stability regression during playback; `qa_music.py` — music start, toggle, volume and shuffling checks.
+- `build_dist.py` — builds the minimal `dist\` bundle for GitHub Pages.
+- Rebuild order for full dataset regeneration: `build_dataset.py` → `apply_geodoi_ranges.py` → `enrich_sources.py` → `generate_docs.py` → `build_dist.py`.
 
-- `extract_frames.py`、`make_contact_sheet.py`、`ocr_frames.py`：抽帧、联系表、批量 OCR
-- `build_timeline.py`：OCR 结果 → `data/timeline.json`
-- `build_dataset.py`：文化/遗址/范围数据 → `data/*.json|geojson`
-- `prepare_basemap.py`：底图裁切简化
-- `generate_docs.py`：清单文档
-- `qa_page.py`：Playwright 冒烟测试（点击详情、拖动滑块、键盘、深链、手机视口）
-- `qa_playback.py`：播放时 DOM 稳定性回归（修“小手频闪”）；`qa_music.py`：背景乐启动、开关、音量、随机轮换测试
-- `build_dist.py`：生成 `dist\` 最小发布目录（待建）
+Dependencies are installed locally in `tools\pylib` (not system-wide): imageio-ffmpeg, Pillow, numpy, opencv-python-headless, rapidocr_onnxruntime, onnxruntime, shapely and Playwright.
 
-依赖（只装在本项目 `tools\pylib`，不改系统环境）：imageio-ffmpeg（自带 ffmpeg）、Pillow、numpy、opencv-python-headless、rapidocr_onnxruntime、onnxruntime、shapely、playwright。
+## 10. Third-party assets and licenses
 
-## 九、第三方与许可
+- **Leaflet 1.9.4** (BSD-2-Clause) — local `basemap\leaflet.js` and `leaflet.css`.
+- **Natural Earth** (public domain) — land, rivers and lakes.
+- **DataV GeoAtlas** (Alibaba Cloud) — modern provincial boundaries; used as a reference only; publication follows its terms.
+- Reference site <https://deanchen.me/jiangshan-map/> (GitHub: `DeanChensj/jiangshan-map`, GPL-3.0): only the “timeline + map” interaction idea was referenced; no code or data was copied into this project.
+- The GitHub project `itsnone-liu/shanggu-atlas` (no licence) was consulted for chronological leads only; no data or code was copied into the page; downloaded files remain in `build\reference\` and are not published.
+- Reference materials and videos supplied by the maintainer are used for content checking only; no footage/images are included in the site or its published bundle.
+- **Moongate** — Tsorthan Grove, CC0. **A Great Stirring** — Elyvilon, CC BY 4.0 (attribution in `audio\bgm\CREDITS.md` and in the music button tooltip).
 
-- Leaflet 1.9.4（BSD-2-Clause）——本地 `basemap\leaflet.js|css`。
-- Natural Earth（公有领域）——陆地、河流、湖泊。
-- DataV GeoAtlas（阿里云）——现代省级边界数据；仅作参照，公开发布时遵守其条款并考虑改用标准地图。
-- 参考站 <https://deanchen.me/jiangshan-map/>（GitHub: DeanChensj/jiangshan-map，GPL-3.0）：只借鉴“时间轴+地图”交互思路；本页面未复制其代码或数据。
-- 研究时读过 GitHub 项目 `itsnone-liu/shanggu-atlas`（无许可证）：只作年代线索参考，未复制其数据或代码进入页面，相关下载件在 `build\reference\`，不参与发布。
-- 用户提供的资料与视频：仅内容参考，未把画面素材放入网页或发布物。
+## 11. Data notes: citations, video and music (2026-12-24)
 
+- **GEODATA source:** GEODATA, *Human Activity in Northern China during the Neolithic* (Liu Xinrui, Zhang Xuezhen, Zheng Jingyun, 2025; DOI: 10.3974/geodb.2025.05.01.V1), used for nine northern culture density ranges. Raw NetCDF files live only in `build/reference/` and are not published; only derived polygons are included.
+- **Reference regeneration:** rerunning `tools\build_dataset.py` overwrites `refs`; run `tools\enrich_sources.py` afterwards to restore Wikipedia reference links/snippets (cached, fast).
+- **Wikipedia links:** previously generated by batch querying the Chinese Wikipedia API for culture and site entries; matched **57/66 cultures** and **101/134 sites**. The comparison table is in `docs/%E5%BC%95%E6%96%87%E5%AF%B9%E7%85%A7.md`. Wikipedia dates/claims may differ from this atlas’s approximations; published literature and excavation reports take precedence.
+- **Added videos:** three additional videos were frame-checked; conclusions are in `docs/%E6%96%B0%E5%A2%9E%E8%A7%86%E9%A2%91%E5%AF%B9%E7%85%A7.md`. “Zhu Kanggou culture” and “Zhu Kanggou site” were added from video labels and public sources; other dates were not changed merely to match video text.
+- **Background music:** two tracks chosen by the maintainer — **Moongate** (Tsorthan Grove, CC0) and **A Great Stirring** (Elyvilon, CC BY 4.0) — are served locally from `audio\bgm\` and shuffled so the same track does not repeat consecutively. The music toggle is on by default; the volume control (default 35%) is in the adjacent `🔊` popover. Browsers may block audible autoplay before the first user gesture; the first click, key press or drag starts the music, and the button can also pause it. Unused candidates remain under `audio\candidates\` (not part of Git).
+- The earlier “top `Data notes` button” was removed at the maintainer’s request; documentation stays in the README and docs.
 
-## 十、引文对照与数据出版（2026-12-24 补）
+## 12. Known published version notes
 
-- 新增数据出版来源：GEODATA《新石器时代中国北方人类活动数据集》（刘欣睿、张学珍、郑景云，2025，DOI:10.3974/geodb.2025.05.01.V1），用于 9 个北方文化的密度网格范围；原始 nc 文件只存在 build/reference，不随站发布，发布物只含由其加工的多边形。
-- 重建顺序：`build_dataset.py` → `apply_geodoi_ranges.py` → `enrich_sources.py` → `generate_docs.py` → `build_dist.py`。
-
-- 每个文化/遗址详情页的“维基百科对照”是 `tools\enrich_sources.py` 批量查询中文维基百科 API 后附上的条目链接与摘要首句；只作对照线索，不替代学术考订。
-- 已匹配：文化 **57 / 66**、遗址 **101 / 134**；完整对照表见 `docs\引文对照.md`（含未匹配清单，待手工补）。
-- 维基百科摘要里出现的年代/说法可能与本项目约数不同；遇到冲突仍以公开文献与考古报告为准，后续逐条校订。
-- 注意：若重新运行 `tools\build_dataset.py` 重建数据，会覆盖 `refs` 字段；重建后请再运行一次 `tools\enrich_sources.py` 补回引文（有缓存，很快）。
-
-
-## 十一、新增视频与背景音乐候选（2026-12-24）
-
-- 用户新增 3 个视频已抽帧比对，结论见 `docs\新增视频对照.md`：新增“朱开沟文化”“朱开沟遗址”（依据视频①标注与公开资料），其余以文献为准，未按视频逐条改年代。
-- 用户已选定 **② Moongate（月之门）** 与 **⑤ A Great Stirring（伟大的涌动）** 两首作为背景音乐，已接入主页面（`audio\bgm\`）：两首随机洗牌轮换（不连续重复同一首）；文字面板正下方「♪ 背景乐 · 开/关」按钮开关（**默认开**；浏览器禁止无交互自动出声，打开页面后第一次点击/按键/拖动即出声，也可直接点音乐按钮开始；再点关闭），旁边的「🔊」按钮打开音量滑杆（默认 35%）。原顶部「数据说明」按钮已按用户要求去掉，说明保留在 README / docs 中。因浏览器禁止无交互自动播放，首次点击/按键/拖动后才开始播放；此后再点「播放」年代演进不影响音乐。授权：Moongate（Tsorthan Grove，CC0）；A Great Stirring（Elyvilon，CC BY 4.0，需署名，已在 `audio\bgm\CREDITS.md` 与 README 署名（页面按钮的悬停提示也带作者与许可））。其余候选仍在 `audio\candidates\`（试听页 <http://127.0.0.1:8000/audio/candidates/>，不进 Git）。
-- 播放“小手频闪”已修：根因是播放时每 80ms 重建全部图层与右侧清单 DOM，鼠标悬停处的元素反复被删掉/重建；已改为只有“在场集合或选中态”变化时才重建，播放时只改文字。回归脚本 `tools\qa_playback.py`。
+- **V1.0** (2026-12-25): first formal release. Mobile layout prioritising the map (62 px timeline, collapsible overview panel, relocated legend); automatic timeline playback from 10000 BCE; playback no longer causes cursor/button flicker; detail-panel cleanup; `V1.0` displayed beside the title; local-preview launcher fixes.
+- Release notes: <https://github.com/dqw979121/prehistoric-map/releases/tag/v1.0>.

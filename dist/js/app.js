@@ -4,7 +4,7 @@
   const YEAR_TOP = 10000;   // 滑块顶端：公元前10000年
   const YEAR_BOTTOM = 1046; // 滑块底端：公元前1046年
   const SPAN = YEAR_TOP - YEAR_BOTTOM;
-  const APP_VERSION = '1.0.0';
+  const APP_VERSION = '1.0';
 
   const state = { year: YEAR_TOP, playing: false, speed: 1, selected: null, ready: false, cultureKey: null, siteKey: null, dynastyKey: null, overviewSig: null };
   let cultures = [], sites = [], timeline = [], geo = null, cultureById = new Map(), siteById = new Map();

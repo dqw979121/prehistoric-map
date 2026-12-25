@@ -1,7 +1,7 @@
 # Primordial Annals · A Spatiotemporal Atlas of Prehistoric Chinese Archaeology (Phase 1)
 
 **Live site:** <https://honghuang.cc/>  
-**Current release:** V1.0.0 · [GitHub Releases](https://github.com/dqw979121/prehistoric-map/releases)  
+**Current release:** V1.0 · [GitHub Releases](https://github.com/dqw979121/prehistoric-map/releases)  
 **Repository:** <https://github.com/dqw979121/prehistoric-map>
 
 A pure static, offline-capable interactive atlas. It places the distribution of archaeological cultures and important sites in China from the end of the last glacial period to the fall of Shang (**10000 BCE – 1046 BCE**) on one **vertical chronology slider**. Coloured areas represent archaeological cultures (polygons); dots represent sites (points). Drag the slider and both appear, change and disappear according to their own dates.
@@ -14,7 +14,7 @@ A pure static, offline-capable interactive atlas. It places the distribution of 
 - **Run locally:** `http://127.0.0.1:8000/` only; this address is not public.
 - **No backend, no build step at runtime:** Leaflet + vanilla JavaScript + local JSON/GeoJSON.
 - **Bilingual:** Chinese is the default; the top-right `EN` / `ZH` button switches the whole interface and data labels.
-- **Version:** the current page shows `V1.0.0` beside the title. Version bumps are explicit maintainer decisions, not automatic.
+- **Version:** the current page shows `V1.0` beside the title. Version bumps are explicit maintainer decisions, not automatic.
 
 ## 2. Run locally
 
@@ -178,7 +178,7 @@ Xiaonanshan culture/site (Heilongjiang; second-phase jade interval about 7250–
 ### Detail-panel cleanup and versioning (2026-12-25)
 
 - The detail panels for cultures, sites and dynasties no longer show a “Sources & conventions” block or bottom caveat notes; the English heading is simply “Wikipedia”.
-- The page title row shows the version number (`V1.0.0` at release) in small text aligned with the bottom of the title. The single source of truth is `APP_VERSION` in `js/app.js`; it is mirrored into the visible label and the `version` meta tag.
+- The page title row shows the version number (`V1.0` at release) in small text aligned with the bottom of the title. The single source of truth is `APP_VERSION` in `js/app.js`; it is mirrored into the visible label and the `version` meta tag.
 - Versions are never bumped automatically. A normal publish keeps the current version and tag; a version bump happens only on explicit instruction. Each version release records what changed relative to the previous tag in GitHub Release notes/CHANGELOG, and old versions remain available through Git history and tags.
 
 ## 8. Phase 2 roadmap
@@ -228,5 +228,5 @@ Dependencies are installed locally in `tools\pylib` (not system-wide): imageio-f
 
 ## 12. Known published version notes
 
-- **V1.0.0** (2026-12-25): first formal release. Mobile layout prioritising the map (62 px timeline, collapsible overview panel, relocated legend); automatic timeline playback from 10000 BCE; playback no longer causes cursor/button flicker; detail-panel cleanup; `V1.0.0` displayed beside the title; local-preview launcher fixes.
-- Release notes: <https://github.com/dqw979121/prehistoric-map/releases/tag/v1.0.0>.
+- **V1.0** (2026-12-25): first formal release. Mobile layout prioritising the map (62 px timeline, collapsible overview panel, relocated legend); automatic timeline playback from 10000 BCE; playback no longer causes cursor/button flicker; detail-panel cleanup; `V1.0` displayed beside the title; local-preview launcher fixes.
+- Release notes: <https://github.com/dqw979121/prehistoric-map/releases/tag/v1.0>.
