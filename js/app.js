@@ -5,7 +5,7 @@
   const YEAR_BOTTOM = 1046; // 滑块底端：公元前1046年
   const SPAN = YEAR_TOP - YEAR_BOTTOM;
 
-  const state = { year: 3000, playing: false, speed: 1, selected: null, ready: false, cultureKey: null, siteKey: null, dynastyKey: null, overviewSig: null };
+  const state = { year: YEAR_TOP, playing: false, speed: 1, selected: null, ready: false, cultureKey: null, siteKey: null, dynastyKey: null, overviewSig: null };
   let cultures = [], sites = [], timeline = [], geo = null, cultureById = new Map(), siteById = new Map();
   let dynasties = [], dynastyGeo = null, dynastyById = new Map();
   let map, cultureGroup, siteGroup, dynastyGroup;
@@ -120,6 +120,14 @@
 
   // ------------------------------------------------------------ 加载数据
   async function loadAll() {
+    // 本地直接双击 index.html 时，如果本地测试服务器已在运行，就自动转到它
+    if (location.protocol === 'file:') {
+      try {
+        await fetch('http://127.0.0.1:8000/', { mode: 'no-cors', cache: 'no-store' });
+        location.replace('http://127.0.0.1:8000/' + location.search + location.hash);
+        return;
+      } catch (_) { /* 服务器没开：继续走下面的加载失败提示 */ }
+    }
     const [c, s, t, g, dy, dg, land, rivers, lakes, provinces, i18nEn] = await Promise.all([
       fetch('data/cultures.json').then(r => r.json()),
       fetch('data/sites.json').then(r => r.json()),
@@ -156,7 +164,7 @@
     applyStaticLanguage();
     const params = urlp;
     const y = parseInt(params.get('year'), 10);
-    state.year = (Number.isFinite(y) && y >= YEAR_BOTTOM && y <= YEAR_TOP) ? y : 3000;
+    state.year = (Number.isFinite(y) && y >= YEAR_BOTTOM && y <= YEAR_TOP) ? y : YEAR_TOP;
     state.ready = true;
     $('boot').classList.add('hide');
     setYear(state.year, true);
@@ -164,6 +172,7 @@
     if (pc && cultureById.has(pc)) state.selected = { type: 'culture', id: pc };
     else if (ps && siteById.has(ps)) state.selected = { type: 'site', id: ps };
     if (state.selected) { renderInfo(); refreshCultures(); refreshSites(); }
+    startPlay(); // 打开页面即默认播放年代演进
   }
 
   // ------------------------------------------------------------ 地图
@@ -425,7 +434,12 @@
       $('btnSpeed').textContent = state.speed + '×';
     });
     const infoToggle = $('btnInfoToggle');
-    if (infoToggle) infoToggle.addEventListener('click', () => setInfoPanelOpen(!$('stage').classList.contains('panel-open')));
+    if (infoToggle) infoToggle.addEventListener('click', () => {
+      const willOpen = !$('stage').classList.contains('panel-open');
+      setInfoPanelOpen(willOpen);
+      // 手机端点开面板时如果正在自动播放，先把面板内容刷新到当前年份
+      if (willOpen && state.playing && !state.selected) renderOverview();
+    });
     let wasWide = window.innerWidth > 900;
     window.addEventListener('resize', () => {
       const nowWide = window.innerWidth > 900;
@@ -475,8 +489,11 @@
     }, 80);
   }
   function stopPlay() {
+    const wasPlaying = state.playing;
     state.playing = false; clearInterval(playTimer); playTimer = null;
     const b = $('btnPlay'); if (b) b.textContent = tr('▶ 播放', '▶ Play');
+    // 播放期间暂停了说明面板的其余更新；停下后一次性补齐，恢复到当前年份
+    if (wasPlaying && state.ready) applyYear();
   }
 
   let rafPending = false;
@@ -490,9 +507,6 @@
       rafPending = true;
       requestAnimationFrame(() => { rafPending = false; applyYear(); });
     }
-    try {
-      const u = new URL(location.href); u.searchParams.set('year', String(y)); history.replaceState(null, '', u);
-    } catch (_) {}
   }
   function applyYear() {
     updateTimelineUI();
@@ -500,7 +514,8 @@
     if (dynastyLayerKey() !== state.dynastyKey) refreshDynasties();
     if (siteLayerKey() !== state.siteKey) refreshSites();
     if (!state.selected) {
-      if (overviewSig() !== state.overviewSig) renderOverview();
+      if (state.playing) updateOverviewPlaying();
+      else if (overviewSig() !== state.overviewSig) renderOverview();
       else updateOverviewLive();
     }
   }
@@ -607,6 +622,15 @@
   }
 
   // 播放/拖动时只改文字，不重建按钮和列表，避免鼠标小手（cursor）频闪
+  // 播放期间连“当年图景”的长短文字也不刷新：它会让下方按钮/清单上下跳动，鼠标在手形和箭头间频闪。
+  // 这里只改年份和副标题两行，其余内容等暂停或播放结束时由 stopPlay -> applyYear 一次性补齐。
+  function updateOverviewPlaying() {
+    const yEl = document.getElementById('ovYear'), sEl = document.getElementById('ovSub');
+    if (!yEl || !sEl) return;
+    const year = state.year;
+    yEl.textContent = tr('公元前 ' + year + ' 年', year + ' BCE');
+    sEl.textContent = bpText(year) + ' · ' + eraOf(year);
+  }
   function updateOverviewLive() {
     if (!document.getElementById('ovYear')) { renderOverview(); return; }
     const year = state.year;
