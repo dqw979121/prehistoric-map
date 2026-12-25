@@ -1,4 +1,4 @@
-﻿/* 洪荒纪年 · 前端逻辑（Leaflet + 原生 JS，无构建步骤） */
+/* 洪荒纪年 · 前端逻辑（Leaflet + 原生 JS，无构建步骤） */
 (function () {
   'use strict';
   const YEAR_TOP = 10000;   // 滑块顶端：公元前10000年
@@ -15,6 +15,19 @@
   let EN = { ui: {}, cultures: {}, sites: {}, dynasties: {}, timeline: {}, provinces: {}, levels: {}, periods: {}, regions: {}, sources: {}, confidences: {} };
   function isEn() { return currentLang === 'en'; }
   function tr(zh, en) { return isEn() ? en : zh; }
+  function isMobileLayout() { return window.matchMedia('(max-width: 900px)').matches; }
+  function updateInfoToggle() {
+    const b = $('btnInfoToggle'); if (!b) return;
+    const st = $('stage'); const open = !!(st && st.classList.contains('panel-open'));
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? tr('▼ 收起', '▼ Hide') : tr('▲ 概览', '▲ Overview');
+    b.title = open ? tr('收起说明面板', 'Hide information panel') : tr('展开说明面板', 'Show information panel');
+  }
+  function setInfoPanelOpen(open) {
+    const st = $('stage'); if (!st) return;
+    st.classList.toggle('panel-open', !!open);
+    updateInfoToggle();
+  }
   function cultureName(c) { return isEn() && EN.cultures[c.id] && EN.cultures[c.id].name ? EN.cultures[c.id].name : c.name; }
   function cultureLabel(c) { return isEn() ? ((EN.cultures[c.id] && (EN.cultures[c.id].label || EN.cultures[c.id].name)) || c.name) : shortLabel(c.name); }
   function cultureSummary(c) { return isEn() && EN.cultures[c.id] && EN.cultures[c.id].summary ? EN.cultures[c.id].summary : c.summary; }
@@ -178,8 +191,8 @@
 
     const isWide = window.innerWidth > 900;
     map.fitBounds([[17.5, 74], [50.5, 135.5]], {
-      paddingTopLeft: [28, 26],
-      paddingBottomRight: isWide ? [396, 26] : [18, Math.round(window.innerHeight * 0.42)],
+      paddingTopLeft: isWide ? [28, 26] : [10, 26],
+      paddingBottomRight: isWide ? [396, 26] : [10, Math.round(window.innerHeight * 0.21)],
       animate: false,
     });
     map.on('click', () => {
@@ -362,7 +375,8 @@
 
   function initTimeline() {
     const box = $('ticks');
-    box.innerHTML = TICKS.map(y => '<div class="tick major" data-y="' + y + '" style="top:' + pctOf(y) + '%"><span>' + (isEn() ? y + ' BCE' : TICK_LABELS[y]) + '</span></div>').join('');
+    const mobile = isMobileLayout();
+    box.innerHTML = TICKS.map(y => '<div class="tick major" data-y="' + y + '" style="top:' + pctOf(y) + '%"><span>' + (mobile ? String(y) : (isEn() ? y + ' BCE' : TICK_LABELS[y])) + '</span></div>').join('');
   }
 
   function updateTimelineUI() {
@@ -409,6 +423,19 @@
     $('btnSpeed').addEventListener('click', () => {
       const arr = [1, 2, 4]; state.speed = arr[(arr.indexOf(state.speed) + 1) % arr.length];
       $('btnSpeed').textContent = state.speed + '×';
+    });
+    const infoToggle = $('btnInfoToggle');
+    if (infoToggle) infoToggle.addEventListener('click', () => setInfoPanelOpen(!$('stage').classList.contains('panel-open')));
+    let wasWide = window.innerWidth > 900;
+    window.addEventListener('resize', () => {
+      const nowWide = window.innerWidth > 900;
+      if (nowWide !== wasWide) {
+        wasWide = nowWide;
+        initTimeline();
+        updateTimelineUI();
+        if (!isMobileLayout()) $('stage').classList.remove('panel-open');
+      }
+      updateInfoToggle();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -482,16 +509,19 @@
   function selectCulture(id) {
     if (!cultureById.has(id)) return;
     state.selected = { type: 'culture', id };
+    if (isMobileLayout()) setInfoPanelOpen(true);
     renderInfo(); refreshCultures(); refreshSites(); refreshDynasties();
   }
   function selectDynasty(id) {
     if (!dynastyById.has(id)) return;
     state.selected = { type: 'dynasty', id };
+    if (isMobileLayout()) setInfoPanelOpen(true);
     renderInfo(); refreshDynasties(); refreshCultures(); refreshSites();
   }
   function selectSite(id) {
     const s = siteById.get(id); if (!s) return;
     state.selected = { type: 'site', id };
+    if (isMobileLayout()) setInfoPanelOpen(true);
     renderInfo(); refreshCultures(); refreshSites(); refreshDynasties();
     if (!map.getBounds().contains([s.lat, s.lon]) || map.getZoom() < 5) {
       map.setView([s.lat, s.lon], Math.max(map.getZoom(), 5.5), { animate: true });
@@ -690,6 +720,7 @@
     const tl = $('timeline'); if (tl) tl.setAttribute('aria-label', tr('年代时间轴', 'Timeline'));
     const md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', tr('中国史前至商亡的交互式考古地图：拖动年代滑块，看考古学文化范围与重要遗址随年代出现、变迁与消失。', 'An interactive archaeological atlas of prehistoric China to the fall of Shang: drag the timeline to watch archaeological cultures and major sites appear, change and disappear through time.'));
+    updateInfoToggle();
   }
   function setLanguage(l) {
     currentLang = l === 'en' ? 'en' : 'zh';
