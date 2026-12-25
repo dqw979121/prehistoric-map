@@ -65,6 +65,8 @@ button{font-family:inherit;cursor:pointer}
 .seal{width:44px;height:44px;flex:0 0 44px;border-radius:5px;background:var(--cinnabar);color:#fbecd0;display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-size:28px;font-weight:800;box-shadow:inset 0 0 0 2px rgba(255,235,205,.35),0 2px 6px rgba(80,30,20,.3)}
 .brand h1{margin:0;font-family:var(--serif);font-size:27px;letter-spacing:.14em;color:#213027;line-height:1.1;font-weight:800}
+.brand-title-row{display:flex;align-items:flex-end;gap:7px}
+.brand-version{font-family:var(--sans);font-size:12px;font-weight:500;line-height:1;letter-spacing:.03em;color:#5d5341;white-space:nowrap;padding-bottom:1px}
 .brand p{margin:4px 0 0;font-size:12px;letter-spacing:.06em;color:#5d5341}
 
 .readout{position:absolute;left:22px;top:88px;z-index:500;pointer-events:none}
@@ -206,7 +208,9 @@ button{font-family:inherit;cursor:pointer}
   .tick.major{left:0;width:26px}
   .tick span{left:28px;font-size:7.5px;letter-spacing:0}
   /* 手机上的英文界面：避免品牌名换行、时间轴/图例溢出 */
-  html[lang="en"] .brand{max-width:calc(100% - 86px)}
+  html[lang="en"] .brand{max-width:calc(100% - 82px);padding:5px 5px 6px 6px;gap:0}
+  html[lang="en"] .brand .seal{display:none}
+  html[lang="en"] .brand-title-row{gap:5px}
   html[lang="en"] .brand h1{font-size:14.5px;letter-spacing:.02em;white-space:nowrap}
   html[lang="en"] .tl-cap .tl-y{font-size:9.5px;letter-spacing:0}
   html[lang="en"] .map-legend{font-size:9.5px;gap:3px 8px;line-height:1.3}

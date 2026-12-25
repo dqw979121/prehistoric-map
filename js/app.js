@@ -4,6 +4,7 @@
   const YEAR_TOP = 10000;   // 滑块顶端：公元前10000年
   const YEAR_BOTTOM = 1046; // 滑块底端：公元前1046年
   const SPAN = YEAR_TOP - YEAR_BOTTOM;
+  const APP_VERSION = '1.0.0';
 
   const state = { year: YEAR_TOP, playing: false, speed: 1, selected: null, ready: false, cultureKey: null, siteKey: null, dynastyKey: null, overviewSig: null };
   let cultures = [], sites = [], timeline = [], geo = null, cultureById = new Map(), siteById = new Map();
@@ -15,6 +16,13 @@
   let EN = { ui: {}, cultures: {}, sites: {}, dynasties: {}, timeline: {}, provinces: {}, levels: {}, periods: {}, regions: {}, sources: {}, confidences: {} };
   function isEn() { return currentLang === 'en'; }
   function tr(zh, en) { return isEn() ? en : zh; }
+  function applyVersion() {
+    const v = 'V' + APP_VERSION;
+    const lbl = $('appVersion');
+    if (lbl) { lbl.textContent = v; lbl.title = 'Version ' + APP_VERSION; lbl.setAttribute('aria-label', 'Version ' + APP_VERSION); }
+    const meta = document.querySelector('meta[name="version"]');
+    if (meta) meta.setAttribute('content', APP_VERSION);
+  }
   function isMobileLayout() { return window.matchMedia('(max-width: 900px)').matches; }
   function updateInfoToggle() {
     const b = $('btnInfoToggle'); if (!b) return;
@@ -162,6 +170,7 @@
     initControls();
     initMusic();
     applyStaticLanguage();
+    applyVersion();
     const params = urlp;
     const y = parseInt(params.get('year'), 10);
     state.year = (Number.isFinite(y) && y >= YEAR_BOTTOM && y <= YEAR_TOP) ? y : YEAR_TOP;
@@ -567,8 +576,6 @@
     html += '<h2 class="info-h">' + esc(dynastyName(d)) + '</h2>';
     html += '<p class="detail-range">' + esc(yearRangeText(d)) + (activeNow ? '' : ' <span class="badge red">' + tr('此年不在场', 'Not present in this year') + '</span>') + '</p>';
     html += '<p class="summary">' + esc(dynastySummary(d)) + '</p>';
-    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(d.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
-    html += '<p class="warn">' + tr('地图上虚线框＝王朝范围（第三层），叠加在考古学文化色块之上；它是约略示意，不是精确疆域，也不等于考古学文化的分布边界。', 'Dashed outline = dynastic sphere (Layer 3), overlaid on the archaeological-culture colours. It is a rough schematic, not an exact territory, and not a boundary of archaeological cultures.') + '</p>';
     info.innerHTML = html; info.scrollTop = 0;
   }
 
@@ -652,10 +659,10 @@
   function refsHtml(item) {
     if (!item || !item.refs || !item.refs.length) return '';
     if (isEn()) {
-      return '<div class="sec-title">Wikipedia references</div><ul class="sources refs">' + item.refs.map(r =>
+      return '<div class="sec-title">Wikipedia</div><ul class="sources refs">' + item.refs.map(r =>
         '<li><a href="' + r.url + '" target="_blank" rel="noopener">View source on Wikipedia ↗</a></li>').join('') + '</ul>';
     }
-    return '<div class="sec-title">维基百科对照</div><ul class="sources refs">' + item.refs.map(r =>
+    return '<div class="sec-title">维基百科</div><ul class="sources refs">' + item.refs.map(r =>
       '<li><a href="' + r.url + '" target="_blank" rel="noopener">' + esc(r.title) + '</a>' +
       (r.snippet ? '<div class="ref-snippet">' + esc(r.snippet) + '</div>' : '') + '</li>').join('') + '</ul>';
   }
@@ -676,13 +683,7 @@
     } else {
       html += '<p class="summary muted">' + tr('该文化暂未录入代表遗址。', 'No representative sites are recorded for this culture yet.') + '</p>';
     }
-    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(c.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     html += refsHtml(c);
-    if (c.range_source === 'geodoi_density') {
-      html += '<p class="warn">' + tr('范围为密度网格提取的示意范围：据 GEODATA 2025《新石器时代中国北方人类活动数据集》0.5° 遗址密度网格（阈值提取 + 外扩内收平滑），不是精确边界。' + (c.range_note || ''), 'Schematic extent, not a precise boundary: derived from the 0.5° site-density grid of the GEODATA 2025 dataset “Human Activity in Northern China during the Neolithic” (threshold extraction plus outwards/inwards smoothing).') + '</p>';
-    } else {
-      html += '<p class="warn">' + tr('范围为示意性多边形，由区域范围概括生成；年代取通行分期的约数。维基百科仅作对照线索，具体年代仍以公开文献与考古报告为准。后续会按资料图件与文献逐条校正、细分阶段。', 'The extent is a schematic polygon generalised from the region; dates are conventional approximations. Wikipedia is used only as a cross-check; published literature and excavation reports remain authoritative for specific dates. Details will be corrected and sub-phased against maps and literature.') + '</p>';
-    }
     info.innerHTML = html;
     info.scrollTop = 0;
   }
@@ -709,9 +710,7 @@
       }
     }
     html += '<p class="coord">' + tr('坐标（WGS84 约位）：东经 ' + s.lon + '° · 北纬 ' + s.lat + '°', 'Coordinates (approx., WGS84): ' + Math.abs(s.lon).toFixed(2) + '°E · ' + s.lat.toFixed(2) + '°N') + '</p>';
-    html += '<div class="sec-title">' + tr('出处与口径', 'Sources & conventions') + '</div><ul class="sources">' + sourceList(s.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     html += refsHtml(s);
-    html += '<p class="warn">' + tr('坐标为约位，供时空示意；后期将按文物地图集等逐条校核。', 'Coordinates are approximate and intended for spatiotemporal illustration; they will be checked individually against the Cultural Relics Atlas and other sources in a later phase.') + '</p>';
     info.innerHTML = html;
     info.scrollTop = 0;
   }
