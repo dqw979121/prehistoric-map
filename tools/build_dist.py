@@ -11,7 +11,7 @@ def main():
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
-    for f in ["index.html", "README.md"]:
+    for f in ["index.html", "README.md", "social-card.png"]:
         shutil.copyfile(ROOT / f, DIST / f)
     shutil.copytree(ROOT / "css", DIST / "css")
     shutil.copytree(ROOT / "js", DIST / "js")
